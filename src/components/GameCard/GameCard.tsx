@@ -13,7 +13,7 @@ interface GameCardProps {
     serversCount: number;
 }
 
-const GameCard: React.FC<GameCardProps> = ({id, appid, title, image, graphData, serversCount }) => {
+const GameCard: React.FC<GameCardProps> = ({appid, title, image, graphData, serversCount }) => {
     return (
         <Link to={`/games/${appid}`}>
             <div className={styles.card}>

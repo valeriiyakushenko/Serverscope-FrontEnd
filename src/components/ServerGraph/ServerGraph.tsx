@@ -1,5 +1,5 @@
 import type React from 'react'
-import { LineChart, Line, ResponsiveContainer, YAxis, XAxis } from 'recharts'
+import { LineChart, Line, ResponsiveContainer, YAxis } from 'recharts'
 
 interface GraphProps {
     data: number[]

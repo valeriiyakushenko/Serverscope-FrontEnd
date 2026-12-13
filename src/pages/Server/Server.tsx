@@ -190,7 +190,7 @@ export const Server: React.FC = () => {
                     </div>
                     <div className={styles.infoRow}>
                         <p className={styles.label}>Stability:</p>
-                        <p className={styles.value}>{Math.round(server.stability * 100)}%</p>
+                        <p className={styles.value}>{Math.round((server.stability ?? 0) * 100)}%</p>
                     </div>
                 </aside>
             </div>
