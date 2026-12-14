@@ -33,17 +33,17 @@
     "typescript-eslint": "^8.58.0",
     "vite": "^8.0.4"
   },
-  "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
+  "description": "Serverscope website: Steam game servers with online, rank and uptime charts",
   "main": "eslint.config.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fineput/serversrope.git"
+    "url": "git+https://github.com/valeriiyakushenko/Serverscope-FrontEnd.git"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/fineput/serversrope/issues"
+    "url": "https://github.com/valeriiyakushenko/Serverscope-FrontEnd/issues"
   },
-  "homepage": "https://github.com/fineput/serversrope#readme"
+  "homepage": "https://serverscope.org"
 }
