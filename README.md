@@ -1,73 +1,119 @@
-# React + TypeScript + Vite
+# Serverscope FrontEnd
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![deploy](https://github.com/valeriiyakushenko/Serverscope-FrontEnd/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/valeriiyakushenko/Serverscope-FrontEnd/actions/workflows/deploy.yml)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Redux Toolkit](https://img.shields.io/badge/RTK%20Query-2-764ABC?logo=redux&logoColor=white)
+![Sass](https://img.shields.io/badge/SCSS-modules-CC6699?logo=sass&logoColor=white)
+![nginx](https://img.shields.io/badge/nginx-image-009639?logo=nginx&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Currently, two official plugins are available:
+The Serverscope website lists the games and their servers. For each server it shows rank, players online and charts of online, rank and uptime.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live: [serverscope.org](https://serverscope.org)**
 
-## React Compiler
+It is one of the three parts of **Serverscope**: [Worker](https://github.com/valeriiyakushenko/Serverscope-Worker) (data collector) · [BackEnd](https://github.com/valeriiyakushenko/Serverscope-BackEnd) (REST API) · FrontEnd.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Serverscope home page](docs/home.png)
 
-## Expanding the ESLint configuration
+## How Serverscope fits together
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```mermaid
+flowchart LR
+    steam["Steam Web API"] -->|every 15 min| worker["Worker<br/>collect · store · rank · forecast"]
+    worker -->|writes| db[("PostgreSQL")]
+    db -->|reads| api["BackEnd<br/>REST API"]
+    api <-->|cache · rate limits| redis[("Redis")]
+    api -->|HTTP| web["<b>FrontEnd</b><br/>website"]
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+    classDef current fill:#257de0,stroke:#1757ac,color:#ffffff
+    class web current
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The website talks only to the BackEnd, through `/api`. All data comes from the Worker, which collects the server lists from Steam every 15 minutes and ranks the servers once a day.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Pages
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Home** shows the six games with the most players. Each card has a sparkline of the last 24 hours and the number of servers online now.
+
+**Game servers** lists the servers of one game. You can search by name, filter by map, IP address, online status and VAC, and sort by rank, players or name. Each row has a 24-hour sparkline and a button that copies the address.
+
+![Servers of Rust, sorted by rank](docs/game-servers.png)
+
+**Server** shows charts of players online, daily rank and uptime for 1, 3, 7 or 30 days, next to the current details: players, ports, status, popularity and stability.
+
+![Server page with online, rank and uptime charts](docs/server.png)
+
+**Games** is the catalog of all 15 tracked games, with search, sorting and pages.
+
+## How it is built
+
+- **Data**: RTK Query, one API slice with an endpoint per BackEnd route. Responses are cached by their request arguments.
+- **Charts**: Recharts, as area charts on the server page and sparklines in lists.
+- **Styles**: SCSS modules with shared color tokens, in a dark theme with a lime accent. The background is a WebGL light-ray effect built with [ogl](https://github.com/oframe/ogl).
+- **Production**: a two-stage Docker image. The first stage runs `npm run build`, so a type error means no image. The final stage is nginx: it serves the static files, sends `/api/*` to the BackEnd, returns `index.html` for every page path and caches hashed assets for a year.
+
+### In progress
+
+- A forecast line on the online charts. The Worker already computes forecasts for games and top servers.
+- A list of fast-growing servers, separate from the rating.
+
+## Quick start
+
+You need Node.js 24 (the version in the Docker image) and a running [BackEnd](https://github.com/valeriiyakushenko/Serverscope-BackEnd) on `http://localhost:3000`.
+
+```bash
+git clone https://github.com/valeriiyakushenko/Serverscope-FrontEnd.git
+cd Serverscope-FrontEnd
+npm ci
+npm run dev        # http://localhost:5173, /api is proxied to localhost:3000
 ```
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Vite dev server; `/api/*` goes to the BackEnd without the prefix |
+| `npm run build` | type check (`tsc -b`) and production build to `dist/` |
+| `npm run preview` | serve the built `dist/` |
+| `npm run lint` | ESLint |
+
+The app itself needs no environment variables: it always calls `/api` on its own origin.
+
+<details>
+<summary><b>Docker and deployment</b></summary>
+
+```bash
+docker build -t serverscope-frontend .
+docker run -d -p 8080:80 -e BACKEND_URL=http://host.docker.internal:3000 serverscope-frontend
+```
+
+| Variable | Purpose |
+|---|---|
+| `BACKEND_URL` | where nginx sends `/api/*`, without a trailing slash |
+
+We work in `dev`. A push to `main` is a deploy: [GitHub Actions](.github/workflows/deploy.yml) builds the image and publishes it to GitHub Container Registry, and Watchtower installs it on our server. The site is published at [serverscope.org](https://serverscope.org) through a Cloudflare Tunnel, so no ports are open on the server. The same address serves the API under `/api`, with Swagger at [/api/v1/docs](https://serverscope.org/api/v1/docs).
+
+</details>
+
+## Project structure
+
+```
+src/
+  App.tsx           routes and the page frame
+  pages/            Home, Games, GameServers, Server
+  components/       game cards and tables, sparklines, status badge, backgrounds
+  layout/           navbar, footer, background
+  services/         RTK Query API slice and endpoints
+  store/            Redux store
+  styles/           color tokens
+```
+
+## Authors
+
+- **Valerii Yakushenko** ([@valeriiyakushenko](https://github.com/valeriiyakushenko)): architecture, BackEnd, Worker, database, infrastructure, rating, forecasting
+- **Sofiia Podopryhora** ([@sofiiapodopryhora](https://github.com/sofiiapodopryhora)): design, math models, rating, forecasting
+- **Yaroslav Olefirenko** ([@fineput](https://github.com/fineput)): website, public API
+
+## License
+
+[MIT](LICENSE)
