@@ -1,6 +1,5 @@
 import type React from "react";
 import gameIcon from '../../img/svg/game.svg'
-import settingIcon from '../../img/svg/setting.svg'
 import mapIcon from '../../img/svg/map.svg'
 import styles from './Server.module.scss'
 import { useParams } from "react-router-dom";
@@ -74,15 +73,6 @@ export const Server: React.FC = () => {
                     </div>
                     <h3 className={styles.name}>{game?.name || "Unknown game"}</h3>
                     <p className={styles.description}>{server.players}/{server.maxPlayers} players</p>
-                </div>
-
-                <div className={styles.statsCard}>
-                    <div className={styles.header}>
-                        <img src={settingIcon} alt="settingIcon" />
-                        <p className={styles.title}>MODDED</p>
-                    </div>
-                    <h3 className={styles.name}>No modded</h3>
-                    <p className={styles.description}>Current mode</p>
                 </div>
 
                 <div className={styles.statsCard}>
