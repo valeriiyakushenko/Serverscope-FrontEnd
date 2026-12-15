@@ -8,6 +8,7 @@ interface TableStats {
   totalServers: number;
   gamesTracked: number;
   totalPlayers: number;
+  lastUpdate: string;
 }
 
 function Games() {
@@ -18,6 +19,7 @@ function Games() {
       totalServers: 0,
       gamesTracked: 0,
       totalPlayers: 0,
+      lastUpdate: '',
     }
   )
 
@@ -71,10 +73,10 @@ function Games() {
                 
               </div>
               <div className={styles.statCard}>
-                <span className={styles.statCard__label}>Tracking Update</span>
+                <span className={styles.statCard__label}>Last Update</span>
                 <div className={styles.value_container}>
                   <img src={driver}/>
-                  <span className={styles.statCard__value}>11,402</span>
+                  <span className={styles.statCard__value}>{stats.lastUpdate ? new Date(stats.lastUpdate).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'}</span>
                 </div>
               </div>
             </div>
