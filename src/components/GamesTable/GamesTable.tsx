@@ -65,7 +65,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalcu
             setSortOrder(prev => prev === 'asc' ? 'desc' : 'asc');
         } else {
             setSortBy(field);
-            setSortOrder('desc');
+            setSortOrder(field === 'name' ? 'asc' : 'desc');
         }
         setPage(1);
     };

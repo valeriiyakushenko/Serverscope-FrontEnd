@@ -38,7 +38,7 @@ export const ServersTable: React.FC<ServersTableProps> = ({
             const nextOrder = sortOrder === "asc" ? "desc" : "asc";
             onChangeSort(field, nextOrder);
         } else {
-            onChangeSort(field, "desc");
+            onChangeSort(field, field === "players" ? "desc" : "asc");
         }
     };
 
