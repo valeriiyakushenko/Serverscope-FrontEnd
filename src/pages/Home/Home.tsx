@@ -16,7 +16,7 @@ function Home() {
     const games = data?.gamesList || [];
     const topSixGames = games.slice(0, 6);
     
-    const totalOnline = games.reduce((sum: number, game: GameItem) => sum + (game.players || 0), 0);
+    const totalOnline = games.reduce((sum: number, game: GameItem) => sum + (game.servers || 0), 0);
 
     if (isLoading) {
         return (
