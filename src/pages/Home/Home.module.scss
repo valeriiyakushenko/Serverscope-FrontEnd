@@ -2,6 +2,12 @@
     margin: 0 auto;
 }
 
+.centerContainer {
+    padding: 40px;
+    color: $white_text;
+    text-align: center;
+}
+
 .homeHeader {
     display: flex;
     flex-direction: column;

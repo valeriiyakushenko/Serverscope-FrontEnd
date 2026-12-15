@@ -2,6 +2,7 @@ import { useGetGamesQuery } from '../../services/gamesApi';
 import ServerStatus from '../../components/ServerStatus/ServerStatus';
 import GameCard from '../../components/GameCard/GameCard';
 import styles from './Home.module.scss';
+import { errorText } from '../../services/errorText';
 import featuredIcon from '../../img/svg/featured.svg';
 import type { GameItem } from '../../services/types/game.type';
 
@@ -29,7 +30,7 @@ function Home() {
     if (error) {
         return (
             <div className={styles.centerContainer}>
-                <div className={styles.error}>Failed to load server infrastructure data.</div>
+                <div className={styles.error}>{errorText(error, 'Failed to load server infrastructure data.')}</div>
             </div>
         );
     }
