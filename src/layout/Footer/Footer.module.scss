@@ -16,12 +16,10 @@
         align-items: center;
         color: rgba($color: $white_text, $alpha: 0.4);
         font-weight: 300;
-    }
 
-    .links {
-        display: flex;
-        gap: 2rem;
-        color: rgba($color: #E5FF9C, $alpha: 0.83);
-        font-weight: 400;
+        a {
+            color: rgba($color: #E5FF9C, $alpha: 0.83);
+            font-weight: 400;
+        }
     }
 }

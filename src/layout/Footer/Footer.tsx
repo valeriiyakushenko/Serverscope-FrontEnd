@@ -4,15 +4,8 @@ function Footer() {
   return (
     <footer className={styles.footer}>
         <div className={styles.info}>
-            <p>© ServerScope LLC. All rights reserved. All trademarks are property of their respective owners.</p>
+            <p>© <a href="https://github.com/valeriiyakushenko/Serverscope-FrontEnd" target="_blank" rel="noreferrer">Serverscope</a>. All trademarks are property of their respective owners.</p>
             <p>Powered by Steam</p>
-        </div>
-        <div className={styles.links}>
-            <a href="#">Contact Us</a>
-            <a href="#"> Add Server</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Refund Policy</a>
         </div>
     </footer>
   )
