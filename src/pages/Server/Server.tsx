@@ -6,6 +6,7 @@ import styles from './Server.module.scss'
 import { useParams } from "react-router-dom";
 import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery } from "../../services/serverApi";
 import { useGetGameByIdQuery } from "../../services/gamesApi";
+import { errorText } from "../../services/errorText";
 import { useState } from "react";
 import { ServerChart } from "./component/ServerChart/ServerChart";
 
@@ -24,17 +25,17 @@ export const Server: React.FC = () => {
 
     const {data: server, isLoading, error} = useGetServerByIdQuery(id || '');
 
-    const { data: chartData, isLoading: isChartLoading } = useGetServerChartQuery(
+    const { currentData: chartData, isFetching: isChartLoading, error: chartError } = useGetServerChartQuery(
         { id: id || '', period: selectedPeriod },
         { skip: !id }
     );
 
-    const { data: rankChartData, isLoading: isRankChartLoading } = useGetServerRankChartQuery(
+    const { currentData: rankChartData, isFetching: isRankChartLoading, error: rankChartError } = useGetServerRankChartQuery(
         { id: id || '', period: selectedPeriod === "24h" ? "3d" : selectedPeriod},
         { skip: !id }
     );
 
-    const { data: uptimeChartData, isLoading: isUptimeLoading } = useGetServerUptimeChartQuery(
+    const { currentData: uptimeChartData, isFetching: isUptimeLoading, error: uptimeChartError } = useGetServerUptimeChartQuery(
         { id: id || '', period: selectedPeriod },
         { skip: !id }
     );
@@ -54,7 +55,7 @@ export const Server: React.FC = () => {
     if (error || !server) {
         return (
             <div className={styles.centerContainer}>
-                <div className={styles.error}>Server not found or API error.</div>
+                <div className={styles.error}>{errorText(error, 'Server not found or API error.')}</div>
             </div>
         );
     }
@@ -115,8 +116,10 @@ export const Server: React.FC = () => {
 
                         <div className={styles.chartWrapper}>
                             <h3 className={styles.chartTitle}>Players count</h3>
-                            {isChartLoading ? (
+                            {isChartLoading && !chartData ? (
                                 <div className={styles.chartLoader}>Loading chart...</div>
+                            ) : chartError ? (
+                                <div className={styles.chartError}>{errorText(chartError, 'Failed to load the chart. Please try again later.')}</div>
                             ) : chartData?.points && chartData.points.length > 0 ? (
                                 <ServerChart 
                                     data={chartData.points} 
@@ -131,8 +134,10 @@ export const Server: React.FC = () => {
 
                         <div className={styles.chartWrapper}>
                             <h3 className={styles.chartTitle}>Server Rank</h3>
-                            {isRankChartLoading ? (
+                            {isRankChartLoading && !rankChartData ? (
                                 <div className={styles.chartLoader}>Loading chart...</div>
+                            ) : rankChartError ? (
+                                <div className={styles.chartError}>{errorText(rankChartError, 'Failed to load the chart. Please try again later.')}</div>
                             ) : rankChartData?.points && rankChartData.points.length > 0 ? (
                                 <ServerChart 
                                     data={rankChartData.points} 
@@ -147,8 +152,10 @@ export const Server: React.FC = () => {
 
                         <div className={styles.chartWrapper}>
                             <h3 className={styles.chartTitle}>Server Uptime</h3>
-                            {isUptimeLoading ? (
+                            {isUptimeLoading && !uptimeChartData ? (
                                 <div className={styles.chartLoader}>Loading uptime chart...</div>
+                            ) : uptimeChartError ? (
+                                <div className={styles.chartError}>{errorText(uptimeChartError, 'Failed to load the chart. Please try again later.')}</div>
                             ) : uptimeChartData?.points && uptimeChartData.points.length > 0 ? (
                                 <ServerChart 
                                     data={uptimeChartData.points} 

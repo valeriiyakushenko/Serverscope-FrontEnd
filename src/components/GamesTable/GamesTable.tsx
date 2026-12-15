@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react"
 import { useGetGamesQuery } from "../../services/gamesApi"
 import styles from './GamesTable.module.scss'
 import { GameRow } from "../GameRow/GameRow"
+import { skipToken } from '@reduxjs/toolkit/query'
+import { useDebounced } from '../../hooks/useDebounced'
+import { errorText } from '../../services/errorText'
 import arrow from '../../img/svg/arrow-right.svg'
 
 interface GamesTableProps {
@@ -18,7 +21,12 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalcu
         setPage(1);
     }, [searchTerm]);
 
-    const { data, isLoading, isFetching } = useGetGamesQuery({ page, sortBy, sortOrder, search: searchTerm });
+    const search = useDebounced(searchTerm);
+    const isTyping = search !== searchTerm;
+
+    const { currentData: data, isFetching, error } = useGetGamesQuery(
+        isTyping ? skipToken : { page, sortBy, sortOrder, search }
+    );
 
     useEffect(() => {
         if (data && data.gamesList) {
@@ -34,8 +42,12 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalcu
         }
     }, [data, onStatsCalculated]);
 
-    if (isLoading) {
+    if (isTyping || isFetching) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center', fontSize: '18px' }}>Loading real-time data...</div>;
+    }
+
+    if (error) {
+        return <div style={{ color: '#fff', padding: '40px', textAlign: 'center', fontSize: '18px' }}>{errorText(error, 'Failed to load games. Please try again later.')}</div>;
     }
 
     if (!data || !data.gamesList || data.gamesList.length === 0) {
@@ -88,13 +100,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalcu
                     </div>
                 </div>
 
-                <div 
-                    className={styles.tableBody} 
-                    style={{ 
-                        opacity: isFetching ? 0.6 : 1, 
-                        transition: 'opacity 0.15s ease' 
-                    }}
-                >
+                <div className={styles.tableBody}>
                     {data.gamesList.map((game) => (
                         <GameRow 
                             key={game.id} 

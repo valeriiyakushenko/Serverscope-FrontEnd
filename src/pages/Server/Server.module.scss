@@ -169,7 +169,22 @@
             text-align: center;
             margin: 0;
         }
+
+        // as tall as a chart, so the page does not jump while a period loads
+        .chartLoader,
+        .chartError {
+            display: grid;
+            place-items: center;
+            height: 200px;
+            color: #87898A;
+        }
     }
+}
+
+.centerContainer {
+    padding: 40px;
+    color: #ffffff;
+    text-align: center;
 }
 
 .serverInfo {

@@ -7,6 +7,8 @@ import { useState } from "react";
 import { FilterInput } from "./components/FilterInput";
 import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
+import { useDebounced } from "../../hooks/useDebounced";
+import { errorText } from "../../services/errorText";
 
 export const GameServers: React.FC = () => {
     const { id } = useParams<{ id: string }>();
@@ -15,10 +17,9 @@ export const GameServers: React.FC = () => {
     const [sortBy, setSortBy] = useState('rank');
     const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
-    const [search, setSearch] = useState('');
-    const [location, setLocation] = useState('');
-    const [map, setMap] = useState('');
-    const [address, setAddress] = useState('');
+    const [filters, setFilters] = useState({ search: '', location: '', map: '', address: '' });
+    const debouncedFilters = useDebounced(filters);
+    const isTyping = filters !== debouncedFilters;
     
     const [isOnline, setIsOnline] = useState<boolean | undefined>(undefined);
     const [isSecure, setIsSecure] = useState<boolean | undefined>(undefined);
@@ -39,10 +40,10 @@ export const GameServers: React.FC = () => {
         setPage(1);
     }; 
 
-    const handleAddressChange = (val: string) => { setAddress(val); setPage(1); };
-    const handleSearchChange = (val: string) => { setSearch(val); setPage(1); };
-    const handleLocationChange = (val: string) => { setLocation(val); setPage(1); };
-    const handleMapChange = (val: string) => { setMap(val); setPage(1); };
+    const handleFilterChange = (field: keyof typeof filters) => (val: string) => {
+        setFilters(prev => ({ ...prev, [field]: val }));
+        setPage(1);
+    };
 
     const targetAppid = id ? Number(id) : null;
 
@@ -50,17 +51,14 @@ export const GameServers: React.FC = () => {
         targetAppid !== null ? targetAppid : skipToken
     );
 
-    const { data: serversData, isLoading: isServersLoading, isFetching: isServersFetching } = useGetServersQuery(
-        targetAppid !== null ? {
+    const { currentData: serversData, isFetching: isServersFetching, error: serversError } = useGetServersQuery(
+        targetAppid !== null && !isTyping ? {
             appid: targetAppid,
             page,
             limit: 15,
             sortBy,
             sortOrder,
-            search,
-            map,
-            location,
-            address,
+            ...debouncedFilters,
             isOnline,
             isSecure
         } : skipToken
@@ -71,7 +69,7 @@ export const GameServers: React.FC = () => {
     }
 
     if (gameError || !game) {
-        return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Error loading game data. Game not found.</div>;
+        return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(gameError, 'Error loading game data. Game not found.')}</div>;
     }
 
     const formattedServers = (serversData?.data || []).map(server => ({
@@ -101,10 +99,10 @@ export const GameServers: React.FC = () => {
 
             <div className={styles.filterCard}>
                 <div className={styles.filterGrid}>
-                    <FilterInput label="Search" placeholder="Search..." value={search} onChange={handleSearchChange} />
-                    <FilterInput label="Location" placeholder="Region" value={location} onChange={handleLocationChange} />
-                    <FilterInput label="Search by map" placeholder="Map" value={map} onChange={handleMapChange} />
-                    <FilterInput label="Address" placeholder="IP Address" value={address} onChange={handleAddressChange} />
+                    <FilterInput label="Search" placeholder="Search..." value={filters.search} onChange={handleFilterChange('search')} />
+                    <FilterInput label="Location" placeholder="Region" value={filters.location} onChange={handleFilterChange('location')} />
+                    <FilterInput label="Search by map" placeholder="Map" value={filters.map} onChange={handleFilterChange('map')} />
+                    <FilterInput label="Address" placeholder="IP Address" value={filters.address} onChange={handleFilterChange('address')} />
                 </div>
                 <div className={styles.statusRow}>
                     <span className={styles.statusLabel}>Status</span>
@@ -131,8 +129,10 @@ export const GameServers: React.FC = () => {
                 </div>
             </div>
 
-            {isServersLoading || isServersFetching ? (
+            {isTyping || isServersFetching ? (
                 <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Updating servers list...</div>
+            ) : serversError ? (
+                <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(serversError, 'Failed to load servers. Please try again later.')}</div>
             ) : (
                 <ServersTable 
                     serversList={formattedServers} 
