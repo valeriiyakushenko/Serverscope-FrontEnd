@@ -173,3 +173,32 @@
         }
     }
 }
+
+@media (max-width: 768px) {
+    .gamesHeader__title {
+        h2 {
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 16px;
+        }
+    }
+
+    .statsGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .statCard {
+        width: auto;
+        height: 96px;
+
+        &__label,
+        &__value {
+            font-size: 16px;
+        }
+    }
+}

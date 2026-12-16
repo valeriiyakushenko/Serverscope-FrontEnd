@@ -70,3 +70,29 @@
     display: block;
     width: 100%;
 }
+
+@media (max-width: 768px) {
+    .row {
+        grid-template-columns: 56px minmax(0, 1fr) 72px 72px;
+        gap: 8px;
+        padding-right: 12px;
+
+        .imageContainer {
+            width: 56px;
+        }
+
+        .gameName {
+            padding-left: 0;
+            font-size: 14px;
+            white-space: normal;
+        }
+
+        .graphContainer {
+            display: none;
+        }
+
+        .count {
+            font-size: 14px;
+        }
+    }
+}

@@ -133,3 +133,34 @@
         color: rgba(255, 255, 255, 0.69); 
     }
 }
+
+@media (max-width: 768px) {
+    .container {
+        margin-top: 0;
+    }
+
+    .header {
+        grid-template-columns: 56px minmax(0, 1fr) 80px;
+        gap: 8px;
+        padding: 16px 12px;
+
+        div {
+            font-size: 13px;
+            white-space: normal;
+        }
+
+        // chart is hidden, address goes under the name
+        div:nth-child(3),
+        div:nth-child(5) {
+            display: none;
+        }
+
+        div:nth-child(4) {
+            margin-left: 0;
+        }
+    }
+
+    .pagination {
+        padding: 0 12px 24px;
+    }
+}

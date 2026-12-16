@@ -235,3 +235,61 @@
         }
     }
 }
+
+@media (max-width: 768px) {
+    .pageContainer {
+        padding: 0;
+        gap: 20px;
+    }
+
+    .header .serverTitle {
+        font-size: 22px;
+        overflow-wrap: anywhere;
+    }
+
+    .statsGrid {
+        gap: 12px;
+
+        .statsCard {
+            height: auto;
+            min-height: 124px;
+            padding: 12px;
+
+            .name {
+                max-width: 100%;
+                margin: 10px 0;
+                font-size: 16px;
+                text-align: center;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+        }
+    }
+
+    .mainContent {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .analytics {
+        flex: none;
+
+        .analyticsCard {
+            padding: 20px 16px;
+        }
+
+        .analyticsHeader {
+            flex-direction: column;
+            gap: 16px;
+
+            .analyticsTitle {
+                text-align: center;
+            }
+        }
+    }
+
+    .serverInfo {
+        width: 100%;
+        padding: 20px 16px;
+    }
+}

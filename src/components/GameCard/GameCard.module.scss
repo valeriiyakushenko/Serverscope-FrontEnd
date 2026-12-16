@@ -98,3 +98,9 @@
         color: rgba($color: #ffffff, $alpha: .56);
     }
 }
+
+@media (max-width: 768px) {
+    .card__title {
+        text-align: left;
+    }
+}

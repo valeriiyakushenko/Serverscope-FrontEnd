@@ -102,3 +102,25 @@
         color: rgba(255, 255, 255, 0.69); 
     }
 }
+
+@media (max-width: 768px) {
+    .header {
+        grid-template-columns: minmax(0, 1fr) 72px 72px;
+        gap: 8px;
+        padding: 16px 12px;
+
+        div {
+            font-size: 13px;
+        }
+
+        // placeholders of the name and chart columns
+        div:nth-child(2),
+        div:nth-child(3) {
+            display: none;
+        }
+    }
+
+    .pagination {
+        padding: 0 12px 24px;
+    }
+}

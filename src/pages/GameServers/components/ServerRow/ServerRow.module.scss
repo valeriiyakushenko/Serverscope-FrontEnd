@@ -72,3 +72,31 @@
         }
     }
 }
+
+@media (max-width: 768px) {
+    .row {
+        grid-template-columns: 56px minmax(0, 1fr) 80px;
+        gap: 4px 8px;
+        padding: 12px;
+
+        .rank,
+        .serverName,
+        .players {
+            font-size: 14px;
+        }
+
+        .serverName {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .graphContainer {
+            display: none;
+        }
+
+        .address {
+            grid-column: 2 / -1;
+            font-size: 13px;
+        }
+    }
+}

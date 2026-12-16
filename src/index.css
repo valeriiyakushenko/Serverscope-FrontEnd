@@ -85,3 +85,10 @@ textarea {
     resize: vertical;
     /* Дозволяє змінювати розмір лише по вертикалі */
 }
+
+@media (max-width: 768px) {
+    /* every element inherits it, so width: 100% with padding fits the screen */
+    html {
+        box-sizing: border-box;
+    }
+}

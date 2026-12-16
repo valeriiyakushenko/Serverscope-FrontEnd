@@ -23,3 +23,14 @@
         }
     }
 }
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 32px 20px;
+
+        .info {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+}

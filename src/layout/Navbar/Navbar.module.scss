@@ -75,3 +75,25 @@ nav {
 .disabledItem {
     cursor: not-allowed; 
 }
+
+@media (max-width: 768px) {
+    nav {
+        padding: 12px 20px;
+    }
+
+    .navbar_container {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .navigation {
+        order: 1;
+        width: 100%;
+    }
+
+    .navbar_menu {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+}

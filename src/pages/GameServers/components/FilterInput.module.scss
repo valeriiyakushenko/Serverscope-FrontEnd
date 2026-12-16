@@ -61,3 +61,14 @@
 .inputField:focus ~ .searchIcon {
     opacity: 0.9;
 }
+
+@media (max-width: 768px) {
+    .inputField {
+        padding: 0 36px 0 16px;
+        font-size: 16px; // iOS zooms the page in on focus when it is smaller
+    }
+
+    .searchIcon {
+        right: 14px;
+    }
+}
