@@ -1,5 +1,5 @@
 import { baseApi } from "./baseApi";
-import type { GetServersBackendResponse } from "./types/server.types";
+import type { Forecast, GetServersBackendResponse } from "./types/server.types";
 import type { ServerItem } from "./types/server.types";
 
 export const serverApi = baseApi.injectEndpoints({
@@ -69,6 +69,10 @@ export const serverApi = baseApi.injectEndpoints({
         getServerUptimeChart: builder.query<{ points: { time: string; uptimeRatio: number }[] }, { id: string; period: string }>({
             query: ({ id, period }) => `servers/${id}/uptime-chart?period=${period}`,
         }),
+
+        getServerForecast: builder.query<Forecast, string>({
+            query: (id) => `servers/${id}/forecast`,
+        }),
     })
 })
 
@@ -77,5 +81,6 @@ export const {
     useGetServerByIdQuery,
     useGetServerChartQuery,
     useGetServerRankChartQuery,
-    useGetServerUptimeChartQuery
+    useGetServerUptimeChartQuery,
+    useGetServerForecastQuery
 } = serverApi;

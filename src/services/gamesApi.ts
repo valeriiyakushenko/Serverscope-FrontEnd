@@ -1,5 +1,6 @@
 import { baseApi } from './baseApi';
 import type { GameItem, TransformedGamesResponse, GetGamesBackendResponse } from './types/game.type';
+import type { Forecast } from './types/server.types';
 
 export const gamesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -26,11 +27,16 @@ export const gamesApi = baseApi.injectEndpoints({
     getGameById: builder.query<GameItem, number | string>({
       query: (id) => `/games/${id}`,
     }),
+
+    getGameForecast: builder.query<Forecast, number>({
+      query: (id) => `/games/${id}/forecast`,
+    }),
   }),
   overrideExisting: false,
 });
 
 export const { 
   useGetGamesQuery, 
-  useGetGameByIdQuery 
+  useGetGameByIdQuery,
+  useGetGameForecastQuery
 } = gamesApi;

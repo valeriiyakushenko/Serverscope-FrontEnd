@@ -1,10 +1,11 @@
 import type React from "react";
 import { useParams } from "react-router-dom";
-import { useGetGameByIdQuery } from "../../services/gamesApi";
+import { useGetGameByIdQuery, useGetGameForecastQuery } from "../../services/gamesApi";
 import { useGetServersQuery } from "../../services/serverApi";
 import styles from './GameServers.module.scss';
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FilterInput } from "./components/FilterInput";
+import { ServerChart } from "../Server/component/ServerChart/ServerChart";
 import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useDebounced } from "../../hooks/useDebounced";
@@ -64,6 +65,21 @@ export const GameServers: React.FC = () => {
         } : skipToken
     );
 
+    // An extra: without it, or when it fails, the chart shows only the last 24 hours
+    const { currentData: forecast } = useGetGameForecastQuery(targetAppid !== null ? targetAppid : skipToken);
+
+    // shortcut: hourly_online comes without times, only as "24 whole hours before the update"; it can be an hour off
+    // for the few minutes between the collection at :00 and the rollup. Use a game chart route once the site has one
+    const hourlyPoints = useMemo(() => {
+        if (!game?.hourly_online) return [];
+        const hour = 3_600_000;
+        const end = Math.floor(new Date(game.updated_at).getTime() / hour) * hour;
+        return game.hourly_online.map((players, i, all) => ({
+            time: new Date(end - (all.length - i) * hour).toISOString(),
+            players,
+        }));
+    }, [game]);
+
     if (isGameLoading) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Loading game details...</div>;
     }
@@ -96,6 +112,19 @@ export const GameServers: React.FC = () => {
                     </div>
                 </div>
             </div>
+
+            {hourlyPoints.length > 0 && (
+                <div className={styles.chartCard}>
+                    <h2>Players count</h2>
+                    <ServerChart
+                        data={hourlyPoints}
+                        dataKey="players"
+                        timeRange={forecast?.points.length ? "7d" : "24h"}
+                        forecast={forecast?.points}
+                        tickInterval={forecast?.points.length ? 23 : undefined}
+                    />
+                </div>
+            )}
 
             <div className={styles.filterCard}>
                 <div className={styles.filterGrid}>

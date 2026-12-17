@@ -23,6 +23,11 @@ export interface ServerItem {
   createdAt?: string;
 }
 
+export interface Forecast {
+  madeAt: string | null;
+  points: { time: string; players: number; model: string }[];
+}
+
 export interface GetServersBackendResponse {
   data: ServerItem[];
   total: number;

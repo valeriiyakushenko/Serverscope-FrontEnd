@@ -3,7 +3,7 @@ import gameIcon from '../../img/svg/game.svg'
 import mapIcon from '../../img/svg/map.svg'
 import styles from './Server.module.scss'
 import { useParams } from "react-router-dom";
-import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery } from "../../services/serverApi";
+import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery, useGetServerForecastQuery } from "../../services/serverApi";
 import { useGetGameByIdQuery } from "../../services/gamesApi";
 import { errorText } from "../../services/errorText";
 import { useState } from "react";
@@ -39,6 +39,9 @@ export const Server: React.FC = () => {
         { skip: !id }
     );
         
+    // An extra: without it, or when it fails, the page stays as it is
+    const { currentData: forecast } = useGetServerForecastQuery(id || '', { skip: !id });
+
     const {data: game, isLoading: isGameLoading} = useGetGameByIdQuery(server?.appid || 0, {
         skip: !server?.appid
     })
@@ -116,6 +119,7 @@ export const Server: React.FC = () => {
                                     dataKey="players" 
                                     timeRange={selectedPeriod === "24h" ? "24h" : "3d"}
                                     lineColor="#E5FF9C"
+                                    forecast={forecast?.points}
                                 />
                             ) : (
                                 <div className={styles.chartError}>No player statistics available</div>
