@@ -28,6 +28,18 @@ export interface Forecast {
   points: { time: string; players: number; model: string }[];
 }
 
+export interface ServerFlags {
+  from: string | null;
+  to: string | null;
+  flags: {
+    rule: string;
+    class: 'hard' | 'soft' | 'info';
+    active: boolean;
+    days: string[]; // latest first
+    reason: string;
+  }[];
+}
+
 export interface GetServersBackendResponse {
   data: ServerItem[];
   total: number;

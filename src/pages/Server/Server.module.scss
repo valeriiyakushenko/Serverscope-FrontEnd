@@ -20,6 +20,42 @@
     }
 }
 
+.flags {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 12px;
+        padding: 14px 20px;
+        border: 1px solid;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, 0.4);
+        color: #ffffff;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .flagHard {
+        border-color: #FF5C5C;
+
+        strong {
+            color: #FF5C5C;
+        }
+    }
+
+    .flagSoft {
+        border-color: #87898A;
+    }
+
+    .flagDays {
+        color: rgba(255, 255, 255, 0.5);
+    }
+}
+
 .statsGrid {
     display: flex;
     justify-content: space-between;

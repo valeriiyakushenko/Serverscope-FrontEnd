@@ -3,7 +3,7 @@ import gameIcon from '../../img/svg/game.svg'
 import mapIcon from '../../img/svg/map.svg'
 import styles from './Server.module.scss'
 import { useParams } from "react-router-dom";
-import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery, useGetServerForecastQuery } from "../../services/serverApi";
+import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery, useGetServerForecastQuery, useGetServerFlagsQuery } from "../../services/serverApi";
 import { useGetGameByIdQuery } from "../../services/gamesApi";
 import { errorText } from "../../services/errorText";
 import { useState } from "react";
@@ -39,8 +39,10 @@ export const Server: React.FC = () => {
         { skip: !id }
     );
         
-    // An extra: without it, or when it fails, the page stays as it is
+    // Both are extras: without them, or when they fail, the page stays as it is
     const { currentData: forecast } = useGetServerForecastQuery(id || '', { skip: !id });
+    const { currentData: flags } = useGetServerFlagsQuery(id || '', { skip: !id });
+    const activeFlags = flags?.flags.filter((flag) => flag.active) ?? [];
 
     const {data: game, isLoading: isGameLoading} = useGetGameByIdQuery(server?.appid || 0, {
         skip: !server?.appid
@@ -67,6 +69,18 @@ export const Server: React.FC = () => {
             <header className={styles.header}>
                 <h1 className={styles.serverTitle}>{server.name}</h1>
             </header>
+
+            {activeFlags.length > 0 && (
+                <ul className={styles.flags}>
+                    {activeFlags.map((flag) => (
+                        <li key={flag.rule} className={flag.class === 'hard' ? styles.flagHard : styles.flagSoft}>
+                            <strong>{flag.class === 'hard' ? 'Suspected fake players' : 'Unusual online'}</strong>
+                            <span>{flag.reason}</span>
+                            <span className={styles.flagDays}>Last seen {flag.days[0]} (UTC), {flag.days.length} of the last 7 days</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
 
             <div className={styles.statsGrid}>
                 <div className={styles.statsCard}>

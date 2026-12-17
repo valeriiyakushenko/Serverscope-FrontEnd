@@ -1,5 +1,5 @@
 import { baseApi } from "./baseApi";
-import type { Forecast, GetServersBackendResponse } from "./types/server.types";
+import type { Forecast, GetServersBackendResponse, ServerFlags } from "./types/server.types";
 import type { ServerItem } from "./types/server.types";
 
 export const serverApi = baseApi.injectEndpoints({
@@ -73,6 +73,10 @@ export const serverApi = baseApi.injectEndpoints({
         getServerForecast: builder.query<Forecast, string>({
             query: (id) => `servers/${id}/forecast`,
         }),
+
+        getServerFlags: builder.query<ServerFlags, string>({
+            query: (id) => `servers/${id}/flags`,
+        }),
     })
 })
 
@@ -82,5 +86,6 @@ export const {
     useGetServerChartQuery,
     useGetServerRankChartQuery,
     useGetServerUptimeChartQuery,
-    useGetServerForecastQuery
+    useGetServerForecastQuery,
+    useGetServerFlagsQuery
 } = serverApi;
