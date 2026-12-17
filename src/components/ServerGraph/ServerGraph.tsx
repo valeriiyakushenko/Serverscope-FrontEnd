@@ -6,19 +6,7 @@ interface GraphProps {
 }
 
 const ServerGraph: React.FC<GraphProps> = ({ data }) => {
-    const rawData = data && data.length ? [...data] : [];
-
-    if (rawData.length > 2) {
-        if (rawData[0] < rawData[1] * 0.7) {
-            rawData[0] = rawData[1];
-        }
-        const lastIdx = rawData.length - 1;
-        if (rawData[lastIdx] < rawData[lastIdx - 1] * 0.7) {
-            rawData[lastIdx] = rawData[lastIdx - 1];
-        }
-    }
-
-    const chartData = rawData.map((value, index) => ({
+    const chartData = data.map((value, index) => ({
         name: index,
         value: value
     }));
