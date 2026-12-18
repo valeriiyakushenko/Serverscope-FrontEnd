@@ -58,15 +58,15 @@ export const serverApi = baseApi.injectEndpoints({
             query: (id) => `/servers/${id}`
         }),
 
-        getServerChart: builder.query<{ points: { time: string; players: number }[] }, { id: string; period: string }>({
+        getServerChart: builder.query<{ points: { time: string; players: number | null }[] }, { id: string; period: string }>({
             query: ({ id, period }) => `servers/${id}/chart?period=${period}`,
         }),
 
-        getServerRankChart: builder.query<{ points: { time: string; rank: number }[] }, { id: string; period: string }>({
+        getServerRankChart: builder.query<{ points: { time: string; rank: number | null }[] }, { id: string; period: string }>({
             query: ({ id, period }) => `servers/${id}/rank-chart?period=${period}`,
         }),
 
-        getServerUptimeChart: builder.query<{ points: { time: string; uptimeRatio: number }[] }, { id: string; period: string }>({
+        getServerUptimeChart: builder.query<{ points: { time: string; uptimeRatio: number | null }[] }, { id: string; period: string }>({
             query: ({ id, period }) => `servers/${id}/uptime-chart?period=${period}`,
         }),
 

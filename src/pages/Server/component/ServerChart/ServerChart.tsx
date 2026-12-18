@@ -114,10 +114,10 @@ export const ServerChart: React.FC<ServerChartProps> = ({
                             ? new Date(time).toLocaleString([], { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
                             : displayTime}
                     </p>
-                    {fact && fact.value != null && <p style={{ color: lineColor, margin: "2px 0 0 0", fontWeight: 600, fontSize: "14px" }}>
+                    {fact?.value != null ? <p style={{ color: lineColor, margin: "2px 0 0 0", fontWeight: 600, fontSize: "14px" }}>
                         {dataKey === "uptimeRatio" ? "Uptime" : dataKey === "rank" ? "Rank" : "Players"}: 
                         {dataKey === "uptimeRatio" ? `${fact.value}%` : dataKey === "rank" ? `#${fact.value}` : fact.value}
-                    </p>}
+                    </p> : hourForecast === undefined && <p style={{ color: "rgba(255,255,255,0.5)", margin: "2px 0 0 0", fontSize: "14px" }}>No data</p>}
                     {hourForecast !== undefined && <p style={{ color: FORECAST_COLOR, margin: "2px 0 0 0", fontWeight: 600, fontSize: "14px" }}>
                         Forecast: {hourForecast}
                     </p>}
@@ -184,13 +184,15 @@ export const ServerChart: React.FC<ServerChartProps> = ({
                         tickFormatter={(tick) => dataKey === "uptimeRatio" ? `${tick}%` : dataKey === "players" && tick >= 10_000 ? `${tick / 1000}k` : tick}
                     />
 
-                    <Tooltip content={<CustomTooltip />} filterNull={!hasForecast} />
+                    <Tooltip content={<CustomTooltip />} filterNull={false} />
 
                     <Area
                         type="monotone"
                         dataKey={dataKey}
                         stroke={lineColor}
                         strokeWidth={2}
+                        // a single day between empty ones has no line to draw, the round cap shows it as a dot
+                        strokeLinecap="round"
                         fillOpacity={1}
                         fill={`url(#colorUv-${dataKey})`}
                         dot={false}
