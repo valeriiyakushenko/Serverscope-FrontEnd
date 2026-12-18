@@ -24,6 +24,9 @@ export const Server: React.FC = () => {
     const [showForecast, setShowForecast] = useState(false);
     const [selectedPeriod, setSelectedPeriod] = useState<"24h" | "3d" | "7d" | "30d">("24h");
 
+    // rank is counted once a day, so one day would be a single point
+    const rankPeriod = selectedPeriod === "24h" ? "3d" : selectedPeriod;
+
     const {data: server, isLoading, error} = useGetServerByIdQuery(id || '');
 
     const { currentData: chartData, isFetching: isChartLoading, error: chartError } = useGetServerChartQuery(
@@ -32,7 +35,7 @@ export const Server: React.FC = () => {
     );
 
     const { currentData: rankChartData, isFetching: isRankChartLoading, error: rankChartError } = useGetServerRankChartQuery(
-        { id: id || '', period: selectedPeriod === "24h" ? "3d" : selectedPeriod},
+        { id: id || '', period: rankPeriod },
         { skip: !id }
     );
 
@@ -154,7 +157,7 @@ export const Server: React.FC = () => {
                                 <ServerChart 
                                     data={rankChartData.points} 
                                     dataKey="rank"
-                                    timeRange={selectedPeriod}
+                                    timeRange={rankPeriod}
                                     lineColor="#4FACFE"
                                 />
                             ) : (
