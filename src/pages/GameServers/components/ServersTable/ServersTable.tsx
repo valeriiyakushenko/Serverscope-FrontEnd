@@ -9,6 +9,7 @@ interface ServerItem {
     name: string;
     players: string;
     address: string;
+    country?: string | null;
 }
 
 interface ServersTableProps {

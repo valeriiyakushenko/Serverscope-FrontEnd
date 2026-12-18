@@ -7,6 +7,7 @@ import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQue
 import { useGetGameByIdQuery } from "../../services/gamesApi";
 import { errorText } from "../../services/errorText";
 import { useState } from "react";
+import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
 import { ServerChart } from "./component/ServerChart/ServerChart";
 
 const PERIOD_TABS = [
@@ -192,11 +193,11 @@ export const Server: React.FC = () => {
                     </div>
                     <div className={styles.infoRow}>
                         <p className={styles.label}>Game Port:</p>
-                        <p className={styles.value}>{server.ip}:{server.gamePort}</p>
+                        <p className={styles.value}><CountryFlag code={server.country} />{server.ip}:{server.gamePort}</p>
                     </div>
                     <div className={styles.infoRow}>
                         <p className={styles.label}>Query Port:</p>
-                        <p className={styles.value}>{server.ip}:{server.queryPort}</p>
+                        <p className={styles.value}><CountryFlag code={server.country} />{server.ip}:{server.queryPort}</p>
                     </div>
                     <div className={styles.infoRow}>
                         <p className={styles.label}>Status:</p>

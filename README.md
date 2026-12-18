@@ -117,3 +117,5 @@ src/
 ## License
 
 [MIT](LICENSE)
+
+Flag pictures in `public/flags` come from [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons) (MIT). Server countries: [IP Geolocation by DB-IP](https://db-ip.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -10,6 +10,7 @@ export interface ServerItem {
   isDedicated: boolean;
   os: string;
   region: number;
+  country?: string | null;
   maxPlayers: number;
   players: number;
   rank: number;

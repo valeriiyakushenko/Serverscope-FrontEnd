@@ -116,6 +116,7 @@ export const GameServers: React.FC = () => {
         name: server.name || "Unknown Server",
         players: `${server.players || 0}/${server.maxPlayers || 0}`,
         address: `${server.ip}:${server.gamePort}`,
+        country: server.country,
         graphData: server.hourlyOnline || []
     }));
 
