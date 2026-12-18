@@ -104,6 +104,13 @@
     align-items: center;
 }
 
+.sectionBar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
 // same look as the period tabs on the server page
 .periodTabs {
     display: flex;

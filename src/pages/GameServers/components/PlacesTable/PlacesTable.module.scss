@@ -1,0 +1,71 @@
+.message {
+    color: #ffffff;
+    padding: 40px;
+    text-align: center;
+}
+
+.card {
+    background: linear-gradient(135deg,
+        rgba(4, 5, 2, 0.64) 0%,
+        rgba(54, 63, 30, 0.34) 100%
+    );
+    backdrop-filter: blur(1px);
+    border-radius: 30px;
+    padding: 24px 40px;
+}
+
+.note {
+    color: #87898A;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0 0 12px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+        padding: 14px 0 14px 16px;
+        text-align: right;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+        &:first-child {
+            padding-left: 0;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    th {
+        font-weight: 700;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        padding: 16px;
+    }
+
+    .table {
+        font-size: 13px;
+
+        th,
+        td {
+            padding: 12px 0 12px 8px;
+        }
+
+        // map names are long and have no spaces to wrap at
+        th:first-child {
+            width: 48%;
+        }
+    }
+}

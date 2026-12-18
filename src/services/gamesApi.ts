@@ -1,5 +1,5 @@
 import { baseApi } from './baseApi';
-import type { GameItem, TransformedGamesResponse, GetGamesBackendResponse } from './types/game.type';
+import type { GameItem, GamePlaces, TransformedGamesResponse, GetGamesBackendResponse } from './types/game.type';
 import type { Forecast } from './types/server.types';
 
 export const gamesApi = baseApi.injectEndpoints({
@@ -31,6 +31,10 @@ export const gamesApi = baseApi.injectEndpoints({
     getGameForecast: builder.query<Forecast, number>({
       query: (id) => `/games/${id}/forecast`,
     }),
+
+    getGamePlaces: builder.query<GamePlaces, { appid: number; place: 'maps' | 'regions'; period: '24h' | '7d' }>({
+      query: ({ appid, place, period }) => ({ url: `/games/${appid}/${place}`, params: { period } }),
+    }),
   }),
   overrideExisting: false,
 });
@@ -38,5 +42,6 @@ export const gamesApi = baseApi.injectEndpoints({
 export const { 
   useGetGamesQuery, 
   useGetGameByIdQuery,
-  useGetGameForecastQuery
+  useGetGameForecastQuery,
+  useGetGamePlacesQuery
 } = gamesApi;

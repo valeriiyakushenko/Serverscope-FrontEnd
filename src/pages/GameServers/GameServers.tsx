@@ -6,18 +6,27 @@ import styles from './GameServers.module.scss';
 import { useMemo, useState } from "react";
 import { FilterInput } from "./components/FilterInput";
 import { ServerChart } from "../Server/component/ServerChart/ServerChart";
+import { PlacesTable } from "./components/PlacesTable/PlacesTable";
 import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useDebounced } from "../../hooks/useDebounced";
 import { errorText } from "../../services/errorText";
 
 const FORECAST_DAYS = [1, 3, 7];
+const SECTIONS = [
+    { label: "Servers", value: "servers" },
+    { label: "Maps", value: "maps" },
+    { label: "Regions", value: "regions" },
+] as const;
+const PLACE_PERIODS = ["24h", "7d"] as const;
 
 export const GameServers: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const [page, setPage] = useState(1);
     const [showForecast, setShowForecast] = useState(false);
     const [forecastDays, setForecastDays] = useState(1);
+    const [section, setSection] = useState<typeof SECTIONS[number]["value"]>("servers");
+    const [placePeriod, setPlacePeriod] = useState<typeof PLACE_PERIODS[number]>("24h");
 
     const [sortBy, setSortBy] = useState('rank');
     const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
@@ -160,52 +169,89 @@ export const GameServers: React.FC = () => {
                 </div>
             )}
 
-            <div className={styles.filterCard}>
-                <div className={styles.filterGrid}>
-                    <FilterInput label="Search" placeholder="Search..." value={filters.search} onChange={handleFilterChange('search')} />
-                    <FilterInput label="Location" placeholder="Region" value={filters.location} onChange={handleFilterChange('location')} />
-                    <FilterInput label="Search by map" placeholder="Map" value={filters.map} onChange={handleFilterChange('map')} />
-                    <FilterInput label="Address" placeholder="IP Address" value={filters.address} onChange={handleFilterChange('address')} />
+            <div className={styles.sectionBar}>
+                <div className={styles.periodTabs}>
+                    {SECTIONS.map(({ label, value }) => (
+                        <button
+                            key={value}
+                            type="button"
+                            className={section === value ? styles.activeTab : undefined}
+                            aria-pressed={section === value}
+                            onClick={() => setSection(value)}
+                        >
+                            {label}
+                        </button>
+                    ))}
                 </div>
-                <div className={styles.statusRow}>
-                    <span className={styles.statusLabel}>Status</span>
-                    <div className={styles.checkboxGroup}>
-                        <label className={styles.checkboxLabel}>
-                            <input 
-                                type="checkbox" 
-                                checked={!!isOnline} 
-                                onChange={handleOnlineChange} 
-                            />
-                            <span className={styles.customCheck}></span>
-                            Is online
-                        </label>
-                        <label className={styles.checkboxLabel}>
-                            <input 
-                                type="checkbox" 
-                                checked={!!isSecure} 
-                                onChange={handleSecureChange} 
-                            />
-                            <span className={styles.customCheck}></span>
-                            Is secure
-                        </label>
+                {section !== "servers" && (
+                    <div className={styles.periodTabs}>
+                        {PLACE_PERIODS.map((value) => (
+                            <button
+                                key={value}
+                                type="button"
+                                className={placePeriod === value ? styles.activeTab : undefined}
+                                aria-pressed={placePeriod === value}
+                                onClick={() => setPlacePeriod(value)}
+                            >
+                                {value}
+                            </button>
+                        ))}
                     </div>
-                </div>
+                )}
             </div>
 
-            {isTyping || isServersFetching ? (
-                <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Updating servers list...</div>
-            ) : serversError ? (
-                <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(serversError, 'Failed to load servers. Please try again later.')}</div>
+            {section !== "servers" ? (
+                <PlacesTable appid={game.appid} place={section} period={placePeriod} />
             ) : (
-                <ServersTable 
-                    serversList={formattedServers} 
-                    totalCount={serversData?.total || 0}
-                    sortBy={sortBy}
-                    sortOrder={sortOrder}
-                    page={page}
-                    onChangePage={setPage}
-                    onChangeSort={handleSortChange}
-                />
+                <>
+                    <div className={styles.filterCard}>
+                        <div className={styles.filterGrid}>
+                            <FilterInput label="Search" placeholder="Search..." value={filters.search} onChange={handleFilterChange('search')} />
+                            <FilterInput label="Location" placeholder="Region" value={filters.location} onChange={handleFilterChange('location')} />
+                            <FilterInput label="Search by map" placeholder="Map" value={filters.map} onChange={handleFilterChange('map')} />
+                            <FilterInput label="Address" placeholder="IP Address" value={filters.address} onChange={handleFilterChange('address')} />
+                        </div>
+                        <div className={styles.statusRow}>
+                            <span className={styles.statusLabel}>Status</span>
+                            <div className={styles.checkboxGroup}>
+                                <label className={styles.checkboxLabel}>
+                                    <input 
+                                        type="checkbox" 
+                                        checked={!!isOnline} 
+                                        onChange={handleOnlineChange} 
+                                    />
+                                    <span className={styles.customCheck}></span>
+                                    Is online
+                                </label>
+                                <label className={styles.checkboxLabel}>
+                                    <input 
+                                        type="checkbox" 
+                                        checked={!!isSecure} 
+                                        onChange={handleSecureChange} 
+                                    />
+                                    <span className={styles.customCheck}></span>
+                                    Is secure
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    {isTyping || isServersFetching ? (
+                        <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Updating servers list...</div>
+                    ) : serversError ? (
+                        <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(serversError, 'Failed to load servers. Please try again later.')}</div>
+                    ) : (
+                        <ServersTable 
+                            serversList={formattedServers} 
+                            totalCount={serversData?.total || 0}
+                            sortBy={sortBy}
+                            sortOrder={sortOrder}
+                            page={page}
+                            onChangePage={setPage}
+                            onChangeSort={handleSortChange}
+                        />
+                    )}
+                </>
             )}
         </div>
     );

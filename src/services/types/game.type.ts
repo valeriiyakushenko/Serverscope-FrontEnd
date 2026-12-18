@@ -21,3 +21,9 @@ export interface TransformedGamesResponse {
   total: number;
   limit: number;
 }
+
+// A row of /maps has `map`, a row of /regions has `region`
+export interface GamePlaces {
+  from: string | null;
+  data: { map?: string; region?: number; players: number; servers: number; peakPlayers: number }[];
+}
