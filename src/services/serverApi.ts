@@ -40,8 +40,9 @@ export const serverApi = baseApi.injectEndpoints({
                 if (map.trim()) params.map = map.trim();
                 if (location.trim()) params.location = location.trim();
                 
-                // КРИТИЧНЕ ВИПРАВЛЕННЯ: передаємо значення в "ip", бо бекенд очікує саме його
-                if (address.trim()) params.ip = address.trim();
+                // бекенд шукає точний ip, а таблиця копіює адресу як ip:порт
+                const ip = address.split(':')[0].trim();
+                if (ip) params.ip = ip;
                 
                 // Додаємо фільтри, лише якщо вони чітко вибрані (не undefined)
                 if (isOnline !== undefined) params.isOnline = String(isOnline);
