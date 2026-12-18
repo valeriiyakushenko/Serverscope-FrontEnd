@@ -20,6 +20,7 @@ const PERIOD_TABS = [
 export const Server: React.FC = () => {
 
     const {id} = useParams<{id: string}>();
+    const [showForecast, setShowForecast] = useState(false);
     const [selectedPeriod, setSelectedPeriod] = useState<"24h" | "3d" | "7d" | "30d">("24h");
 
     const {data: server, isLoading, error} = useGetServerByIdQuery(id || '');
@@ -134,6 +135,8 @@ export const Server: React.FC = () => {
                                     timeRange={selectedPeriod === "24h" ? "24h" : "3d"}
                                     lineColor="#E5FF9C"
                                     forecast={forecast?.points}
+                                    showForecast={showForecast}
+                                    onShowForecastChange={setShowForecast}
                                 />
                             ) : (
                                 <div className={styles.chartError}>No player statistics available</div>

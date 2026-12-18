@@ -11,9 +11,13 @@ import { skipToken } from '@reduxjs/toolkit/query';
 import { useDebounced } from "../../hooks/useDebounced";
 import { errorText } from "../../services/errorText";
 
+const FORECAST_DAYS = [1, 3, 7];
+
 export const GameServers: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const [page, setPage] = useState(1);
+    const [showForecast, setShowForecast] = useState(false);
+    const [forecastDays, setForecastDays] = useState(1);
 
     const [sortBy, setSortBy] = useState('rank');
     const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
@@ -80,6 +84,15 @@ export const GameServers: React.FC = () => {
         }));
     }, [game]);
 
+    // The fact is always the last 24 hours, the tabs choose how many days of the forecast follow it
+    const days = showForecast ? forecastDays : 1;
+    const forecastPoints = useMemo(() => {
+        const last = hourlyPoints[hourlyPoints.length - 1];
+        if (!last) return [];
+        const end = new Date(last.time).getTime() + days * 24 * 3_600_000;
+        return forecast?.points.filter((point) => new Date(point.time).getTime() <= end);
+    }, [forecast, hourlyPoints, days]);
+
     if (isGameLoading) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Loading game details...</div>;
     }
@@ -115,13 +128,34 @@ export const GameServers: React.FC = () => {
 
             {hourlyPoints.length > 0 && (
                 <div className={styles.chartCard}>
-                    <h2>Players count</h2>
+                    <div className={styles.chartHeader}>
+                        <h2>Players count</h2>
+                        {!!forecast?.points.length && (
+                            <div className={styles.periodTabs}>
+                                {FORECAST_DAYS.map((value) => (
+                                    <button
+                                        key={value}
+                                        type="button"
+                                        className={days === value ? styles.activeTab : undefined}
+                                        aria-pressed={days === value}
+                                        disabled={!showForecast && value !== 1}
+                                        title={!showForecast && value !== 1 ? "Turn on the forecast first" : undefined}
+                                        onClick={() => setForecastDays(value)}
+                                    >
+                                        {value}D
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
                     <ServerChart
                         data={hourlyPoints}
                         dataKey="players"
-                        timeRange={forecast?.points.length ? "7d" : "24h"}
-                        forecast={forecast?.points}
-                        tickInterval={forecast?.points.length ? 23 : undefined}
+                        timeRange={days === 1 ? "24h" : "7d"}
+                        forecast={forecastPoints}
+                        showForecast={showForecast}
+                        onShowForecastChange={setShowForecast}
+                        tickInterval={days === 1 ? 5 : 23}
                     />
                 </div>
             )}

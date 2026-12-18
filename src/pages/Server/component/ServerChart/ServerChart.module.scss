@@ -1,0 +1,38 @@
+.forecastBar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.swatch {
+    display: inline-block;
+    width: 20px;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+// a lit tag; Online is always lit, Forecast is a button and is lit when pressed
+.tag {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.forecastToggle {
+    color: #FF8A3D;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &[aria-pressed="false"] {
+        background: rgba(0, 0, 0, 0.3);
+        color: rgba(255, 255, 255, 0.4);
+
+        &:hover {
+            color: #ffffff;
+        }
+    }
+}

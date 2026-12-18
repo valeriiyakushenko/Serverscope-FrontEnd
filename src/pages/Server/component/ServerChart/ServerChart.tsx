@@ -9,6 +9,7 @@ import {
     CartesianGrid,
     Tooltip,
 } from "recharts";
+import styles from "./ServerChart.module.scss";
 
 interface ChartPoint {
     time: string;
@@ -21,26 +22,38 @@ interface ServerChartProps {
     lineColor?: string;
     timeRange: "24h" | "3d" | "7d" | "30d";
     forecast?: { time: string; players: number }[];
+    showForecast?: boolean;
+    onShowForecastChange?: (show: boolean) => void;
     tickInterval?: number;
 }
 
 const FORECAST_COLOR = "#FF8A3D";
 const HOUR_MS = 3_600_000;
 
-// Adds the forecast to the points it overlaps and continues the chart with the same step, so the time axis stays even
-function withForecast(data: ChartPoint[], forecast: { time: string; players: number }[]): ChartPoint[] {
-    if (data.length < 2 || forecast.length === 0) return data;
+const ms = (point: { time: string }) => new Date(point.time).getTime();
 
-    const ms = (point: { time: string }) => new Date(point.time).getTime();
+// Only the part after the last fact point: the forecast continues the online line and never covers it
+function futureOf(data: ChartPoint[], forecast: { time: string; players: number }[] = []) {
+    if (data.length < 2) return [];
+    const last = ms(data[data.length - 1]);
+    return forecast.filter((point) => ms(point) > last);
+}
+
+// Continues the chart with the same step, so the time axis stays even
+function withForecast(data: ChartPoint[], forecast: { time: string; players: number }[], dataKey: string): ChartPoint[] {
+    if (forecast.length === 0) return data;
+
     const step = ms(data[1]) - ms(data[0]);
     const byTime = new Map(forecast.map((point) => [ms(point), point.players]));
-    // the line has one point per hour, the tooltip shows the forecast of the hour for every point in it
-    const at = (time: number) => ({ forecast: byTime.get(time), hourForecast: byTime.get(Math.floor(time / HOUR_MS) * HOUR_MS) });
-    const points = data.map((point) => ({ ...point, ...at(ms(point)) }));
+    const lastPoint = data[data.length - 1];
+    // the dashed line starts where the online line ends
+    const points = [...data.slice(0, -1), { ...lastPoint, forecast: lastPoint[dataKey] }];
 
     const end = ms(forecast[forecast.length - 1]);
-    for (let time = ms(data[data.length - 1]) + step; time <= end; time += step) {
-        points.push({ time: new Date(time).toISOString(), ...at(time) });
+    for (let time = ms(lastPoint) + step; time <= end; time += step) {
+        // the line has one point per hour, the tooltip shows the forecast of the hour for every point in it
+        const hourForecast = byTime.get(Math.floor(time / HOUR_MS) * HOUR_MS);
+        points.push({ time: new Date(time).toISOString(), forecast: byTime.get(time), hourForecast });
     }
     return points;
 }
@@ -58,12 +71,18 @@ export const ServerChart: React.FC<ServerChartProps> = ({
     lineColor = "#E5FF9C",
     timeRange,
     forecast,
+    showForecast = false,
+    onShowForecastChange,
     tickInterval,
 }) => {
+    const future = useMemo(() => futureOf(data ?? [], forecast), [data, forecast]);
+    const canForecast = future.length > 0 && !!onShowForecastChange;
+    const hasForecast = canForecast && showForecast;
+
     const formattedData = useMemo(() => {
         if (!data) return [];
         
-        return withForecast(data, forecast ?? []).map((point) => {
+        return withForecast(data, hasForecast ? forecast! : [], dataKey).map((point) => {
             let value = point[dataKey];
 
             if (dataKey === "uptimeRatio" && value !== undefined && value !== null) {
@@ -76,9 +95,7 @@ export const ServerChart: React.FC<ServerChartProps> = ({
                 [dataKey]: value,
             };
         });
-    }, [data, dataKey, timeRange, forecast]);
-
-    const hasForecast = !!forecast?.length;
+    }, [data, dataKey, timeRange, forecast, hasForecast]);
 
     const CustomTooltip = ({ active, payload }: any) => {
         if (active && payload && payload.length) {
@@ -112,10 +129,19 @@ export const ServerChart: React.FC<ServerChartProps> = ({
 
     return (
         <>
-        {hasForecast && (
-            <div style={{ display: "flex", justifyContent: "center", gap: 20, color: "#87898A", fontSize: 12 }}>
-                <span><span style={{ display: "inline-block", width: 20, borderTop: `2px solid ${lineColor}`, verticalAlign: "middle", marginRight: 6 }} />Online</span>
-                <span><span style={{ display: "inline-block", width: 20, borderTop: `2px dashed ${FORECAST_COLOR}`, verticalAlign: "middle", marginRight: 6 }} />Forecast</span>
+        {canForecast && (
+            <div className={styles.forecastBar}>
+                <span className={styles.tag} style={{ color: lineColor }}>
+                    <span className={styles.swatch} style={{ borderTop: `2px solid ${lineColor}` }} />Online
+                </span>
+                <button
+                    type="button"
+                    className={`${styles.tag} ${styles.forecastToggle}`}
+                    aria-pressed={showForecast}
+                    onClick={() => onShowForecastChange(!showForecast)}
+                >
+                    <span className={styles.swatch} style={{ borderTop: `2px dashed ${FORECAST_COLOR}` }} />Forecast
+                </button>
             </div>
         )}
         <div style={{ width: "100%", height: 200 }}>
