@@ -7,6 +7,7 @@ import Footer from './layout/Footer/Footer'
 import Games from './pages/Games/Games'
 import { GameServers } from './pages/GameServers/GameServers'
 import { Server } from './pages/Server/Server'
+import { Charts } from './pages/Charts/Charts'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
             <Route path='/games' element={<Games/>} />
             <Route path="/games/:id" element={<GameServers />} />
             <Route path="/servers/:id" element={<Server />} />
+            <Route path="/charts" element={<Charts />} />
           </Routes>
         </div>
 

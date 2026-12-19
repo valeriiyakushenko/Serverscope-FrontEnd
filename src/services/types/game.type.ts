@@ -27,3 +27,22 @@ export interface GamePlaces {
   from: string | null;
   data: { map?: string; region?: number; players: number; servers: number; peakPlayers: number }[];
 }
+
+export interface FastGrowingGame {
+  appid: number;
+  name: string;
+  data: {
+    place: number;
+    id: number;
+    name: string;
+    ip: string;
+    gamePort: number;
+    averagePlayers: number;
+    previousAveragePlayers: number; // 0 = a new server
+  }[];
+}
+
+export interface FastGrowing {
+  calculatedAt: string | null; // null before the first calculation
+  games: FastGrowingGame[];
+}

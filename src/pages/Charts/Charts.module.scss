@@ -1,0 +1,99 @@
+.card h2 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+// same look as the Maps and Regions tables
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+        padding: 14px 0 14px 16px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        overflow-wrap: anywhere;
+
+        &:first-child {
+            width: 32px;
+            padding-left: 0;
+            color: #87898A;
+        }
+
+        &:last-child {
+            text-align: right;
+            white-space: nowrap;
+        }
+    }
+
+    th {
+        font-weight: 700;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    a:hover {
+        color: #E5FF9C;
+    }
+}
+
+.before {
+    color: #87898A;
+}
+
+.new {
+    background: rgba(201, 254, 55, 0.09);
+    color: #E5FF9C;
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gameTabs {
+    flex-wrap: wrap;
+}
+
+.showAll {
+    color: #E5FF9C;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 0 0;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+@media (max-width: 768px) {
+    .table {
+        font-size: 13px;
+
+        th,
+        td {
+            padding: 12px 0 12px 8px;
+
+            &:first-child {
+                width: 20px;
+            }
+        }
+    }
+
+    // one row to swipe instead of five rows of buttons
+    .gameTabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+
+        button {
+            flex-shrink: 0;
+        }
+    }
+}

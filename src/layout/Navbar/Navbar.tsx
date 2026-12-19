@@ -23,15 +23,7 @@ function Navbar() {
                             Search
                         </Link>
                     </li>
-                    <li className={styles.disabledItem}>
-                        <Link 
-                            to="/" 
-                            className={styles.disabledLink} 
-                            onClick={(e) => e.preventDefault()}
-                        >
-                            Charts
-                        </Link>
-                    </li>
+                    <li><Link to='/charts'>Charts</Link></li>
                 </ul>
             </div>
 
