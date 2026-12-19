@@ -1,0 +1,482 @@
+{
+  "calculatedAt": "2026-12-18T00:00:00.000Z",
+  "games": [
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "data": [
+        {
+          "place": 1,
+          "id": 23925302,
+          "name": "☣️ ELYSIUMCS.SU | Zombie | ХОДЯЧИЕ МЕРТВЕЦЫ 🔥",
+          "ip": "82.114.230.14",
+          "gamePort": 40116,
+          "averagePlayers": 15.1,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 2,
+          "id": 38491214,
+          "name": "[RU] TACTICA.GG · FUN - RANDOM SKILLS #1 | RUSSIA",
+          "ip": "194.26.229.108",
+          "gamePort": 27080,
+          "averagePlayers": 12.7,
+          "previousAveragePlayers": 0.2
+        },
+        {
+          "place": 3,
+          "id": 55059997,
+          "name": "DeadBax",
+          "ip": "5.57.32.32",
+          "gamePort": 28732,
+          "averagePlayers": 10.4,
+          "previousAveragePlayers": 0.1
+        },
+        {
+          "place": 4,
+          "id": 25162,
+          "name": "🔥 MEAT.GG | RANDOM MODELS #20 | MIRAGE",
+          "ip": "185.233.200.34",
+          "gamePort": 40204,
+          "averagePlayers": 12.7,
+          "previousAveragePlayers": 3.0
+        },
+        {
+          "place": 5,
+          "id": 24843484,
+          "name": "| Casual | GG_GAME",
+          "ip": "5.57.34.57",
+          "gamePort": 28702,
+          "averagePlayers": 12.6,
+          "previousAveragePlayers": 3.1
+        }
+      ]
+    },
+    {
+      "appid": 252490,
+      "name": "Rust",
+      "data": [
+        {
+          "place": 1,
+          "id": 60398297,
+          "name": "RustHype Solo/Duo/Trio 2x | FULLWIPE 19/12 19.12 12/19 12.19",
+          "ip": "178.95.158.100",
+          "gamePort": 10003,
+          "averagePlayers": 52.4,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 2,
+          "id": 56202485,
+          "name": "【炮炮PVE启蒙】纯净｜特色｜突袭｜技能｜交易",
+          "ip": "202.189.5.238",
+          "gamePort": 28015,
+          "averagePlayers": 40.6,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 3,
+          "id": 63169751,
+          "name": "MIRAGE RUST | SUNDAY SOLO/DUO 2x | Wipe 13.12",
+          "ip": "185.189.255.143",
+          "gamePort": 35070,
+          "averagePlayers": 24.2,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 4,
+          "id": 60831520,
+          "name": "『家园PVE』S1赛季｜特色｜养老｜修仙｜突袭",
+          "ip": "103.91.211.150",
+          "gamePort": 28035,
+          "averagePlayers": 15.2,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 5,
+          "id": 4217,
+          "name": "RU СЕРВЕР ДЛЯ НОВИЧКОВ | КЛАССИКА | М",
+          "ip": "185.207.214.246",
+          "gamePort": 35100,
+          "averagePlayers": 14.1,
+          "previousAveragePlayers": 4.1
+        }
+      ]
+    },
+    {
+      "appid": 221100,
+      "name": "DayZ",
+      "data": [
+        {
+          "place": 1,
+          "id": 55441480,
+          "name": "DayZed.GG Chernarus | Vanilla+ | Quests",
+          "ip": "103.249.70.13",
+          "gamePort": 2901,
+          "averagePlayers": 63.0,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 2,
+          "id": 55441479,
+          "name": "DayZed.GG Nasdara (Badlands)",
+          "ip": "103.249.70.13",
+          "gamePort": 3201,
+          "averagePlayers": 56.3,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 3,
+          "id": 54692553,
+          "name": "KarmaKrew Krasna #2 EU - SOLO DUO TRIO | 1PP | NO BASES",
+          "ip": "193.25.252.51",
+          "gamePort": 2402,
+          "averagePlayers": 56.1,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 4,
+          "id": 1436,
+          "name": "MIDNIGHT PLUS 3PP | LIVONIA | WIPE 12.12",
+          "ip": "195.18.27.177",
+          "gamePort": 2302,
+          "averagePlayers": 66.0,
+          "previousAveragePlayers": 1.6
+        },
+        {
+          "place": 5,
+          "id": 56289743,
+          "name": "KarmaKrew Krasna #6 NA - 1PP | NO BASES | VANILLA",
+          "ip": "172.111.51.99",
+          "gamePort": 2402,
+          "averagePlayers": 55.6,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 6,
+          "id": 58647183,
+          "name": "KarmaKrew Krasna #7 EU - SOLO DUO TRIO | 1PP | BASES",
+          "ip": "193.25.252.72",
+          "gamePort": 2602,
+          "averagePlayers": 52.7,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 7,
+          "id": 1405861,
+          "name": "KarmaKrew Krasna #1 EU - 5 MAN MAX | 1PP | BASES",
+          "ip": "37.156.35.68",
+          "gamePort": 2402,
+          "averagePlayers": 53.1,
+          "previousAveragePlayers": 0.3
+        },
+        {
+          "place": 8,
+          "id": 22307089,
+          "name": "KarmaKrew Krasna #3 EU - 1PP | NO BASES | VANILLA",
+          "ip": "37.156.35.80",
+          "gamePort": 2402,
+          "averagePlayers": 49.6,
+          "previousAveragePlayers": 0.1
+        },
+        {
+          "place": 9,
+          "id": 58776971,
+          "name": "KarmaKrew Krasna #8 NA - SOLO DUO TRIO | 1PP | NO BASES",
+          "ip": "172.111.51.2",
+          "gamePort": 2502,
+          "averagePlayers": 48.6,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 10,
+          "id": 58468884,
+          "name": "KarmaKrew Krasna #5 NA - SOLO DUO TRIO | 1PP | NO BASES",
+          "ip": "172.111.51.2",
+          "gamePort": 2402,
+          "averagePlayers": 48.5,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 11,
+          "id": -1,
+          "name": "Sample server 11",
+          "ip": "192.0.2.1",
+          "gamePort": 27026,
+          "averagePlayers": 47.1,
+          "previousAveragePlayers": 0
+        },
+        {
+          "place": 12,
+          "id": -2,
+          "name": "Sample server 12",
+          "ip": "192.0.2.1",
+          "gamePort": 27027,
+          "averagePlayers": 44.2,
+          "previousAveragePlayers": 8.4
+        },
+        {
+          "place": 13,
+          "id": -3,
+          "name": "Sample server 13",
+          "ip": "192.0.2.1",
+          "gamePort": 27028,
+          "averagePlayers": 41.3,
+          "previousAveragePlayers": 0
+        },
+        {
+          "place": 14,
+          "id": -4,
+          "name": "Sample server 14",
+          "ip": "192.0.2.1",
+          "gamePort": 27029,
+          "averagePlayers": 38.4,
+          "previousAveragePlayers": 0
+        },
+        {
+          "place": 15,
+          "id": -5,
+          "name": "Sample server 15",
+          "ip": "192.0.2.1",
+          "gamePort": 27030,
+          "averagePlayers": 35.5,
+          "previousAveragePlayers": 10.5
+        },
+        {
+          "place": 16,
+          "id": -6,
+          "name": "Sample server 16",
+          "ip": "192.0.2.1",
+          "gamePort": 27031,
+          "averagePlayers": 32.6,
+          "previousAveragePlayers": 0
+        },
+        {
+          "place": 17,
+          "id": -7,
+          "name": "Sample server 17",
+          "ip": "192.0.2.1",
+          "gamePort": 27032,
+          "averagePlayers": 29.7,
+          "previousAveragePlayers": 0
+        },
+        {
+          "place": 18,
+          "id": -8,
+          "name": "Sample server 18",
+          "ip": "192.0.2.1",
+          "gamePort": 27033,
+          "averagePlayers": 26.8,
+          "previousAveragePlayers": 12.6
+        },
+        {
+          "place": 19,
+          "id": -9,
+          "name": "Sample server 19",
+          "ip": "192.0.2.1",
+          "gamePort": 27034,
+          "averagePlayers": 23.9,
+          "previousAveragePlayers": 0
+        },
+        {
+          "place": 20,
+          "id": -10,
+          "name": "Sample server 20",
+          "ip": "192.0.2.1",
+          "gamePort": 27035,
+          "averagePlayers": 21.0,
+          "previousAveragePlayers": 0
+        },
+        {
+          "place": 21,
+          "id": -11,
+          "name": "Sample server 21",
+          "ip": "192.0.2.1",
+          "gamePort": 27036,
+          "averagePlayers": 18.1,
+          "previousAveragePlayers": 14.7
+        },
+        {
+          "place": 22,
+          "id": -12,
+          "name": "Sample server 22",
+          "ip": "192.0.2.1",
+          "gamePort": 27037,
+          "averagePlayers": 15.2,
+          "previousAveragePlayers": 0
+        }
+      ]
+    },
+    {
+      "appid": 4000,
+      "name": "Garry's Mod",
+      "data": [
+        {
+          "place": 1,
+          "id": 7975179,
+          "name": "👺Kaven - DEMON SLAYER | EXCLU | 24H/24 .gg/kavends",
+          "ip": "162.19.127.140",
+          "gamePort": 27016,
+          "averagePlayers": 28.5,
+          "previousAveragePlayers": 0.5
+        },
+        {
+          "place": 2,
+          "id": 58660417,
+          "name": "My Garry's Mod Server",
+          "ip": "51.254.81.12",
+          "gamePort": 27015,
+          "averagePlayers": 31.4,
+          "previousAveragePlayers": 2.1
+        },
+        {
+          "place": 3,
+          "id": 58635100,
+          "name": "[#2] ⧫ ОБЫЧНЫЙ ⧫ VASTRP ⧫ PROMO 1000 ₽ ⧫",
+          "ip": "5.42.211.232",
+          "gamePort": 24215,
+          "averagePlayers": 24.2,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 4,
+          "id": 60813152,
+          "name": "[FR] urfim.com — Opération Pamir — Armée Française en Af",
+          "ip": "164.132.202.80",
+          "gamePort": 27017,
+          "averagePlayers": 15.3,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 5,
+          "id": 43238842,
+          "name": "Настоящий FastRP [Быстрая загрузка] M9K",
+          "ip": "37.230.210.125",
+          "gamePort": 27016,
+          "averagePlayers": 14.4,
+          "previousAveragePlayers": 0.3
+        },
+        {
+          "place": 6,
+          "id": 60705017,
+          "name": "༺ PremiereRP ༻ | Новая глава DarkRP",
+          "ip": "37.230.210.125",
+          "gamePort": 27017,
+          "averagePlayers": 11.7,
+          "previousAveragePlayers": 0.0
+        },
+        {
+          "place": 7,
+          "id": 3431072,
+          "name": "Sovereign | Imperial Roleplay",
+          "ip": "51.161.198.234",
+          "gamePort": 27016,
+          "averagePlayers": 10.4,
+          "previousAveragePlayers": 0.0
+        }
+      ]
+    },
+    {
+      "appid": 346110,
+      "name": "ARK: Survival Evolved",
+      "data": [
+        {
+          "place": 1,
+          "id": -13,
+          "name": "Sample server 1",
+          "ip": "192.0.2.1",
+          "gamePort": 27016,
+          "averagePlayers": 21.4,
+          "previousAveragePlayers": 4.2
+        }
+      ]
+    },
+    {
+      "appid": 304930,
+      "name": "Unturned",
+      "data": [
+        {
+          "place": 1,
+          "id": -14,
+          "name": "Sample server 1",
+          "ip": "192.0.2.1",
+          "gamePort": 27016,
+          "averagePlayers": 12.2,
+          "previousAveragePlayers": 0
+        }
+      ]
+    },
+    {
+      "appid": 686810,
+      "name": "Hell Let Loose",
+      "data": [
+        {
+          "place": 1,
+          "id": -15,
+          "name": "Sample server 1",
+          "ip": "192.0.2.1",
+          "gamePort": 27016,
+          "averagePlayers": 48.3,
+          "previousAveragePlayers": 12.6
+        },
+        {
+          "place": 2,
+          "id": -16,
+          "name": "Sample server 2",
+          "ip": "192.0.2.1",
+          "gamePort": 27017,
+          "averagePlayers": 31.0,
+          "previousAveragePlayers": 0
+        }
+      ]
+    },
+    {
+      "appid": 892970,
+      "name": "Valheim",
+      "data": [
+        {
+          "place": 1,
+          "id": -17,
+          "name": "Sample server 1",
+          "ip": "192.0.2.1",
+          "gamePort": 27016,
+          "averagePlayers": 11.5,
+          "previousAveragePlayers": 0
+        }
+      ]
+    },
+    {
+      "appid": 1604030,
+      "name": "V Rising",
+      "data": [
+        {
+          "place": 1,
+          "id": -18,
+          "name": "Sample server 1",
+          "ip": "192.0.2.1",
+          "gamePort": 27016,
+          "averagePlayers": 26.8,
+          "previousAveragePlayers": 0
+        },
+        {
+          "place": 2,
+          "id": -19,
+          "name": "Sample server 2",
+          "ip": "192.0.2.1",
+          "gamePort": 27017,
+          "averagePlayers": 19.3,
+          "previousAveragePlayers": 0.4
+        },
+        {
+          "place": 3,
+          "id": -20,
+          "name": "Sample server 3",
+          "ip": "192.0.2.1",
+          "gamePort": 27018,
+          "averagePlayers": 14.1,
+          "previousAveragePlayers": 0
+        }
+      ]
+    }
+  ]
+}
