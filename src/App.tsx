@@ -10,7 +10,8 @@ import { Server } from './pages/Server/Server'
 
 function App() {
   return (
-    <BrowserRouter>
+    // filter fields are bound to the address: in a transition fast typing loses letters
+    <BrowserRouter unstable_useTransitions={false}>
       <div className='app-wrapper'>
         <MainBackround />
         <Navbar />

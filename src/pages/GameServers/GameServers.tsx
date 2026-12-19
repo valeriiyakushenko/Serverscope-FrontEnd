@@ -1,9 +1,9 @@
 import type React from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { useGetGameByIdQuery, useGetGameForecastQuery } from "../../services/gamesApi";
 import { useGetServersQuery } from "../../services/serverApi";
 import styles from './GameServers.module.scss';
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FilterInput } from "./components/FilterInput";
 import { ServerChart } from "../Server/component/ServerChart/ServerChart";
 import { PlacesTable } from "./components/PlacesTable/PlacesTable";
@@ -20,44 +20,46 @@ const SECTIONS = [
 ] as const;
 const PLACE_PERIODS = ["24h", "7d"] as const;
 
+// Limits of the API: a link with anything else opens the default list instead of an error
+const SORT_FIELDS = ["rank", "name", "players"];
+const MAX_PAGE = 1_000_000;
+const MAX_FILTER_LENGTH = 128;
+
 export const GameServers: React.FC = () => {
     const { id } = useParams<{ id: string }>();
-    const [page, setPage] = useState(1);
     const [showForecast, setShowForecast] = useState(false);
     const [forecastDays, setForecastDays] = useState(1);
     const [section, setSection] = useState<typeof SECTIONS[number]["value"]>("servers");
     const [placePeriod, setPlacePeriod] = useState<typeof PLACE_PERIODS[number]>("24h");
 
-    const [sortBy, setSortBy] = useState('rank');
-    const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+    // Filters, sorting and the page live in the address, so "Back" and a shared link open the same list
+    const [params, setParams] = useSearchParams();
+    const text = (name: string) => (params.get(name) ?? '').replaceAll('\0', '').slice(0, MAX_FILTER_LENGTH);
 
-    const [filters, setFilters] = useState({ search: '', location: '', map: '', address: '' });
-    const debouncedFilters = useDebounced(filters);
-    const isTyping = filters !== debouncedFilters;
-    
-    const [isOnline, setIsOnline] = useState<boolean | undefined>(undefined);
-    const [isSecure, setIsSecure] = useState<boolean | undefined>(undefined);
+    const filters = { search: text('search'), location: text('location'), map: text('map'), address: text('address') };
+    const typed = JSON.stringify(filters);
+    const isTyping = useDebounced(typed) !== typed;
 
-    const handleSortChange = (newField: string, newOrder: 'asc' | 'desc') => {
-        setSortBy(newField);
-        setSortOrder(newOrder);
-        setPage(1); 
-    };
+    const sortParam = params.get('sort') ?? '';
+    const sortBy = SORT_FIELDS.includes(sortParam) ? sortParam : 'rank';
+    const sortOrder = params.get('order') === 'desc' ? 'desc' : 'asc';
+    const isOnline = params.get('online') === 'true' || undefined;
+    const isSecure = params.get('secure') === 'true' || undefined;
+    const pageParam = Number(params.get('page'));
+    const page = Number.isInteger(pageParam) && pageParam >= 1 && pageParam <= MAX_PAGE ? pageParam : 1;
 
-    const handleOnlineChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setIsOnline(e.target.checked ? true : undefined);
-        setPage(1);
-    };
+    // An empty value leaves the address; any change except the page itself returns to the first page
+    const updateParams = (changes: Record<string, string>, replace = false) => setParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('page');
+        Object.entries(changes).forEach(([name, value]) => value ? next.set(name, value) : next.delete(name));
+        return next;
+    }, { replace });
 
-    const handleSecureChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setIsSecure(e.target.checked ? true : undefined);
-        setPage(1);
-    }; 
+    const handleSortChange = (newField: string, newOrder: 'asc' | 'desc') => updateParams({ sort: newField, order: newOrder });
 
-    const handleFilterChange = (field: keyof typeof filters) => (val: string) => {
-        setFilters(prev => ({ ...prev, [field]: val }));
-        setPage(1);
-    };
+    // Typing replaces the history entry, otherwise "Back" would go through every letter
+    const handleFilterChange = (field: keyof typeof filters) => (val: string) => updateParams({ [field]: val }, true);
 
     const targetAppid = id ? Number(id) : null;
 
@@ -72,11 +74,22 @@ export const GameServers: React.FC = () => {
             limit: 15,
             sortBy,
             sortOrder,
-            ...debouncedFilters,
+            ...filters,
             isOnline,
             isSecure
         } : skipToken
     );
+
+    // The list may be shorter than the page in the link
+    const lastPage = serversData?.totalPages;
+    useEffect(() => {
+        if (!lastPage || page <= lastPage) return;
+        setParams((prev) => {
+            const next = new URLSearchParams(prev);
+            next.set('page', String(lastPage));
+            return next;
+        }, { replace: true });
+    }, [lastPage, page, setParams]);
 
     // An extra: without it, or when it fails, the chart shows only the last 24 hours
     const { currentData: forecast } = useGetGameForecastQuery(targetAppid !== null ? targetAppid : skipToken);
@@ -219,7 +232,7 @@ export const GameServers: React.FC = () => {
                                     <input 
                                         type="checkbox" 
                                         checked={!!isOnline} 
-                                        onChange={handleOnlineChange} 
+                                        onChange={(e) => updateParams({ online: e.target.checked ? 'true' : '' })} 
                                     />
                                     <span className={styles.customCheck}></span>
                                     Is online
@@ -228,7 +241,7 @@ export const GameServers: React.FC = () => {
                                     <input 
                                         type="checkbox" 
                                         checked={!!isSecure} 
-                                        onChange={handleSecureChange} 
+                                        onChange={(e) => updateParams({ secure: e.target.checked ? 'true' : '' })} 
                                     />
                                     <span className={styles.customCheck}></span>
                                     Is secure
@@ -248,7 +261,7 @@ export const GameServers: React.FC = () => {
                             sortBy={sortBy}
                             sortOrder={sortOrder}
                             page={page}
-                            onChangePage={setPage}
+                            onChangePage={(newPage) => updateParams({ page: newPage > 1 ? String(newPage) : '' })}
                             onChangeSort={handleSortChange}
                         />
                     )}
