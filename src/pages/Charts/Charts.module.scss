@@ -62,17 +62,6 @@
     flex-wrap: wrap;
 }
 
-.showAll {
-    color: #E5FF9C;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 12px 0 0;
-
-    &:hover {
-        text-decoration: underline;
-    }
-}
-
 @media (max-width: 768px) {
     .table {
         font-size: 13px;
