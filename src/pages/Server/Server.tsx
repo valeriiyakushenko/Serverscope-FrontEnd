@@ -152,7 +152,7 @@ export const Server: React.FC = () => {
                         </div>
 
                         <div className={styles.chartWrapper}>
-                            <h3 className={styles.chartTitle}>Server Rank</h3>
+                            <h3 className={styles.chartTitle}>Server Rank{rankPeriod !== selectedPeriod && " (last 3 days)"}</h3>
                             {isRankChartLoading && !rankChartData ? (
                                 <div className={styles.chartLoader}>Loading chart...</div>
                             ) : rankChartError ? (
