@@ -4,8 +4,9 @@ import { useGetGameByIdQuery, useGetGameForecastQuery } from "../../services/gam
 import { useGetServersQuery } from "../../services/serverApi";
 import styles from './GameServers.module.scss';
 import { useEffect, useMemo, useState } from "react";
-import { FilterInput } from "./components/FilterInput";
 import { ServerChart } from "../Server/component/ServerChart/ServerChart";
+import { formatOptions, parseOptions, REGIONS, type ListFilters } from "./components/ServerFilters/filterParams";
+import { ServerFilters } from "./components/ServerFilters/ServerFilters";
 import { PlacesTable } from "./components/PlacesTable/PlacesTable";
 import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
@@ -37,20 +38,27 @@ export const GameServers: React.FC = () => {
     const [params, setParams] = useSearchParams();
     const text = (name: string) => (params.get(name) ?? '').replaceAll('\0', '').slice(0, MAX_FILTER_LENGTH);
 
-    const filters = { search: text('search'), map: text('map') };
-    const typed = JSON.stringify(filters);
-    const isTyping = useDebounced(typed) !== typed;
+    const flag = (name: string) => params.get(name) === 'true' ? 'true' : '';
+    const region = text('region');
+    const filters: ListFilters = {
+        search: text('search'),
+        region: Object.hasOwn(REGIONS, region) ? region : '',
+        map: text('map'),
+        options: formatOptions(parseOptions(text('options'))),
+        online: flag('online'),
+        secure: flag('secure'),
+    };
+    const isTyping = useDebounced(filters.search) !== filters.search;
 
     const sortParam = params.get('sort') ?? '';
     const sortBy = SORT_FIELDS.includes(sortParam) ? sortParam : 'rank';
     const sortOrder = params.get('order') === 'desc' ? 'desc' : 'asc';
-    const isOnline = params.get('online') === 'true' || undefined;
-    const isSecure = params.get('secure') === 'true' || undefined;
     const pageParam = Number(params.get('page'));
     const page = Number.isInteger(pageParam) && pageParam >= 1 && pageParam <= MAX_PAGE ? pageParam : 1;
 
     // An empty value leaves the address; any change except the page itself returns to the first page
-    const updateParams = (changes: Record<string, string>, replace = false) => setParams((prev) => {
+    // Typing replaces the history entry, otherwise "Back" would go through every letter
+    const updateParams = (changes: Partial<ListFilters> & Record<string, string>, replace = false) => setParams((prev) => {
         const next = new URLSearchParams(prev);
         next.delete('page');
         Object.entries(changes).forEach(([name, value]) => value ? next.set(name, value) : next.delete(name));
@@ -58,9 +66,6 @@ export const GameServers: React.FC = () => {
     }, { replace });
 
     const handleSortChange = (newField: string, newOrder: 'asc' | 'desc') => updateParams({ sort: newField, order: newOrder });
-
-    // Typing replaces the history entry, otherwise "Back" would go through every letter
-    const handleFilterChange = (field: keyof typeof filters) => (val: string) => updateParams({ [field]: val }, true);
 
     const targetAppid = id ? Number(id) : null;
 
@@ -76,9 +81,12 @@ export const GameServers: React.FC = () => {
             limit: 15,
             sortBy,
             sortOrder,
-            ...filters,
-            isOnline,
-            isSecure
+            search: filters.search,
+            region: filters.region,
+            map: filters.map,
+            options: filters.options,
+            isOnline: !!filters.online || undefined,
+            isSecure: !!filters.secure || undefined
         } : skipToken,
         POLLING
     );
@@ -221,35 +229,7 @@ export const GameServers: React.FC = () => {
                 <PlacesTable appid={game.appid} place={section} period={placePeriod} />
             ) : (
                 <>
-                    <div className={styles.filterCard}>
-                        <div className={styles.filterGrid}>
-                            <FilterInput label="Server name or IP" placeholder="Name or 1.2.3.4:27015" value={filters.search} onChange={handleFilterChange('search')} />
-                            <FilterInput label="Search by map" placeholder="Map" value={filters.map} onChange={handleFilterChange('map')} />
-                        </div>
-                        <div className={styles.statusRow}>
-                            <span className={styles.statusLabel}>Status</span>
-                            <div className={styles.checkboxGroup}>
-                                <label className={styles.checkboxLabel}>
-                                    <input 
-                                        type="checkbox" 
-                                        checked={!!isOnline} 
-                                        onChange={(e) => updateParams({ online: e.target.checked ? 'true' : '' })} 
-                                    />
-                                    <span className={styles.customCheck}></span>
-                                    Is online
-                                </label>
-                                <label className={styles.checkboxLabel}>
-                                    <input 
-                                        type="checkbox" 
-                                        checked={!!isSecure} 
-                                        onChange={(e) => updateParams({ secure: e.target.checked ? 'true' : '' })} 
-                                    />
-                                    <span className={styles.customCheck}></span>
-                                    Is secure
-                                </label>
-                            </div>
-                        </div>
-                    </div>
+                    <ServerFilters appid={game.appid} filters={filters} onChange={updateParams} />
 
                     {isTyping || (isServersFetching && !serversData) ? (
                         <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Updating servers list...</div>

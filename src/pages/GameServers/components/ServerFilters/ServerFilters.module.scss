@@ -1,0 +1,268 @@
+.card {
+    position: relative;
+    // every element inside inherits it
+    box-sizing: border-box;
+    width: 100%;
+    background: rgba($color: #000000, $alpha: 0.57);
+    backdrop-filter: blur(1px);
+    border-radius: 30px;
+    padding: 30px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    // the list of maps opens over the table
+    z-index: 2;
+}
+
+.more {
+    display: contents;
+}
+
+// in the corner, so the table does not jump when the button appears
+.bar {
+    position: absolute;
+    right: 40px;
+    bottom: 30px;
+    z-index: 1;
+}
+
+.toggle {
+    display: none;
+}
+
+.toggle,
+.reset {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #E5FF9C;
+    font-size: 14px;
+    font-weight: 600;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+
+    label {
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+}
+
+// same look as the text field; the arrow says that there is a list
+.control {
+    width: 100%;
+    height: 44px;
+    padding: 0 40px 0 24px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 40px;
+    background: rgba(255, 255, 255, 0.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2387898A' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 20px center;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.25s;
+
+    &:focus {
+        border-color: rgba(201, 254, 55, 0.5);
+    }
+
+    &::placeholder {
+        color: #ffffff;
+    }
+
+    option {
+        background: #111111;
+        color: #ffffff;
+    }
+}
+
+.picker {
+    position: relative;
+}
+
+.list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 3;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 15px;
+    color-scheme: dark;
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+
+        span:first-child {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        span + span {
+            color: #87898A;
+        }
+
+        &[aria-selected="true"] {
+            color: #E5FF9C;
+        }
+    }
+
+    .activeRow {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hint {
+        color: #87898A;
+        cursor: default;
+    }
+}
+
+.status {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.statusLabel {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+}
+
+.checkboxGroup {
+    display: flex;
+    gap: 40px; // Відступи між опціями статусів
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: #ffffff;
+        
+        .customCheck {
+            border-color: rgba(201, 254, 55, 0.6);
+        }
+    }
+
+    // Ховаємо дефолтний системний чекбокс
+    input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+
+        // Коли чекбокс активний
+        &:checked ~ .customCheck {
+            background: #C9FE37;
+            border-color: #C9FE37;
+            box-shadow: 0 0 10px rgba(201, 254, 55, 0.4);
+
+            &::after {
+                display: block;
+            }
+        }
+    }
+}
+
+// Кастомне кругле кільце з Figma дизайну
+.customCheck {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%; // Робимо його ідеально круглим
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Маленька внутрішня цятка при активному стані
+    &::after {
+        content: "";
+        position: absolute;
+        display: none;
+        width: 8px;
+        height: 8px;
+        background: #040502; // Темна серцевина
+        border-radius: 50%;
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .bar {
+        position: static;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .toggle {
+        display: block;
+    }
+
+    .more {
+        display: none;
+
+        &.open {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+    }
+
+    .field {
+        gap: 8px;
+
+        label {
+            font-size: 14px;
+        }
+    }
+
+    .control {
+        padding: 0 32px 0 16px;
+        background-position: right 14px center;
+        font-size: 16px; // iOS zooms the page in on focus when it is smaller
+    }
+}
