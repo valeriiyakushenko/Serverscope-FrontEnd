@@ -52,7 +52,7 @@ function Home() {
             <main className={styles.homeMain}>
                 <h3 className={styles.homeMain__featuredIcon}>
                     <img src={featuredIcon} alt="featuredIcon" />
-                    Featured Servers
+                    Popular Games
                 </h3>
 
                 <div className={styles.homeMain__gamesGrid}>
