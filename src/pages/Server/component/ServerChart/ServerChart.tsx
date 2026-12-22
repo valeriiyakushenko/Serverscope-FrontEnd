@@ -9,6 +9,8 @@ import {
     CartesianGrid,
     Tooltip,
 } from "recharts";
+import { ChartTooltip } from "../ChartTooltip/ChartTooltip";
+import { dayLabel, hourLabel, momentLabel } from "../timeLabels";
 import styles from "./ServerChart.module.scss";
 
 interface ChartPoint {
@@ -58,13 +60,6 @@ function withForecast(data: ChartPoint[], forecast: { time: string; players: num
     return points;
 }
 
-function axisLabel(time: string, timeRange: ServerChartProps["timeRange"], timeZone?: string): string {
-    const date = new Date(time);
-    return timeRange === "24h"
-        ? `${date.getHours()}h`
-        : date.toLocaleDateString([], { day: '2-digit', month: '2-digit', timeZone });
-}
-
 export const ServerChart: React.FC<ServerChartProps> = ({
     data,
     dataKey,
@@ -78,24 +73,10 @@ export const ServerChart: React.FC<ServerChartProps> = ({
     const future = useMemo(() => futureOf(data ?? [], forecast), [data, forecast]);
     const canForecast = future.length > 0 && !!onShowForecastChange;
     const hasForecast = canForecast && showForecast;
-    // rank and uptime over several days have one point per UTC day, everything else is in local time
-    const timeZone = dataKey !== "players" && timeRange !== "24h" ? "UTC" : undefined;
 
     const formattedData = useMemo(() => {
         if (!data) return [];
-        
-        return withForecast(data, hasForecast ? forecast! : [], dataKey).map((point) => {
-            let value = point[dataKey];
-
-            if (dataKey === "uptimeRatio" && value !== undefined && value !== null) {
-                value = Math.round(value * 100);
-            }
-
-            return {
-                ...point,
-                [dataKey]: value,
-            };
-        });
+        return withForecast(data, hasForecast ? forecast! : [], dataKey);
     }, [data, dataKey, forecast, hasForecast]);
 
     const CustomTooltip = ({ active, payload }: any) => {
@@ -103,26 +84,12 @@ export const ServerChart: React.FC<ServerChartProps> = ({
             const { time, hourForecast } = payload[0].payload;
             const fact = payload.find((item: { dataKey: string }) => item.dataKey === dataKey);
             return (
-                <div style={{
-                    background: "rgba(0, 0, 0, 0.85)",
-                    border: "1px solid rgba(255, 255, 255, 0.1)",
-                    padding: "10px 14px",
-                    borderRadius: "12px",
-                    backdropFilter: "blur(4px)"
-                }}>
-                    <p style={{ color: "rgba(255,255,255,0.5)", margin: 0, fontSize: "12px" }}>
-                        {timeZone
-                            ? axisLabel(time, timeRange, timeZone)
-                            : new Date(time).toLocaleString([], { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
-                    </p>
-                    {fact?.value != null ? <p style={{ color: lineColor, margin: "2px 0 0 0", fontWeight: 600, fontSize: "14px" }}>
-                        {dataKey === "uptimeRatio" ? "Uptime" : dataKey === "rank" ? "Rank" : "Players"}: 
-                        {dataKey === "uptimeRatio" ? `${fact.value}%` : dataKey === "rank" ? `#${fact.value}` : fact.value}
-                    </p> : hourForecast === undefined && <p style={{ color: "rgba(255,255,255,0.5)", margin: "2px 0 0 0", fontSize: "14px" }}>No data</p>}
-                    {hourForecast !== undefined && <p style={{ color: FORECAST_COLOR, margin: "2px 0 0 0", fontWeight: 600, fontSize: "14px" }}>
-                        Forecast: {hourForecast}
-                    </p>}
-                </div>
+                <ChartTooltip label={momentLabel(time)}>
+                    {fact?.value != null
+                        ? <p style={{ color: lineColor }}>Players: {fact.value}</p>
+                        : hourForecast === undefined && <p>No data</p>}
+                    {hourForecast !== undefined && <p style={{ color: FORECAST_COLOR }}>Forecast: {hourForecast}</p>}
+                </ChartTooltip>
             );
         }
         return null;
@@ -167,7 +134,7 @@ export const ServerChart: React.FC<ServerChartProps> = ({
                     <XAxis
                         // the tooltip finds a point by its axis value, and hour and day labels repeat
                         dataKey="time"
-                        tickFormatter={(time) => axisLabel(time, timeRange, timeZone)}
+                        tickFormatter={(time) => timeRange === "24h" ? hourLabel(time) : dayLabel(time)}
                         stroke="rgba(255, 255, 255, 0.3)"
                         fontSize={11}
                         tickLine={false}
@@ -180,9 +147,8 @@ export const ServerChart: React.FC<ServerChartProps> = ({
                         fontSize={11}
                         tickLine={false}
                         dx={-5}
-                        domain={dataKey === "uptimeRatio" ? [0, 100] : dataKey === "rank" ? [1, 'auto'] : [0, 'auto']}
-                        reversed={dataKey === "rank"}
-                        tickFormatter={(tick) => dataKey === "uptimeRatio" ? `${tick}%` : dataKey === "players" && tick >= 10_000 ? `${tick / 1000}k` : tick}
+                        domain={[0, 'auto']}
+                        tickFormatter={(tick) => tick >= 10_000 ? `${tick / 1000}k` : tick}
                     />
 
                     <Tooltip content={<CustomTooltip />} filterNull={false} />

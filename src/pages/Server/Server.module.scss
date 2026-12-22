@@ -149,71 +149,11 @@
         gap: 32px;
     }
 
-    .analyticsHeader {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-
-        .analyticsTitle {
-            color: #ffffff;
-            font-size: 18px;
-            font-weight: 600;
-            margin: 0;
-        }
-    }
-
-    .periodTabs {
-        display: flex;
-        background: rgba(0, 0, 0, 0.3);
-        padding: 4px;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.02);
-
-        .tabButton {
-            background: transparent;
-            border: none;
-            color: rgba(255, 255, 255, 0.4);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-
-            &:hover {
-                color: #ffffff;
-            }
-        }
-
-        .activeTab {
-            background: rgba(255, 255, 255, 0.06);
-            color: #E5FF9C;
-        }
-    }
-
-    .chartWrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        width: 100%;
-
-        .chartTitle {
-            color: #ffffff;
-            font-size: 16px;
-            font-weight: 600;
-            text-align: center;
-            margin: 0;
-        }
-
-        // as tall as a chart, so the page does not jump while a period loads
-        .chartLoader,
-        .chartError {
-            display: grid;
-            place-items: center;
-            height: 200px;
-            color: #87898A;
-        }
+    .analyticsTitle {
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0;
     }
 }
 
@@ -314,13 +254,8 @@
             padding: 20px 16px;
         }
 
-        .analyticsHeader {
-            flex-direction: column;
-            gap: 16px;
-
-            .analyticsTitle {
-                text-align: center;
-            }
+        .analyticsTitle {
+            text-align: center;
         }
     }
 

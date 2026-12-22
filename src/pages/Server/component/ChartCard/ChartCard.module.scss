@@ -1,0 +1,77 @@
+.chartCard {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+}
+
+.title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.periodTabs {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+
+    button {
+        color: rgba(255, 255, 255, 0.4);
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+
+        &:hover {
+            color: #ffffff;
+        }
+
+        &.activeTab {
+            background: rgba(255, 255, 255, 0.06);
+            color: #E5FF9C;
+        }
+    }
+}
+
+.note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    color: #87898A;
+    font-size: 14px;
+
+    strong {
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 600;
+    }
+}
+
+// as tall as a chart, so the page does not jump while a period loads
+.message {
+    display: grid;
+    place-items: center;
+    height: 200px;
+    color: #87898A;
+}
+
+@media (max-width: 768px) {
+    .periodTabs button {
+        padding: 6px 10px;
+    }
+}

@@ -9,14 +9,15 @@ import { POLLING } from "../../services/polling";
 import { errorText } from "../../services/errorText";
 import { useState } from "react";
 import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
+import { ChartCard } from "./component/ChartCard/ChartCard";
+import { RankChart } from "./component/RankChart/RankChart";
 import { ServerChart } from "./component/ServerChart/ServerChart";
+import { averageUptime, percent } from "./component/UptimeChart/uptime";
+import { UptimeChart } from "./component/UptimeChart/UptimeChart";
 
-const PERIOD_TABS = [
-    { label: "1D", value: "24h" },
-    { label: "3D", value: "3d" },
-    { label: "7D", value: "7d" },
-    { label: "30D", value: "30d" },
-] as const;
+const PERIODS = ["24h", "3d", "7d", "30d"] as const;
+// rank is counted once a day, so one day would be a single point
+const RANK_PERIODS = ["3d", "7d", "30d"] as const;
 
 // change of the average online against the week before, in percent
 const formatChange = (percent: number) => (percent / 100).toLocaleString("en-US", {
@@ -27,15 +28,14 @@ export const Server: React.FC = () => {
 
     const {id} = useParams<{id: string}>();
     const [showForecast, setShowForecast] = useState(false);
-    const [selectedPeriod, setSelectedPeriod] = useState<"24h" | "3d" | "7d" | "30d">("24h");
-
-    // rank is counted once a day, so one day would be a single point
-    const rankPeriod = selectedPeriod === "24h" ? "3d" : selectedPeriod;
+    const [onlinePeriod, setOnlinePeriod] = useState<typeof PERIODS[number]>("24h");
+    const [rankPeriod, setRankPeriod] = useState<typeof RANK_PERIODS[number]>("7d");
+    const [uptimePeriod, setUptimePeriod] = useState<typeof PERIODS[number]>("7d");
 
     const { currentData: server, isFetching, error } = useGetServerByIdQuery(id || '', POLLING);
 
     const { currentData: chartData, isFetching: isChartLoading, error: chartError } = useGetServerChartQuery(
-        { id: id || '', period: selectedPeriod },
+        { id: id || '', period: onlinePeriod },
         { skip: !id, ...POLLING }
     );
 
@@ -45,10 +45,12 @@ export const Server: React.FC = () => {
     );
 
     const { currentData: uptimeChartData, isFetching: isUptimeLoading, error: uptimeChartError } = useGetServerUptimeChartQuery(
-        { id: id || '', period: selectedPeriod },
+        { id: id || '', period: uptimePeriod },
         { skip: !id, ...POLLING }
     );
         
+    const uptimeAverage = averageUptime(uptimeChartData?.points ?? []);
+
     // Both are extras: without them, or when they fail, the page stays as it is
     const { currentData: forecast } = useGetServerForecastQuery(id || '', { skip: !id, ...POLLING });
     const { currentData: flags } = useGetServerFlagsQuery(id || '', { skip: !id, ...POLLING });
@@ -115,78 +117,61 @@ export const Server: React.FC = () => {
             <div className={styles.mainContent}>
                 <section className={styles.analytics}>
                     <div className={styles.analyticsCard}>
-                        <div className={styles.analyticsHeader}>
-                            <h2 className={styles.analyticsTitle}>Server Analytics & Performance Metrics</h2>
-                            
-                            <div className={styles.periodTabs}>
-                                {PERIOD_TABS.map((tab) => (
-                                    <button
-                                        key={tab.label}
-                                        className={`${styles.tabButton} ${selectedPeriod === tab.value ? styles.activeTab : ""}`}
-                                        onClick={() => setSelectedPeriod(tab.value)}
-                                    >
-                                        {tab.label}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        <h2 className={styles.analyticsTitle}>Server Analytics & Performance Metrics</h2>
 
-                        <div className={styles.chartWrapper}>
-                            <h3 className={styles.chartTitle}>Players count</h3>
-                            {isChartLoading && !chartData ? (
-                                <div className={styles.chartLoader}>Loading chart...</div>
-                            ) : chartError && !chartData ? (
-                                <div className={styles.chartError}>{errorText(chartError, 'Failed to load the chart. Please try again later.')}</div>
-                            ) : chartData?.points && chartData.points.length > 0 ? (
-                                <ServerChart 
-                                    data={chartData.points} 
-                                    dataKey="players" 
-                                    timeRange={selectedPeriod === "24h" ? "24h" : "3d"}
+                        <ChartCard
+                            title="Players count"
+                            periods={PERIODS}
+                            period={onlinePeriod}
+                            onPeriodChange={setOnlinePeriod}
+                            isLoading={isChartLoading && !chartData}
+                            error={chartData ? undefined : chartError}
+                            emptyText="No player statistics available"
+                        >
+                            {!!chartData?.points?.length && (
+                                <ServerChart
+                                    data={chartData.points}
+                                    dataKey="players"
+                                    timeRange={onlinePeriod === "24h" ? "24h" : "3d"}
                                     lineColor="#E5FF9C"
                                     forecast={forecast?.points}
                                     showForecast={showForecast}
                                     onShowForecastChange={setShowForecast}
                                 />
-                            ) : (
-                                <div className={styles.chartError}>No player statistics available</div>
                             )}
-                        </div>
+                        </ChartCard>
 
-                        <div className={styles.chartWrapper}>
-                            <h3 className={styles.chartTitle}>Server Rank{rankPeriod !== selectedPeriod && " (last 3 days)"}</h3>
-                            {isRankChartLoading && !rankChartData ? (
-                                <div className={styles.chartLoader}>Loading chart...</div>
-                            ) : rankChartError && !rankChartData ? (
-                                <div className={styles.chartError}>{errorText(rankChartError, 'Failed to load the chart. Please try again later.')}</div>
-                            ) : rankChartData?.points?.some((point) => point.rank !== null) ? (
-                                <ServerChart 
-                                    data={rankChartData.points} 
-                                    dataKey="rank"
-                                    timeRange={rankPeriod}
-                                    lineColor="#4FACFE"
-                                />
-                            ) : (
-                                <div className={styles.chartError}>No rank statistics available</div>
+                        <ChartCard
+                            title="Server Rank"
+                            periods={RANK_PERIODS}
+                            period={rankPeriod}
+                            onPeriodChange={setRankPeriod}
+                            isLoading={isRankChartLoading && !rankChartData}
+                            error={rankChartData ? undefined : rankChartError}
+                            emptyText="No rank statistics available"
+                        >
+                            {rankChartData?.points?.some((point) => point.rank !== null) && (
+                                <RankChart points={rankChartData.points} />
                             )}
-                        </div>
+                        </ChartCard>
 
-                        <div className={styles.chartWrapper}>
-                            <h3 className={styles.chartTitle}>Server Uptime</h3>
-                            {isUptimeLoading && !uptimeChartData ? (
-                                <div className={styles.chartLoader}>Loading uptime chart...</div>
-                            ) : uptimeChartError && !uptimeChartData ? (
-                                <div className={styles.chartError}>{errorText(uptimeChartError, 'Failed to load the chart. Please try again later.')}</div>
-                            ) : uptimeChartData?.points && uptimeChartData.points.length > 0 ? (
-                                <ServerChart 
-                                    data={uptimeChartData.points} 
-                                    dataKey="uptimeRatio"
-                                    timeRange={selectedPeriod}
-                                    lineColor="#00E676"
-                                />
-                            ) : (
-                                <div className={styles.chartError}>No uptime statistics available</div>
+                        <ChartCard
+                            title="Server Uptime"
+                            note={<>
+                                Share of time with players
+                                {uptimeAverage !== null && <span><strong>{percent(uptimeAverage)}</strong> average</span>}
+                            </>}
+                            periods={PERIODS}
+                            period={uptimePeriod}
+                            onPeriodChange={setUptimePeriod}
+                            isLoading={isUptimeLoading && !uptimeChartData}
+                            error={uptimeChartData ? undefined : uptimeChartError}
+                            emptyText="No uptime statistics available"
+                        >
+                            {uptimeAverage !== null && (
+                                <UptimeChart points={uptimeChartData!.points} byHour={uptimePeriod === "24h"} />
                             )}
-                        </div>
+                        </ChartCard>
                     </div>    
                 </section>
 
