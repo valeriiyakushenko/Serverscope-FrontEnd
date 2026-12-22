@@ -17,6 +17,10 @@ const PERIOD_TABS = [
     { label: "30D", value: "30d" },
 ] as const;
 
+// change of the average online against the week before, in percent
+const formatChange = (percent: number) => (percent / 100).toLocaleString("en-US", {
+    style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero",
+});
 
 export const Server: React.FC = () => {
 
@@ -208,7 +212,7 @@ export const Server: React.FC = () => {
                     </div>
                      <div className={styles.infoRow}>
                         <p className={styles.label}>Popularity:</p>
-                        <p className={styles.value}>{server.popularity || "Low"}</p>
+                        <p className={styles.value}>{formatChange(server.popularity ?? 0)}</p>
                     </div>
                     <div className={styles.infoRow}>
                         <p className={styles.label}>Stability:</p>
