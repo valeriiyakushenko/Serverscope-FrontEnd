@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { onlineText } from "./filterParams";
 import styles from "./ServerFilters.module.scss";
 
 interface MapPickerProps {
@@ -6,9 +7,6 @@ interface MapPickerProps {
     value: string;
     onChange: (map: string) => void;
 }
-
-// Rust has hundreds of maps: typing finds the rest
-const MAX_SHOWN = 50;
 
 export function MapPicker({ maps, value, onChange }: MapPickerProps) {
     const id = useId();
@@ -22,7 +20,7 @@ export function MapPicker({ maps, value, onChange }: MapPickerProps) {
     // the first row clears the filter
     const rows = [
         ...(needle ? [] : [{ value: "", label: "Any map", servers: null }]),
-        ...found.slice(0, MAX_SHOWN).map((map) => ({ ...map, label: map.value })),
+        ...found.map((map) => ({ ...map, label: map.value })),
     ];
 
     const search = (text: string) => {
@@ -32,7 +30,7 @@ export function MapPicker({ maps, value, onChange }: MapPickerProps) {
     // Enter right after opening keeps the chosen map
     const open = () => {
         setTyped("");
-        setActive(value ? maps.slice(0, MAX_SHOWN).findIndex((map) => map.value === value) + 1 || -1 : 0);
+        setActive(value ? maps.findIndex((map) => map.value === value) + 1 || -1 : 0);
     };
     const choose = (map: string) => {
         setTyped(null);
@@ -92,14 +90,11 @@ export function MapPicker({ maps, value, onChange }: MapPickerProps) {
                                 onMouseMove={() => setActive(i)}
                                 onClick={() => choose(row.value)}
                             >
-                                <span>{row.label}</span>
-                                {row.servers !== null && <span>{row.servers.toLocaleString("en-US")}</span>}
+                                <span title={row.label}>{row.label}</span>
+                                {row.servers !== null && <span>{onlineText(row.servers)}</span>}
                             </li>
                         ))}
                         {found.length === 0 && <li className={styles.hint}>No such map</li>}
-                        {found.length > MAX_SHOWN && (
-                            <li className={styles.hint}>{found.length - MAX_SHOWN} more, type to find</li>
-                        )}
                     </ul>
                 )}
             </div>

@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { useGetServerFiltersQuery } from "../../../../services/serverApi";
 import { FilterInput } from "../FilterInput";
-import { formatOptions, parseOptions, REGIONS, type ListFilters } from "./filterParams";
+import { formatOptions, onlineText, parseOptions, REGIONS, type ListFilters } from "./filterParams";
 import { MapPicker } from "./MapPicker";
 import styles from "./ServerFilters.module.scss";
 
@@ -21,10 +21,10 @@ function FilterSelect({ label, values, value, onChange }: SelectProps) {
             <label htmlFor={id}>{label}</label>
             <select id={id} className={styles.control} value={value} onChange={(e) => onChange(e.target.value)}>
                 <option value="">Any</option>
-                {!isListed && <option value={value}>{value} (0)</option>}
+                {!isListed && <option value={value}>{value} ({onlineText(0)})</option>}
                 {values.map((item) => (
                     <option key={item.value} value={item.value}>
-                        {item.label} ({item.servers.toLocaleString("en-US")})
+                        {item.label} ({onlineText(item.servers)})
                     </option>
                 ))}
             </select>

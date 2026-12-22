@@ -26,3 +26,6 @@ export function parseOptions(text: string): Map<string, string> {
 
 export const formatOptions = (options: Map<string, string>) =>
     [...options].map(([key, value]) => `${key}:${value}`).join(",");
+
+// The list also has servers that are offline now, so a bare number would not match its total
+export const onlineText = (servers: number) => `${servers.toLocaleString("en-US")} online`;

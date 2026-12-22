@@ -119,10 +119,13 @@
 
         span:first-child {
             min-width: 0;
-            overflow-wrap: anywhere;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         span + span {
+            flex-shrink: 0;
             color: #87898A;
         }
 
@@ -243,6 +246,7 @@
     }
 
     .more {
+        position: relative;
         display: none;
 
         &.open {
@@ -250,6 +254,16 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 16px;
         }
+    }
+
+    // half of the screen is too narrow for a map name: the list is as wide as the card
+    .picker {
+        position: static;
+    }
+
+    .list {
+        top: auto;
+        margin-top: 6px;
     }
 
     .field {
