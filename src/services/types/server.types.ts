@@ -42,6 +42,14 @@ export interface ServerFlags {
   }[];
 }
 
+export interface GetServersBackendResponse {
+  data: ServerItem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
 export interface ActivityCell {
   day: number; // 1 is Monday, UTC
   hour: number; // UTC
@@ -59,12 +67,4 @@ export interface ServerInsights {
     trackedSince: string | null;
   };
   details: { key: string; label: string; value: string; time: string | null }[];
-}
-
-export interface GetServersBackendResponse {
-  data: ServerItem[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
 }

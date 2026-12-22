@@ -1,5 +1,6 @@
+import type { ServerInsights } from "./types/server.types";
 import { baseApi } from "./baseApi";
-import type { Forecast, GetServersBackendResponse, ServerFlags, ServerInsights } from "./types/server.types";
+import type { Forecast, GetServersBackendResponse, ServerFlags } from "./types/server.types";
 import type { ServerItem } from "./types/server.types";
 
 export const serverApi = baseApi.injectEndpoints({
