@@ -9,7 +9,7 @@
 ![nginx](https://img.shields.io/badge/nginx-image-009639?logo=nginx&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-The Serverscope website lists the games and their servers. For each server it shows rank, players online and charts of online, rank and uptime.
+The Serverscope website lists the games and their servers. For each server it shows rank, players online, charts of online, rank and uptime, and a forecast for the top servers.
 
 **Live: [serverscope.org](https://serverscope.org)**
 
@@ -37,11 +37,13 @@ The website talks only to the BackEnd, through `/api`. All data comes from the W
 
 **Home** shows the six games with the most players. Each card has a sparkline of the last 24 hours and the number of servers online now.
 
-**Game servers** lists the servers of one game. You can search by name, filter by map, IP address, online status and VAC, and sort by rank, players or name. Each row has a 24-hour sparkline and a button that copies the address.
+**Game servers** lists the servers of one game. You can search by name, filter by region, map, IP address, online status and VAC, and sort by rank, players or name. Filters, sorting and the page number are kept in the URL, so a link opens the same list. Each row has a 24-hour sparkline, the country flag of the server and a button that copies the address.
+
+Above the list is the game's online for the last 24 hours. The Forecast button continues it with a dashed line for 1, 3 or 7 days. The Maps and Regions tabs show average and peak players by map and by region for 24 hours or 7 days.
 
 ![Servers of Rust, sorted by rank](docs/game-servers.png)
 
-**Server** shows charts of players online, daily rank and uptime for 1, 3, 7 or 30 days, next to the current details: players, ports, status, popularity and stability.
+**Server** shows charts of players online, daily rank and uptime for 1, 3, 7 or 30 days, next to the current details: players, ports, status, popularity and stability. For the top 100 servers of each game, the Forecast button continues the online chart for the next 24 hours. If a server has active anomaly flags, the page shows them with the reason.
 
 ![Server page with online, rank and uptime charts](docs/server.png)
 
@@ -56,8 +58,7 @@ The website talks only to the BackEnd, through `/api`. All data comes from the W
 
 ### In progress
 
-- A forecast line on the online charts. The Worker already computes forecasts for games and top servers.
-- A list of fast-growing servers, separate from the rating.
+- A page with fast-growing servers, separate from the rating. The Worker already computes the list every night.
 
 ## Quick start
 
