@@ -1,6 +1,7 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartTooltip } from "../ChartTooltip/ChartTooltip";
 import { dayLabel } from "../timeLabels";
+import { rankAxis } from "./rankAxis";
 
 interface RankPoint {
     time: string;
@@ -9,20 +10,8 @@ interface RankPoint {
 
 const COLOR = "#4FACFE";
 
-// 1 at the top, then round steps down to the worst rank: 1, 2, 3 or 1, 20, 40, 60
-function rankTicks(worst: number): number[] {
-    const rough = Math.max(worst, 3) / 4;
-    const power = 10 ** Math.floor(Math.log10(rough));
-    const step = Math.max(1, [1, 2, 5, 10].find((m) => m * power >= rough)! * power);
-    const ticks = [1];
-    for (let tick = step === 1 ? 2 : step; ; tick += step) {
-        ticks.push(tick);
-        if (tick >= Math.max(worst, 3)) return ticks;
-    }
-}
-
 export function RankChart({ points }: { points: RankPoint[] }) {
-    const ticks = rankTicks(Math.max(...points.map((point) => point.rank ?? 1)));
+    const { domain, ticks } = rankAxis(points.flatMap((point) => point.rank ?? []));
 
     // a day between empty ones has no line to draw
     const isAlone = (i: number) =>
@@ -46,12 +35,12 @@ export function RankChart({ points }: { points: RankPoint[] }) {
                         stroke="rgba(255, 255, 255, 0.4)"
                         fontSize={11}
                         tickLine={false}
-                        dx={-5}
+                        // room for five digits
+                        tickSize={2}
                         reversed
-                        domain={[1, ticks[ticks.length - 1]]}
+                        domain={domain}
                         ticks={ticks}
                         interval={0}
-                        tickFormatter={(tick) => tick >= 10_000 ? `${tick / 1000}k` : tick}
                     />
                     <Tooltip
                         filterNull={false}
