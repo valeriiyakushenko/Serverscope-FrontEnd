@@ -9,10 +9,9 @@ import arrow from '../../img/svg/arrow-right.svg'
 
 interface GamesTableProps {
     searchTerm: string;
-    onStatsCalculated: (stats: { totalServers: number; gamesTracked: number; totalPlayers: number; lastUpdate: string }) => void;
 }
 
-export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalculated }) => {
+export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm }) => {
     const [page, setPage] = useState(1);
     const [sortBy, setSortBy] = useState('players');
     const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
@@ -27,24 +26,6 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalcu
     const { currentData: data, isFetching, error } = useGetGamesQuery(
         isTyping ? skipToken : { page, sortBy, sortOrder, search }
     );
-
-    useEffect(() => {
-        if (data && data.gamesList) {
-            const totalServersGlobal = data.gamesList.reduce((sum, g) => sum + (g.servers || 0), 0);
-            const totalPlayersGlobal = data.gamesList.reduce((sum, g) => sum + (g.players || 0), 0);
-            const gamesTrackedGlobal = data.total;
-
-            // ISO strings, so the latest one sorts last
-            const lastUpdate = data.gamesList.map((g) => g.updated_at).sort().at(-1) ?? '';
-
-            onStatsCalculated({
-                totalServers: totalServersGlobal,
-                totalPlayers: totalPlayersGlobal,
-                gamesTracked: gamesTrackedGlobal,
-                lastUpdate
-            });
-        }
-    }, [data, onStatsCalculated]);
 
     if (isTyping || isFetching) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center', fontSize: '18px' }}>Loading real-time data...</div>;
