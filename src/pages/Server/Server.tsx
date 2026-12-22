@@ -9,6 +9,7 @@ import { POLLING } from "../../services/polling";
 import { errorText } from "../../services/errorText";
 import { useState } from "react";
 import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
+import { BestTime } from "./component/BestTime/BestTime";
 import { ChartCard } from "./component/ChartCard/ChartCard";
 import { RankChart } from "./component/RankChart/RankChart";
 import { dateText, OS_NAMES, topPercent } from "./component/serverFacts";
@@ -187,6 +188,8 @@ export const Server: React.FC = () => {
                             )}
                         </ChartCard>
                     </div>    
+
+                    {insights?.activity && <BestTime activity={insights.activity} forecast={forecast?.points} />}
                 </section>
 
                 <div className={styles.side}>
