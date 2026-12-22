@@ -64,9 +64,7 @@ function Home() {
                                 key={game.id}
                                 title={game.name}
                                 image={game.image_link ?? ''}
-                                graphData={game.hourly_online && game.hourly_online.length > 0 
-                                    ? game.hourly_online 
-                                    : [100, 120, 110, 140, 130, 160, 150]}
+                                graphData={game.hourly_online || []}
                                 serversCount={game.servers || 0}
                             />
                         );
