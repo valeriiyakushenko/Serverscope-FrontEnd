@@ -4,18 +4,18 @@ import styles from './GamesTable.module.scss'
 import { GameRow } from "../GameRow/GameRow"
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useDebounced } from '../../hooks/useDebounced'
+import { POLLING } from '../../services/polling'
 import { errorText } from '../../services/errorText'
 import arrow from '../../img/svg/arrow-right.svg'
 
 interface GamesTableProps {
     searchTerm: string;
-    onStatsCalculated: (stats: { totalServers: number; gamesTracked: number; totalPlayers: number; lastUpdate: string }) => void;
 }
 
-export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalculated }) => {
+export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm }) => {
     const [page, setPage] = useState(1);
     const [sortBy, setSortBy] = useState('players');
-    const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+    const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
     useEffect(() => {
         setPage(1);
@@ -25,32 +25,15 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalcu
     const isTyping = search !== searchTerm;
 
     const { currentData: data, isFetching, error } = useGetGamesQuery(
-        isTyping ? skipToken : { page, sortBy, sortOrder, search }
+        isTyping ? skipToken : { page, sortBy, sortOrder, search },
+        POLLING
     );
 
-    useEffect(() => {
-        if (data && data.gamesList) {
-            const totalServersGlobal = data.gamesList.reduce((sum, g) => sum + (g.servers || 0), 0);
-            const totalPlayersGlobal = data.gamesList.reduce((sum, g) => sum + (g.players || 0), 0);
-            const gamesTrackedGlobal = data.total;
-
-            // ISO strings, so the latest one sorts last
-            const lastUpdate = data.gamesList.map((g) => g.updated_at).sort().at(-1) ?? '';
-
-            onStatsCalculated({
-                totalServers: totalServersGlobal,
-                totalPlayers: totalPlayersGlobal,
-                gamesTracked: gamesTrackedGlobal,
-                lastUpdate
-            });
-        }
-    }, [data, onStatsCalculated]);
-
-    if (isTyping || isFetching) {
+    if (isTyping || (isFetching && !data)) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center', fontSize: '18px' }}>Loading real-time data...</div>;
     }
 
-    if (error) {
+    if (error && !data) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center', fontSize: '18px' }}>{errorText(error, 'Failed to load games. Please try again later.')}</div>;
     }
 

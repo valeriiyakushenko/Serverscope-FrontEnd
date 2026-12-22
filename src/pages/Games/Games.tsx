@@ -1,28 +1,25 @@
 import React, { useState } from 'react'
 import styles from './Games.module.scss'
 import { GamesTable } from '../../components/GamesTable/GamesTable';
+import { useGetGamesQuery } from '../../services/gamesApi';
+import { POLLING } from '../../services/polling';
 import searchIcon from '../../img/svg/search-normal.svg'
 import driver from '../../img/svg/driver.svg'
-
-interface TableStats {
-  totalServers: number;
-  gamesTracked: number;
-  totalPlayers: number;
-  lastUpdate: string;
-}
 
 function Games() {
   const [searchTerm, setSearchTerm] = useState("");
 
-  const [stats, setStats] = useState<TableStats> (
-    {
-      totalServers: 0,
-      gamesTracked: 0,
-      totalPlayers: 0,
-      lastUpdate: '',
-    }
-  )
-
+  // Totals cover all games, so they have their own request without the search text.
+  // All 15 games fit in the first page of 20
+  const { data } = useGetGamesQuery({ page: 1, sortBy: 'players', sortOrder: 'desc', search: '' }, POLLING);
+  const games = data?.gamesList ?? [];
+  const stats = {
+    totalServers: games.reduce((sum, game) => sum + (game.servers || 0), 0),
+    gamesTracked: data?.total ?? 0,
+    totalPlayers: games.reduce((sum, game) => sum + (game.players || 0), 0),
+    // ISO strings, so the latest one sorts last
+    lastUpdate: games.map((game) => game.updated_at).sort().at(-1) ?? '',
+  };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
@@ -83,7 +80,7 @@ function Games() {
         </header>
 
         <main className={styles.mainContent}>
-            <GamesTable searchTerm={searchTerm} onStatsCalculated={setStats}/>
+            <GamesTable searchTerm={searchTerm}/>
         </main>
     </div>
   )

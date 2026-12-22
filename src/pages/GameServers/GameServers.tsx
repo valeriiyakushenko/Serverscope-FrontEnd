@@ -10,6 +10,7 @@ import { PlacesTable } from "./components/PlacesTable/PlacesTable";
 import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useDebounced } from "../../hooks/useDebounced";
+import { POLLING } from "../../services/polling";
 import { errorText } from "../../services/errorText";
 
 const FORECAST_DAYS = [1, 3, 7];
@@ -36,7 +37,7 @@ export const GameServers: React.FC = () => {
     const [params, setParams] = useSearchParams();
     const text = (name: string) => (params.get(name) ?? '').replaceAll('\0', '').slice(0, MAX_FILTER_LENGTH);
 
-    const filters = { search: text('search'), location: text('location'), map: text('map'), address: text('address') };
+    const filters = { search: text('search'), map: text('map'), address: text('address') };
     const typed = JSON.stringify(filters);
     const isTyping = useDebounced(typed) !== typed;
 
@@ -63,8 +64,9 @@ export const GameServers: React.FC = () => {
 
     const targetAppid = id ? Number(id) : null;
 
-    const { data: game, isLoading: isGameLoading, error: gameError } = useGetGameByIdQuery(
-        targetAppid !== null ? targetAppid : skipToken
+    const { currentData: game, isFetching: isGameFetching, error: gameError } = useGetGameByIdQuery(
+        targetAppid !== null ? targetAppid : skipToken,
+        POLLING
     );
 
     const { currentData: serversData, isFetching: isServersFetching, error: serversError } = useGetServersQuery(
@@ -77,7 +79,8 @@ export const GameServers: React.FC = () => {
             ...filters,
             isOnline,
             isSecure
-        } : skipToken
+        } : skipToken,
+        POLLING
     );
 
     // The list may be shorter than the page in the link
@@ -92,7 +95,7 @@ export const GameServers: React.FC = () => {
     }, [lastPage, page, setParams]);
 
     // An extra: without it, or when it fails, the chart shows only the last 24 hours
-    const { currentData: forecast } = useGetGameForecastQuery(targetAppid !== null ? targetAppid : skipToken);
+    const { currentData: forecast } = useGetGameForecastQuery(targetAppid !== null ? targetAppid : skipToken, POLLING);
 
     // shortcut: hourly_online comes without times, only as "24 whole hours before the update"; it can be an hour off
     // for the few minutes between the collection at :00 and the rollup. Use a game chart route once the site has one
@@ -115,11 +118,11 @@ export const GameServers: React.FC = () => {
         return forecast?.points.filter((point) => new Date(point.time).getTime() <= end);
     }, [forecast, hourlyPoints, days]);
 
-    if (isGameLoading) {
+    if (isGameFetching && !game) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Loading game details...</div>;
     }
 
-    if (gameError || !game) {
+    if (!game) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(gameError, 'Error loading game data. Game not found.')}</div>;
     }
 
@@ -221,7 +224,6 @@ export const GameServers: React.FC = () => {
                     <div className={styles.filterCard}>
                         <div className={styles.filterGrid}>
                             <FilterInput label="Search" placeholder="Search..." value={filters.search} onChange={handleFilterChange('search')} />
-                            <FilterInput label="Location" placeholder="Region" value={filters.location} onChange={handleFilterChange('location')} />
                             <FilterInput label="Search by map" placeholder="Map" value={filters.map} onChange={handleFilterChange('map')} />
                             <FilterInput label="Address" placeholder="IP Address" value={filters.address} onChange={handleFilterChange('address')} />
                         </div>
@@ -250,9 +252,9 @@ export const GameServers: React.FC = () => {
                         </div>
                     </div>
 
-                    {isTyping || isServersFetching ? (
+                    {isTyping || (isServersFetching && !serversData) ? (
                         <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Updating servers list...</div>
-                    ) : serversError ? (
+                    ) : serversError && !serversData ? (
                         <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(serversError, 'Failed to load servers. Please try again later.')}</div>
                     ) : (
                         <ServersTable 

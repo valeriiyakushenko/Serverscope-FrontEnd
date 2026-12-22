@@ -2,6 +2,7 @@ import { useGetGamesQuery } from '../../services/gamesApi';
 import ServerStatus from '../../components/ServerStatus/ServerStatus';
 import GameCard from '../../components/GameCard/GameCard';
 import styles from './Home.module.scss';
+import { POLLING } from '../../services/polling';
 import { errorText } from '../../services/errorText';
 import featuredIcon from '../../img/svg/featured.svg';
 import type { GameItem } from '../../services/types/game.type';
@@ -12,7 +13,7 @@ function Home() {
         sortBy: 'players',
         sortOrder: 'desc',
         search: ''
-    });
+    }, POLLING);
 
     const games = data?.gamesList || [];
     const topSixGames = games.slice(0, 6);
@@ -27,7 +28,7 @@ function Home() {
         );
     }
 
-    if (error) {
+    if (error && !data) {
         return (
             <div className={styles.centerContainer}>
                 <div className={styles.error}>{errorText(error, 'Failed to load server infrastructure data.')}</div>
@@ -52,7 +53,7 @@ function Home() {
             <main className={styles.homeMain}>
                 <h3 className={styles.homeMain__featuredIcon}>
                     <img src={featuredIcon} alt="featuredIcon" />
-                    Featured Servers
+                    Popular Games
                 </h3>
 
                 <div className={styles.homeMain__gamesGrid}>
@@ -64,9 +65,7 @@ function Home() {
                                 key={game.id}
                                 title={game.name}
                                 image={game.image_link ?? ''}
-                                graphData={game.hourly_online && game.hourly_online.length > 0 
-                                    ? game.hourly_online 
-                                    : [100, 120, 110, 140, 130, 160, 150]}
+                                graphData={game.hourly_online || []}
                                 serversCount={game.servers || 0}
                             />
                         );
