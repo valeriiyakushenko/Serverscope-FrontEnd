@@ -3,7 +3,7 @@ import gameIcon from '../../img/svg/game.svg'
 import mapIcon from '../../img/svg/map.svg'
 import styles from './Server.module.scss'
 import { useParams } from "react-router-dom";
-import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery, useGetServerForecastQuery, useGetServerFlagsQuery } from "../../services/serverApi";
+import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery, useGetServerForecastQuery, useGetServerFlagsQuery, useGetServerInsightsQuery } from "../../services/serverApi";
 import { useGetGameByIdQuery } from "../../services/gamesApi";
 import { POLLING } from "../../services/polling";
 import { errorText } from "../../services/errorText";
@@ -11,6 +11,7 @@ import { useState } from "react";
 import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
 import { ChartCard } from "./component/ChartCard/ChartCard";
 import { RankChart } from "./component/RankChart/RankChart";
+import { dateText, OS_NAMES, topPercent } from "./component/serverFacts";
 import { ServerChart } from "./component/ServerChart/ServerChart";
 import { averageUptime, percent } from "./component/UptimeChart/uptime";
 import { UptimeChart } from "./component/UptimeChart/UptimeChart";
@@ -19,10 +20,21 @@ const PERIODS = ["24h", "3d", "7d", "30d"] as const;
 // rank is counted once a day, so one day would be a single point
 const RANK_PERIODS = ["3d", "7d", "30d"] as const;
 
-// change of the average online against the week before, in percent
-const formatChange = (percent: number) => (percent / 100).toLocaleString("en-US", {
+const formatChange = (ratio: number) => ratio.toLocaleString("en-US", {
     style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero",
 });
+
+function InfoRow({ label, hint, children }: { label: string; hint?: React.ReactNode; children: React.ReactNode }) {
+    return (
+        <div className={styles.infoRow}>
+            <p className={styles.label}>{label}:</p>
+            <div className={styles.value}>
+                {children}
+                {hint && <p className={styles.hint}>{hint}</p>}
+            </div>
+        </div>
+    );
+}
 
 export const Server: React.FC = () => {
 
@@ -51,9 +63,11 @@ export const Server: React.FC = () => {
         
     const uptimeAverage = averageUptime(uptimeChartData?.points ?? []);
 
-    // Both are extras: without them, or when they fail, the page stays as it is
+    // All are extras: without them, or when they fail, the page stays as it is
     const { currentData: forecast } = useGetServerForecastQuery(id || '', { skip: !id, ...POLLING });
     const { currentData: flags } = useGetServerFlagsQuery(id || '', { skip: !id, ...POLLING });
+    const { currentData: insights } = useGetServerInsightsQuery(id || '', { skip: !id, ...POLLING });
+    const passport = insights?.passport;
     const activeFlags = flags?.flags.filter((flag) => flag.active) ?? [];
 
     const {data: game, isLoading: isGameLoading} = useGetGameByIdQuery(server?.appid || 0, {
@@ -175,36 +189,39 @@ export const Server: React.FC = () => {
                     </div>    
                 </section>
 
-                <aside className={styles.serverInfo}>
-                    <div className={styles.infoRow}>
-                        <p className={styles.label}>Rank:</p>
-                        <p className={styles.value}>{server.rank ? `#${server.rank}` : "—"}</p>
-                    </div>
-                    <div className={styles.infoRow}>
-                        <p className={styles.label}>Player count:</p>
-                        <p className={styles.value}>{server.players}/{server.maxPlayers}</p>
-                    </div>
-                    <div className={styles.infoRow}>
-                        <p className={styles.label}>Game Port:</p>
-                        <p className={styles.value}><CountryFlag code={server.country} />{server.ip}:{server.gamePort}</p>
-                    </div>
-                    <div className={styles.infoRow}>
-                        <p className={styles.label}>Query Port:</p>
-                        <p className={styles.value}><CountryFlag code={server.country} />{server.ip}:{server.queryPort}</p>
-                    </div>
-                    <div className={styles.infoRow}>
-                        <p className={styles.label}>Status:</p>
-                        <p className={styles.value_status}>{server.isOnline ? "Online" : "Offline"}</p>
-                    </div>
-                     <div className={styles.infoRow}>
-                        <p className={styles.label}>Popularity:</p>
-                        <p className={styles.value}>{formatChange(server.popularity ?? 0)}</p>
-                    </div>
-                    <div className={styles.infoRow}>
-                        <p className={styles.label}>Stability:</p>
-                        <p className={styles.value}>{Math.round((server.stability ?? 0) * 100)}%</p>
-                    </div>
-                </aside>
+                <div className={styles.side}>
+                    <aside className={styles.serverInfo}>
+                        <InfoRow
+                            label="Rank"
+                            hint={!!server.rank && !!passport?.rankedServers
+                                && `Top ${topPercent(server.rank, passport.rankedServers)}% of ${game?.name ?? "the game"}`}
+                        >
+                            {server.rank ? `#${server.rank}` : "—"}
+                        </InfoRow>
+                        <InfoRow label="Player count">{server.players}/{server.maxPlayers}</InfoRow>
+                        {typeof server.bots === "number" && <InfoRow label="Bots">{server.bots}</InfoRow>}
+                        {typeof passport?.average7d === "number" && (
+                            <InfoRow
+                                label="Average, 7 days"
+                                hint={!!passport.averagePrevious7d
+                                    && `${formatChange(passport.average7d / passport.averagePrevious7d - 1)} to the week before`}
+                            >
+                                {passport.average7d.toLocaleString("en-US", { maximumFractionDigits: 1 })}
+                            </InfoRow>
+                        )}
+                        {typeof passport?.record?.players === "number" && (
+                            <InfoRow label="Record" hint={dateText(passport.record.day, "UTC")}>
+                                {passport.record.players.toLocaleString("en-US")}
+                            </InfoRow>
+                        )}
+                        <InfoRow label="Game Port"><CountryFlag code={server.country} />{server.ip}:{server.gamePort}</InfoRow>
+                        <InfoRow label="Query Port"><CountryFlag code={server.country} />{server.ip}:{server.queryPort}</InfoRow>
+                        <InfoRow label="Status">{server.isOnline ? "Online" : "Offline"}</InfoRow>
+                        {OS_NAMES[server.os] && <InfoRow label="OS">{OS_NAMES[server.os]}</InfoRow>}
+                        <InfoRow label="VAC">{server.isSecure ? "On" : "Off"}</InfoRow>
+                        {passport?.trackedSince && <InfoRow label="Tracked since">{dateText(passport.trackedSince)}</InfoRow>}
+                    </aside>
+                </div>
             </div>
         </div>
     );

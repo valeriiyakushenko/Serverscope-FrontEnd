@@ -163,10 +163,15 @@
     text-align: center;
 }
 
-.serverInfo {
+.side {
     width: 360px;
     flex-shrink: 0;
-    
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.serverInfo {
     background: linear-gradient(135deg,
         rgba(0, 0, 0, 0.40) 0%, 
         rgba(0, 0, 0, 0.15) 100%
@@ -185,10 +190,12 @@
     .infoRow {
         display: flex;
         justify-content: space-between;
-        align-items: center;
+        align-items: baseline;
+        gap: 16px;
         width: 100%;
 
         .label {
+            flex-shrink: 0;
             color: rgba(255, 255, 255, 0.5);
             font-size: 15px;
             font-weight: 500;
@@ -200,14 +207,16 @@
             font-size: 15px;
             font-weight: 600;
             margin: 0;
+            min-width: 0;
             text-align: right;
+            overflow-wrap: anywhere;
         }
 
-        .value_status {
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 600;
-            margin: 0;
+        .hint {
+            margin: 4px 0 0;
+            color: #87898A;
+            font-size: 13px;
+            font-weight: 400;
         }
     }
 }
@@ -259,8 +268,12 @@
         }
     }
 
-    .serverInfo {
+    .side {
         width: 100%;
+        gap: 20px;
+    }
+
+    .serverInfo {
         padding: 20px 16px;
     }
 }
