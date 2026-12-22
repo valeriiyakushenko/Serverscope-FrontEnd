@@ -10,6 +10,7 @@ import { errorText } from "../../services/errorText";
 import { useState } from "react";
 import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
 import { ChartCard } from "./component/ChartCard/ChartCard";
+import { RankChart } from "./component/RankChart/RankChart";
 import { ServerChart } from "./component/ServerChart/ServerChart";
 
 const PERIODS = ["24h", "3d", "7d", "30d"] as const;
@@ -146,12 +147,7 @@ export const Server: React.FC = () => {
                             emptyText="No rank statistics available"
                         >
                             {rankChartData?.points?.some((point) => point.rank !== null) && (
-                                <ServerChart
-                                    data={rankChartData.points}
-                                    dataKey="rank"
-                                    timeRange={rankPeriod}
-                                    lineColor="#4FACFE"
-                                />
+                                <RankChart points={rankChartData.points} />
                             )}
                         </ChartCard>
 
