@@ -157,7 +157,7 @@ export const Server: React.FC = () => {
                                 <div className={styles.chartLoader}>Loading chart...</div>
                             ) : rankChartError ? (
                                 <div className={styles.chartError}>{errorText(rankChartError, 'Failed to load the chart. Please try again later.')}</div>
-                            ) : rankChartData?.points && rankChartData.points.length > 0 ? (
+                            ) : rankChartData?.points?.some((point) => point.rank !== null) ? (
                                 <ServerChart 
                                     data={rankChartData.points} 
                                     dataKey="rank"
