@@ -34,7 +34,7 @@ export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, a
     return (
         <Link to={`/servers/${id}`} className={styles.rowLink}>
             <div className={styles.row}>
-                <div className={styles.rank}>#{rank}</div>
+                <div className={styles.rank}>{rank ? `#${rank}` : "—"}</div>
                 <div className={styles.serverName}>{name}</div>
                 
                 <div className={styles.graphContainer}>

@@ -188,7 +188,7 @@ export const Server: React.FC = () => {
                 <aside className={styles.serverInfo}>
                     <div className={styles.infoRow}>
                         <p className={styles.label}>Rank:</p>
-                        <p className={styles.value}>#{server.rank}</p>
+                        <p className={styles.value}>{server.rank ? `#${server.rank}` : "—"}</p>
                     </div>
                     <div className={styles.infoRow}>
                         <p className={styles.label}>Player count:</p>
