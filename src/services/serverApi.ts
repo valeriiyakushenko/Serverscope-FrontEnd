@@ -15,8 +15,7 @@ export const serverApi = baseApi.injectEndpoints({
                 sortOrder?: 'asc' | 'desc'; 
                 search?: string; 
                 map?: string; 
-                location?: string; 
-                address?: string;
+                  address?: string;
                 isOnline?: boolean;
                 isSecure?: boolean;
             }
@@ -29,7 +28,6 @@ export const serverApi = baseApi.injectEndpoints({
                 search = '', 
                 sortOrder = 'asc', 
                 map = '', 
-                location = '', 
                 address = '',
                 isOnline,
                 isSecure
@@ -38,7 +36,6 @@ export const serverApi = baseApi.injectEndpoints({
 
                 if (search.trim()) params.search = search.trim();
                 if (map.trim()) params.map = map.trim();
-                if (location.trim()) params.location = location.trim();
                 
                 // бекенд шукає точний ip, а таблиця копіює адресу як ip:порт
                 const ip = address.split(':')[0].trim();

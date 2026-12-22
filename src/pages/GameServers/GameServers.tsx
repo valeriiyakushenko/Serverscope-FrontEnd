@@ -36,7 +36,7 @@ export const GameServers: React.FC = () => {
     const [params, setParams] = useSearchParams();
     const text = (name: string) => (params.get(name) ?? '').replaceAll('\0', '').slice(0, MAX_FILTER_LENGTH);
 
-    const filters = { search: text('search'), location: text('location'), map: text('map'), address: text('address') };
+    const filters = { search: text('search'), map: text('map'), address: text('address') };
     const typed = JSON.stringify(filters);
     const isTyping = useDebounced(typed) !== typed;
 
@@ -221,7 +221,6 @@ export const GameServers: React.FC = () => {
                     <div className={styles.filterCard}>
                         <div className={styles.filterGrid}>
                             <FilterInput label="Search" placeholder="Search..." value={filters.search} onChange={handleFilterChange('search')} />
-                            <FilterInput label="Location" placeholder="Region" value={filters.location} onChange={handleFilterChange('location')} />
                             <FilterInput label="Search by map" placeholder="Map" value={filters.map} onChange={handleFilterChange('map')} />
                             <FilterInput label="Address" placeholder="IP Address" value={filters.address} onChange={handleFilterChange('address')} />
                         </div>
