@@ -15,7 +15,7 @@ interface GamesTableProps {
 export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm, onStatsCalculated }) => {
     const [page, setPage] = useState(1);
     const [sortBy, setSortBy] = useState('players');
-    const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+    const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
     useEffect(() => {
         setPage(1);
