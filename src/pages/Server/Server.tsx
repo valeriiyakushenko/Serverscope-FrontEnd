@@ -12,6 +12,8 @@ import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
 import { ChartCard } from "./component/ChartCard/ChartCard";
 import { RankChart } from "./component/RankChart/RankChart";
 import { ServerChart } from "./component/ServerChart/ServerChart";
+import { averageUptime, percent } from "./component/UptimeChart/uptime";
+import { UptimeChart } from "./component/UptimeChart/UptimeChart";
 
 const PERIODS = ["24h", "3d", "7d", "30d"] as const;
 // rank is counted once a day, so one day would be a single point
@@ -47,6 +49,8 @@ export const Server: React.FC = () => {
         { skip: !id, ...POLLING }
     );
         
+    const uptimeAverage = averageUptime(uptimeChartData?.points ?? []);
+
     // Both are extras: without them, or when they fail, the page stays as it is
     const { currentData: forecast } = useGetServerForecastQuery(id || '', { skip: !id, ...POLLING });
     const { currentData: flags } = useGetServerFlagsQuery(id || '', { skip: !id, ...POLLING });
@@ -153,6 +157,10 @@ export const Server: React.FC = () => {
 
                         <ChartCard
                             title="Server Uptime"
+                            note={<>
+                                Share of time with players
+                                {uptimeAverage !== null && <span><strong>{percent(uptimeAverage)}</strong> average</span>}
+                            </>}
                             periods={PERIODS}
                             period={uptimePeriod}
                             onPeriodChange={setUptimePeriod}
@@ -160,13 +168,8 @@ export const Server: React.FC = () => {
                             error={uptimeChartData ? undefined : uptimeChartError}
                             emptyText="No uptime statistics available"
                         >
-                            {!!uptimeChartData?.points?.length && (
-                                <ServerChart
-                                    data={uptimeChartData.points}
-                                    dataKey="uptimeRatio"
-                                    timeRange={uptimePeriod}
-                                    lineColor="#00E676"
-                                />
+                            {uptimeAverage !== null && (
+                                <UptimeChart points={uptimeChartData!.points} byHour={uptimePeriod === "24h"} />
                             )}
                         </ChartCard>
                     </div>    
