@@ -41,6 +41,18 @@ export interface ServerFlags {
   }[];
 }
 
+interface FilterValue {
+  value: string;
+  servers: number;
+}
+
+// Online servers for each value; an empty array means that the filter is useless for this game
+export interface ServerFilters {
+  regions: FilterValue[];
+  maps: FilterValue[];
+  options: { key: string; label: string; values: (FilterValue & { label: string })[] }[];
+}
+
 export interface GetServersBackendResponse {
   data: ServerItem[];
   total: number;

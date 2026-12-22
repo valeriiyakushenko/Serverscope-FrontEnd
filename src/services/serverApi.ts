@@ -1,6 +1,9 @@
 import { baseApi } from "./baseApi";
-import type { Forecast, GetServersBackendResponse, ServerFlags } from "./types/server.types";
+import type { Forecast, GetServersBackendResponse, ServerFilters, ServerFlags } from "./types/server.types";
 import type { ServerItem } from "./types/server.types";
+
+// "1.2.3.4" or "1.2.3.4:27015", as the table copies it
+const ADDRESS = /^(\d{1,3}(?:\.\d{1,3}){3})(?::\d*)?$/;
 
 export const serverApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
@@ -15,7 +18,8 @@ export const serverApi = baseApi.injectEndpoints({
                 sortOrder?: 'asc' | 'desc'; 
                 search?: string; 
                 map?: string; 
-                  address?: string;
+                region?: string;
+                options?: string;
                 isOnline?: boolean;
                 isSecure?: boolean;
             }
@@ -28,18 +32,21 @@ export const serverApi = baseApi.injectEndpoints({
                 search = '', 
                 sortOrder = 'asc', 
                 map = '', 
-                address = '',
+                region = '',
+                options = '',
                 isOnline,
                 isSecure
             }) => {
                 const params: Record<string, any> = { appid, page, limit, sortBy, sortOrder };
 
-                if (search.trim()) params.search = search.trim();
-                if (map.trim()) params.map = map.trim();
-                
-                // бекенд шукає точний ip, а таблиця копіює адресу як ip:порт
-                const ip = address.split(':')[0].trim();
+                // the API compares the address exactly and without the port
+                const text = search.trim();
+                const ip = ADDRESS.exec(text)?.[1];
                 if (ip) params.ip = ip;
+                else if (text) params.search = text;
+                if (region) params.region = region;
+                if (options) params.options = options;
+                if (map) params.map = map;
                 
                 // Додаємо фільтри, лише якщо вони чітко вибрані (не undefined)
                 if (isOnline !== undefined) params.isOnline = String(isOnline);
@@ -50,6 +57,10 @@ export const serverApi = baseApi.injectEndpoints({
                     params
                 };
             }
+        }),
+
+        getServerFilters: builder.query<ServerFilters, number>({
+            query: (appid) => `/servers/filters?appid=${appid}`
         }),
 
         getServerById: builder.query<ServerItem, number | string>({
@@ -80,6 +91,7 @@ export const serverApi = baseApi.injectEndpoints({
 
 export const {
     useGetServersQuery,
+    useGetServerFiltersQuery,
     useGetServerByIdQuery,
     useGetServerChartQuery,
     useGetServerRankChartQuery,

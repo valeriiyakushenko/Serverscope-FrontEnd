@@ -146,107 +146,6 @@
     }
 }
 
-.filterCard {
-    width: 100%;
-    background: rgba($color: #000000, $alpha: 0.57);
-    backdrop-filter: blur(1px);
-    border-radius: 30px;
-    padding: 30px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.04);
-}
-
-.filterGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.statusRow {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.statusLabel {
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 700;
-    font-family: 'Inter', sans-serif;
-}
-
-.checkboxGroup {
-    display: flex;
-    gap: 40px; // Відступи між опціями статусів
-}
-
-.checkboxLabel {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    user-select: none;
-    transition: color 0.2s ease;
-
-    &:hover {
-        color: #ffffff;
-        
-        .customCheck {
-            border-color: rgba(201, 254, 55, 0.6);
-        }
-    }
-
-    // Ховаємо дефолтний системний чекбокс
-    input {
-        position: absolute;
-        opacity: 0;
-        cursor: pointer;
-        height: 0;
-        width: 0;
-
-        // Коли чекбокс активний
-        &:checked ~ .customCheck {
-            background: #C9FE37;
-            border-color: #C9FE37;
-            box-shadow: 0 0 10px rgba(201, 254, 55, 0.4);
-
-            &::after {
-                display: block;
-            }
-        }
-    }
-}
-
-// Кастомне кругле кільце з Figma дизайну
-.customCheck {
-    position: relative;
-    width: 24px;
-    height: 24px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 50%; // Робимо його ідеально круглим
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    // Маленька внутрішня цятка при активному стані
-    &::after {
-        content: "";
-        position: absolute;
-        display: none;
-        width: 8px;
-        height: 8px;
-        background: #040502; // Темна серцевина
-        border-radius: 50%;
-    }
-}
-
 @media (max-width: 768px) {
     .serversHeader {
         margin-top: 20px;
@@ -271,14 +170,5 @@
                 font-size: 14px;
             }
         }
-    }
-
-    .filterCard {
-        padding: 20px;
-    }
-
-    .filterGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
     }
 }
