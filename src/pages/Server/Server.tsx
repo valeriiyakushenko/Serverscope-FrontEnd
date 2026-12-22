@@ -12,7 +12,7 @@ import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
 import { BestTime } from "./component/BestTime/BestTime";
 import { ChartCard } from "./component/ChartCard/ChartCard";
 import { RankChart } from "./component/RankChart/RankChart";
-import { dateText, OS_NAMES, topPercent } from "./component/serverFacts";
+import { dateText, OS_NAMES, timeAgo, topPercent } from "./component/serverFacts";
 import { ServerChart } from "./component/ServerChart/ServerChart";
 import { averageUptime, percent } from "./component/UptimeChart/uptime";
 import { UptimeChart } from "./component/UptimeChart/UptimeChart";
@@ -224,6 +224,17 @@ export const Server: React.FC = () => {
                         <InfoRow label="VAC">{server.isSecure ? "On" : "Off"}</InfoRow>
                         {passport?.trackedSince && <InfoRow label="Tracked since">{dateText(passport.trackedSince)}</InfoRow>}
                     </aside>
+
+                    {!!insights?.details?.length && (
+                        <aside className={styles.serverInfo}>
+                            <h2 className={styles.detailsTitle}>{game?.name ?? "Game"} settings</h2>
+                            {insights.details.map(({ key, label, value, time }) => (
+                                <InfoRow key={key} label={label}>
+                                    {time ? <time dateTime={time} title={new Date(time).toLocaleString()}>{timeAgo(time)}</time> : value}
+                                </InfoRow>
+                            ))}
+                        </aside>
+                    )}
                 </div>
             </div>
         </div>
