@@ -4,6 +4,7 @@ import styles from './GamesTable.module.scss'
 import { GameRow } from "../GameRow/GameRow"
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useDebounced } from '../../hooks/useDebounced'
+import { POLLING } from '../../services/polling'
 import { errorText } from '../../services/errorText'
 import arrow from '../../img/svg/arrow-right.svg'
 
@@ -24,14 +25,15 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm }) => {
     const isTyping = search !== searchTerm;
 
     const { currentData: data, isFetching, error } = useGetGamesQuery(
-        isTyping ? skipToken : { page, sortBy, sortOrder, search }
+        isTyping ? skipToken : { page, sortBy, sortOrder, search },
+        POLLING
     );
 
-    if (isTyping || isFetching) {
+    if (isTyping || (isFetching && !data)) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center', fontSize: '18px' }}>Loading real-time data...</div>;
     }
 
-    if (error) {
+    if (error && !data) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center', fontSize: '18px' }}>{errorText(error, 'Failed to load games. Please try again later.')}</div>;
     }
 

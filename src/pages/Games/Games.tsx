@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import styles from './Games.module.scss'
 import { GamesTable } from '../../components/GamesTable/GamesTable';
 import { useGetGamesQuery } from '../../services/gamesApi';
+import { POLLING } from '../../services/polling';
 import searchIcon from '../../img/svg/search-normal.svg'
 import driver from '../../img/svg/driver.svg'
 
@@ -10,7 +11,7 @@ function Games() {
 
   // Totals cover all games, so they have their own request without the search text.
   // All 15 games fit in the first page of 20
-  const { data } = useGetGamesQuery({ page: 1, sortBy: 'players', sortOrder: 'desc', search: '' });
+  const { data } = useGetGamesQuery({ page: 1, sortBy: 'players', sortOrder: 'desc', search: '' }, POLLING);
   const games = data?.gamesList ?? [];
   const stats = {
     totalServers: games.reduce((sum, game) => sum + (game.servers || 0), 0),

@@ -5,6 +5,7 @@ import styles from './Server.module.scss'
 import { useParams } from "react-router-dom";
 import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery, useGetServerForecastQuery, useGetServerFlagsQuery } from "../../services/serverApi";
 import { useGetGameByIdQuery } from "../../services/gamesApi";
+import { POLLING } from "../../services/polling";
 import { errorText } from "../../services/errorText";
 import { useState } from "react";
 import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
@@ -31,33 +32,33 @@ export const Server: React.FC = () => {
     // rank is counted once a day, so one day would be a single point
     const rankPeriod = selectedPeriod === "24h" ? "3d" : selectedPeriod;
 
-    const {data: server, isLoading, error} = useGetServerByIdQuery(id || '');
+    const { currentData: server, isFetching, error } = useGetServerByIdQuery(id || '', POLLING);
 
     const { currentData: chartData, isFetching: isChartLoading, error: chartError } = useGetServerChartQuery(
         { id: id || '', period: selectedPeriod },
-        { skip: !id }
+        { skip: !id, ...POLLING }
     );
 
     const { currentData: rankChartData, isFetching: isRankChartLoading, error: rankChartError } = useGetServerRankChartQuery(
         { id: id || '', period: rankPeriod },
-        { skip: !id }
+        { skip: !id, ...POLLING }
     );
 
     const { currentData: uptimeChartData, isFetching: isUptimeLoading, error: uptimeChartError } = useGetServerUptimeChartQuery(
         { id: id || '', period: selectedPeriod },
-        { skip: !id }
+        { skip: !id, ...POLLING }
     );
         
     // Both are extras: without them, or when they fail, the page stays as it is
-    const { currentData: forecast } = useGetServerForecastQuery(id || '', { skip: !id });
-    const { currentData: flags } = useGetServerFlagsQuery(id || '', { skip: !id });
+    const { currentData: forecast } = useGetServerForecastQuery(id || '', { skip: !id, ...POLLING });
+    const { currentData: flags } = useGetServerFlagsQuery(id || '', { skip: !id, ...POLLING });
     const activeFlags = flags?.flags.filter((flag) => flag.active) ?? [];
 
     const {data: game, isLoading: isGameLoading} = useGetGameByIdQuery(server?.appid || 0, {
         skip: !server?.appid
     })
 
-    if (isLoading || isGameLoading) {
+    if ((isFetching && !server) || isGameLoading) {
         return (
             <div className={styles.centerContainer}>
                 <div className={styles.loader}>Loading server details...</div>
@@ -65,7 +66,7 @@ export const Server: React.FC = () => {
         )
     }
 
-    if (error || !server) {
+    if (!server) {
         return (
             <div className={styles.centerContainer}>
                 <div className={styles.error}>{errorText(error, 'Server not found or API error.')}</div>
@@ -134,7 +135,7 @@ export const Server: React.FC = () => {
                             <h3 className={styles.chartTitle}>Players count</h3>
                             {isChartLoading && !chartData ? (
                                 <div className={styles.chartLoader}>Loading chart...</div>
-                            ) : chartError ? (
+                            ) : chartError && !chartData ? (
                                 <div className={styles.chartError}>{errorText(chartError, 'Failed to load the chart. Please try again later.')}</div>
                             ) : chartData?.points && chartData.points.length > 0 ? (
                                 <ServerChart 
@@ -155,7 +156,7 @@ export const Server: React.FC = () => {
                             <h3 className={styles.chartTitle}>Server Rank{rankPeriod !== selectedPeriod && " (last 3 days)"}</h3>
                             {isRankChartLoading && !rankChartData ? (
                                 <div className={styles.chartLoader}>Loading chart...</div>
-                            ) : rankChartError ? (
+                            ) : rankChartError && !rankChartData ? (
                                 <div className={styles.chartError}>{errorText(rankChartError, 'Failed to load the chart. Please try again later.')}</div>
                             ) : rankChartData?.points?.some((point) => point.rank !== null) ? (
                                 <ServerChart 
@@ -173,7 +174,7 @@ export const Server: React.FC = () => {
                             <h3 className={styles.chartTitle}>Server Uptime</h3>
                             {isUptimeLoading && !uptimeChartData ? (
                                 <div className={styles.chartLoader}>Loading uptime chart...</div>
-                            ) : uptimeChartError ? (
+                            ) : uptimeChartError && !uptimeChartData ? (
                                 <div className={styles.chartError}>{errorText(uptimeChartError, 'Failed to load the chart. Please try again later.')}</div>
                             ) : uptimeChartData?.points && uptimeChartData.points.length > 0 ? (
                                 <ServerChart 

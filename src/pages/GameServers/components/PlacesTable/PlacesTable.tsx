@@ -1,5 +1,6 @@
 import type React from "react";
 import { useGetGamePlacesQuery } from "../../../../services/gamesApi";
+import { POLLING } from "../../../../services/polling";
 import { errorText } from "../../../../services/errorText";
 import styles from "./PlacesTable.module.scss";
 
@@ -31,10 +32,10 @@ const since = (from: string) => new Date(from).toLocaleString("en-GB", {
 });
 
 export const PlacesTable: React.FC<PlacesTableProps> = ({ appid, place, period }) => {
-    const { currentData, isFetching, error } = useGetGamePlacesQuery({ appid, place, period });
+    const { currentData, isFetching, error } = useGetGamePlacesQuery({ appid, place, period }, POLLING);
 
-    if (isFetching) return <div className={styles.message}>Loading {place}...</div>;
-    if (error) return <div className={styles.message}>{errorText(error, `Failed to load ${place}. Please try again later.`)}</div>;
+    if (isFetching && !currentData) return <div className={styles.message}>Loading {place}...</div>;
+    if (error && !currentData) return <div className={styles.message}>{errorText(error, `Failed to load ${place}. Please try again later.`)}</div>;
     if (!currentData?.from) return <div className={styles.message}>No data for this period yet</div>;
 
     return (

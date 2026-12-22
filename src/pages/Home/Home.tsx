@@ -2,6 +2,7 @@ import { useGetGamesQuery } from '../../services/gamesApi';
 import ServerStatus from '../../components/ServerStatus/ServerStatus';
 import GameCard from '../../components/GameCard/GameCard';
 import styles from './Home.module.scss';
+import { POLLING } from '../../services/polling';
 import { errorText } from '../../services/errorText';
 import featuredIcon from '../../img/svg/featured.svg';
 import type { GameItem } from '../../services/types/game.type';
@@ -12,7 +13,7 @@ function Home() {
         sortBy: 'players',
         sortOrder: 'desc',
         search: ''
-    });
+    }, POLLING);
 
     const games = data?.gamesList || [];
     const topSixGames = games.slice(0, 6);
@@ -27,7 +28,7 @@ function Home() {
         );
     }
 
-    if (error) {
+    if (error && !data) {
         return (
             <div className={styles.centerContainer}>
                 <div className={styles.error}>{errorText(error, 'Failed to load server infrastructure data.')}</div>
