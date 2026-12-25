@@ -37,7 +37,7 @@ The website talks only to the BackEnd, through `/api`. All data comes from the W
 
 **Home** shows the six games with the most players. Each card has a sparkline of the last 24 hours and the number of servers online now.
 
-**Game servers** lists the servers of one game. You can search by name, filter by region, map, IP address, online status and VAC, and sort by rank, players or name. Filters, sorting and the page number are kept in the URL, so a link opens the same list. Each row has a 24-hour sparkline, the country flag of the server and a button that copies the address.
+**Game servers** lists the servers of one game. You can search by name, filter by region, map, IP address, online status, VAC and the settings of the game, and sort by rank, players or name. Filters, sorting and the page number are kept in the URL, so a link opens the same list. Each row has a 24-hour sparkline, the country flag of the server and a button that copies the address.
 
 Above the list is the game's online for the last 24 hours. The Forecast button continues it with a dashed line for 1, 3 or 7 days. The Maps and Regions tabs show average and peak players by map and by region for 24 hours or 7 days.
 
@@ -47,7 +47,11 @@ Above the list is the game's online for the last 24 hours. The Forecast button c
 
 ![Server page with online, rank and uptime charts](docs/server.png)
 
+The page also shows the best time to play: the usual online by weekday and hour.
+
 **Games** is the catalog of all 15 tracked games, with search, sorting and pages.
+
+**Charts** lists fast-growing servers: which ones gained players lately, by game. The list is updated once a day.
 
 ## How it is built
 
@@ -55,10 +59,6 @@ Above the list is the game's online for the last 24 hours. The Forecast button c
 - **Charts**: Recharts, as area charts on the server page and sparklines in lists.
 - **Styles**: SCSS modules with shared color tokens, in a dark theme with a lime accent. The background is a WebGL light-ray effect built with [ogl](https://github.com/oframe/ogl).
 - **Production**: a two-stage Docker image. The first stage runs `npm run build`, so a type error means no image. The final stage is nginx: it serves the static files, sends `/api/*` to the BackEnd, returns `index.html` for every page path and caches hashed assets for a year.
-
-### In progress
-
-- A page with fast-growing servers, separate from the rating. The Worker already computes the list every night.
 
 ## Quick start
 
@@ -92,7 +92,7 @@ docker run -d -p 8080:80 -e BACKEND_URL=http://host.docker.internal:3000 servers
 |---|---|
 | `BACKEND_URL` | where nginx sends `/api/*`, without a trailing slash |
 
-We work in `dev`. A push to `main` is a deploy: [GitHub Actions](.github/workflows/deploy.yml) builds the image and publishes it to GitHub Container Registry, and Watchtower installs it on our server. The site is published at [serverscope.org](https://serverscope.org) through a Cloudflare Tunnel, so no ports are open on the server. The same address serves the API under `/api`, with Swagger at [/api/v1/docs](https://serverscope.org/api/v1/docs).
+Development happens in `dev`. A push to `main` is a deploy: [GitHub Actions](.github/workflows/deploy.yml) builds the image and publishes it to GitHub Container Registry, and Watchtower installs it on the server. The site is published at [serverscope.org](https://serverscope.org) through a Cloudflare Tunnel, so no ports are open on the server. The same address serves the API under `/api`, with Swagger at [/api/v1/docs](https://serverscope.org/api/v1/docs).
 
 </details>
 
@@ -101,19 +101,13 @@ We work in `dev`. A push to `main` is a deploy: [GitHub Actions](.github/workflo
 ```
 src/
   App.tsx           routes and the page frame
-  pages/            Home, Games, GameServers, Server
+  pages/            Home, Games, GameServers, Server, Charts
   components/       game cards and tables, sparklines, status badge, backgrounds
   layout/           navbar, footer, background
   services/         RTK Query API slice and endpoints
   store/            Redux store
   styles/           color tokens
 ```
-
-## Authors
-
-- **Valerii Yakushenko** ([@valeriiyakushenko](https://github.com/valeriiyakushenko)): architecture, BackEnd, Worker, database, infrastructure, rating, forecasting
-- **Sofiia Podopryhora** ([@sofiiapodopryhora](https://github.com/sofiiapodopryhora)): design, math models, rating, forecasting
-- **Yaroslav Olefirenko** ([@fineput](https://github.com/fineput)): website, public API
 
 ## License
 

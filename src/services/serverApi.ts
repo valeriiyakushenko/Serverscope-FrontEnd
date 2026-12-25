@@ -49,7 +49,7 @@ export const serverApi = baseApi.injectEndpoints({
                 if (options) params.options = options;
                 if (map) params.map = map;
                 
-                // Додаємо фільтри, лише якщо вони чітко вибрані (не undefined)
+                // false is a real choice, only undefined means "not filtered"
                 if (isOnline !== undefined) params.isOnline = String(isOnline);
                 if (isSecure !== undefined) params.isSecure = String(isSecure);
 
