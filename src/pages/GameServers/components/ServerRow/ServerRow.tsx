@@ -19,13 +19,13 @@ export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, a
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async (e: React.MouseEvent) => {
-        e.preventDefault();  // Блокуємо перехід за посиланням Link
-        e.stopPropagation(); // Зупиняємо спливання події до Link
+        e.preventDefault(); // the row is a link: copying must not open it
+        e.stopPropagation();
         
         try {
             await navigator.clipboard.writeText(address);
             setCopied(true);
-            setTimeout(() => setCopied(false), 2000); // Повертаємо іконку через 2 секунди
+            setTimeout(() => setCopied(false), 2000);
         } catch (err) {
             console.error("Failed to copy address: ", err);
         }
