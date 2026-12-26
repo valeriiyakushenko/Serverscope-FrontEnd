@@ -6,7 +6,7 @@ function Navbar() {
     <nav className={styles.navbar}>
         <div className={styles.navbar_container}>
             <div className={styles.navbar_logo}>
-                <p>ServerScope</p>
+                <p>Serverscope</p>
             </div>
 
             <div className={styles.navigation}>
