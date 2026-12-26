@@ -56,7 +56,7 @@ The page also shows the best time to play: the usual online by weekday and hour.
 ## How it is built
 
 - **Data**: RTK Query, one API slice with an endpoint per BackEnd route. Responses are cached by their request arguments.
-- **Charts**: Recharts, as area charts on the server page and sparklines in lists.
+- **Charts**: Recharts. The server page draws online as an area, rank as a step line and uptime as bars; lists use sparklines.
 - **Styles**: SCSS modules with shared color tokens, in a dark theme with a lime accent. The background is a WebGL light-ray effect built with [ogl](https://github.com/oframe/ogl).
 - **Production**: a two-stage Docker image. The first stage runs `npm run build`, so a type error means no image. The final stage is nginx: it serves the static files, sends `/api/*` to the BackEnd, returns `index.html` for every page path and caches hashed assets for a year.
 
