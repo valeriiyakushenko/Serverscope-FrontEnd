@@ -1,3 +1,9 @@
+// Mobile browsers color their bars from the page background.
+// Only on body: with a background on html too, body would cover the fixed layer below
+body {
+    background: $bg-color;
+}
+
 .backroundWrapper {
     position: fixed;
     top: 0;
