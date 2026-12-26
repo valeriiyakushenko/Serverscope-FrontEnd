@@ -40,3 +40,16 @@ body {
     
 
 }
+
+@media (max-width: 768px) {
+    // The area under the phone status bar has only the page color:
+    // fade the top of the layer into it, so that there is no hard edge
+    .backroundWrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 160px;
+        z-index: 3;
+        background: linear-gradient($bg-color, rgba($bg-color, 0));
+    }
+}
