@@ -43,7 +43,7 @@ Above the list is the game's online for the last 24 hours. The Forecast button c
 
 ![Servers of Rust, sorted by rank](docs/game-servers.png)
 
-**Server** shows charts of players online, daily rank and uptime for 1, 3, 7 or 30 days, next to the current details: players, ports, status, popularity and stability. For the top 100 servers of each game, the Forecast button continues the online chart for the next 24 hours. If a server has active anomaly flags, the page shows them with the reason.
+**Server** shows charts of players online and uptime for 1, 3, 7 or 30 days and of daily rank for 3, 7 or 30 days, next to the current details: players, weekly average, record, ports, status and game settings. For the top 100 servers of each game, the Forecast button continues the online chart for the next 24 hours. If a server has active anomaly flags, the page shows them with the reason.
 
 ![Server page with online, rank and uptime charts](docs/server.png)
 
@@ -56,7 +56,7 @@ The page also shows the best time to play: the usual online by weekday and hour.
 ## How it is built
 
 - **Data**: RTK Query, one API slice with an endpoint per BackEnd route. Responses are cached by their request arguments.
-- **Charts**: Recharts, as area charts on the server page and sparklines in lists.
+- **Charts**: Recharts. The server page draws online as an area, rank as a step line and uptime as bars; lists use sparklines.
 - **Styles**: SCSS modules with shared color tokens, in a dark theme with a lime accent. The background is a WebGL light-ray effect built with [ogl](https://github.com/oframe/ogl).
 - **Production**: a two-stage Docker image. The first stage runs `npm run build`, so a type error means no image. The final stage is nginx: it serves the static files, sends `/api/*` to the BackEnd, returns `index.html` for every page path and caches hashed assets for a year.
 
