@@ -43,7 +43,7 @@ Above the list is the game's online for the last 24 hours. The Forecast button c
 
 ![Servers of Rust, sorted by rank](docs/game-servers.png)
 
-**Server** shows charts of players online, daily rank and uptime for 1, 3, 7 or 30 days, next to the current details: players, ports, status, popularity and stability. For the top 100 servers of each game, the Forecast button continues the online chart for the next 24 hours. If a server has active anomaly flags, the page shows them with the reason.
+**Server** shows charts of players online and uptime for 1, 3, 7 or 30 days and of daily rank for 3, 7 or 30 days, next to the current details: players, weekly average, record, ports, status and game settings. For the top 100 servers of each game, the Forecast button continues the online chart for the next 24 hours. If a server has active anomaly flags, the page shows them with the reason.
 
 ![Server page with online, rank and uptime charts](docs/server.png)
 
