@@ -17,7 +17,7 @@ const GameCard: React.FC<GameCardProps> = ({appid, title, image, graphData, serv
     return (
         <Link to={`/games/${appid}`}>
             <div className={styles.card}>
-                <div className={styles.card_imageWrapper}>
+                <div>
                     {image && <img src={image} alt={title} className={styles.card__image} />}
                 </div>
                 <div className={styles.card__content}>
