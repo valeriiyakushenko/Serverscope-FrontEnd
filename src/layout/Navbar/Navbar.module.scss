@@ -63,7 +63,10 @@ nav {
 
     .navbar_container {
         grid-template-columns: 1fr;
-        row-gap: 8px;
+    }
+
+    .navbar_logo {
+        display: none;
     }
 
     .navbar_menu {
