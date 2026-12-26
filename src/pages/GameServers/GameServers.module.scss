@@ -162,12 +162,14 @@
 
         .stat {
             flex: 1;
+            min-width: 0;
             width: auto;
             padding: 0 12px;
             gap: 0.5rem;
 
             p {
-                font-size: 14px;
+                // two six-digit numbers side by side fit a 320px screen
+                font-size: min(14px, 3.9vw);
             }
         }
     }
