@@ -1,3 +1,9 @@
+// Mobile browsers color their bars from the page background.
+// Only on body: with a background on html too, body would cover the fixed layer below
+body {
+    background: $bg-color;
+}
+
 .backroundWrapper {
     position: fixed;
     top: 0;
@@ -33,4 +39,17 @@
     );
     
 
+}
+
+@media (max-width: 768px) {
+    // The area under the phone status bar has only the page color:
+    // fade the top of the layer into it, so that there is no hard edge
+    .backroundWrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 160px;
+        z-index: 3;
+        background: linear-gradient($bg-color, rgba($bg-color, 0));
+    }
 }
