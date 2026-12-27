@@ -18,6 +18,7 @@ interface ServersTableProps {
     totalCount: number;
     emptyText: React.ReactNode;
     page: number;
+    pageSize: number;
     onChangePage: (page: number) => void;
     sortBy: string;
     sortOrder: "asc" | "desc";
@@ -29,13 +30,13 @@ export const ServersTable: React.FC<ServersTableProps> = ({
     totalCount, 
     emptyText,
     page, 
+    pageSize,
     onChangePage, 
     sortBy, 
     sortOrder, 
     onChangeSort 
 }) => {
-    const itemsPerPage = 15;
-    const totalPages = Math.ceil(totalCount / itemsPerPage);
+    const totalPages = Math.ceil(totalCount / pageSize);
 
     const handleSortClick = (field: string) => {
         if (sortBy === field) {
@@ -107,7 +108,7 @@ export const ServersTable: React.FC<ServersTableProps> = ({
                         > ‹ </button>
                         
                         <span className={styles.range}>
-                            {(page - 1) * itemsPerPage + 1}-{Math.min(page * itemsPerPage, totalCount)}
+                            {(page - 1) * pageSize + 1}-{Math.min(page * pageSize, totalCount)}
                         </span>
 
                         <button 

@@ -1,7 +1,7 @@
 
 import type React from 'react';
 import styles from './BokehBackground.module.scss';
-import { useMemo } from 'react';
+import { useState } from 'react';
 
 interface BokehBall {
     id: number;
@@ -15,27 +15,28 @@ interface BokehBall {
     yMove: string;
 }
 
+const createBalls = (): BokehBall[] => {
+    const count = Math.floor(Math.random() * (20 - 15)) + 15;
+    const balls: BokehBall[] = [];
+
+    for(let i = 0; i < count; i++){
+        balls.push({
+            id: i,
+            size: Math.floor(Math.random() * 30) + 10,
+            top: `${Math.floor(Math.random() * 90) + 5}%`,
+            left: `${Math.floor(Math.random() * 90) + 5}%`,
+            duration: `${Math.floor(Math.random() * 10) + 10}s`,
+            delay: `${Math.random() * -10}s`,
+            blur: `${Math.floor(Math.random() * (10 - 1) + 1)}px`,
+            xMove: `${Math.floor(Math.random() * (100 - 50) + 50)}px`,
+            yMove: `${Math.floor(Math.random() * (100 - 50) + 50)}px`
+        })
+    }
+    return balls;
+}
+
 const BokehBackground: React.FC = () => {
-
-    const balls = useMemo(() => {
-        const count = Math.floor(Math.random() * (20 - 15)) + 15;
-        const generatedBalls: BokehBall[] = [];
-
-        for(let i = 0; i < count; i++){
-            generatedBalls.push({
-                id: i,
-                size: Math.floor(Math.random() * 30) + 10,
-                top: `${Math.floor(Math.random() * 90) + 5}%`,
-                left: `${Math.floor(Math.random() * 90) + 5}%`,
-                duration: `${Math.floor(Math.random() * 10) + 10}s`,
-                delay: `${Math.random() * -10}s`,
-                blur: `${Math.floor(Math.random() * (10 - 1) + 1)}px`,
-                xMove: `${Math.floor(Math.random() * (100 - 50) + 50)}px`,
-                yMove: `${Math.floor(Math.random() * (100 - 50) + 50)}px`
-            })
-        }
-        return generatedBalls;
-    }, []);
+    const [balls] = useState(createBalls);
 
     return (
         <div className={styles.bokehContainer}>

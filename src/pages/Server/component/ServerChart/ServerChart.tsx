@@ -8,6 +8,7 @@ import {
     YAxis,
     CartesianGrid,
     Tooltip,
+    type TooltipContentProps,
 } from "recharts";
 import { ChartTooltip } from "../ChartTooltip/ChartTooltip";
 import { dayLabel, hourLabel, momentLabel } from "../timeLabels";
@@ -15,7 +16,7 @@ import styles from "./ServerChart.module.scss";
 
 interface ChartPoint {
     time: string;
-    [key: string]: any;
+    [key: string]: string | number | null | undefined;
 }
 
 interface ServerChartProps {
@@ -79,10 +80,10 @@ export const ServerChart: React.FC<ServerChartProps> = ({
         return withForecast(data, hasForecast ? forecast! : [], dataKey);
     }, [data, dataKey, forecast, hasForecast]);
 
-    const CustomTooltip = ({ active, payload }: any) => {
+    const renderTooltip = ({ active, payload }: TooltipContentProps) => {
         if (active && payload && payload.length) {
             const { time, hourForecast } = payload[0].payload;
-            const fact = payload.find((item: { dataKey: string }) => item.dataKey === dataKey);
+            const fact = payload.find((item) => item.dataKey === dataKey);
             return (
                 <ChartTooltip label={momentLabel(time)}>
                     {fact?.value != null
@@ -151,7 +152,7 @@ export const ServerChart: React.FC<ServerChartProps> = ({
                         tickFormatter={(tick) => tick >= 10_000 ? `${tick / 1000}k` : tick}
                     />
 
-                    <Tooltip content={<CustomTooltip />} filterNull={false} />
+                    <Tooltip content={renderTooltip} filterNull={false} />
 
                     <Area
                         type="monotone"
