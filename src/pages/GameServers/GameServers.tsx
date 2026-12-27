@@ -243,7 +243,7 @@ export const GameServers: React.FC = () => {
                             serversList={formattedServers} 
                             totalCount={serversData?.total || 0}
                             emptyText={filters.search && game.notCounted?.servers
-                                ? <>No servers found.<br />Some servers that are not counted are missing from the search.</>
+                                ? <>No servers found.<br />Some servers that are not counted may be missing from the search.</>
                                 : "No active servers found."}
                             sortBy={sortBy}
                             sortOrder={sortOrder}

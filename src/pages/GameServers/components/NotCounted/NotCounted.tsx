@@ -65,7 +65,7 @@ export function NotCounted({ game, notCounted }: NotCountedProps) {
                         <dd>{amount(players, "player", atLeast)}<small>{amount(servers, "server", atLeast)}</small></dd>
                     </div>
                     <div>
-                        <dt>Steam list in total</dt>
+                        <dt>Both together</dt>
                         <dd>
                             {amount(game.players + players, "player", atLeast)}
                             <small>{amount(game.servers + servers, "server", atLeast)}</small>
