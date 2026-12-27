@@ -22,6 +22,7 @@ const SECTIONS = [
     { label: "Regions", value: "regions" },
 ] as const;
 const PLACE_PERIODS = ["24h", "7d"] as const;
+const PAGE_SIZE = 15;
 
 // Limits of the API: a link with anything else opens the default list instead of an error
 const SORT_FIELDS = ["rank", "name", "players"];
@@ -79,7 +80,7 @@ export const GameServers: React.FC = () => {
         targetAppid !== null && !isTyping ? {
             appid: targetAppid,
             page,
-            limit: 15,
+            limit: PAGE_SIZE,
             sortBy,
             sortOrder,
             search: filters.search,
@@ -248,6 +249,7 @@ export const GameServers: React.FC = () => {
                             sortBy={sortBy}
                             sortOrder={sortOrder}
                             page={page}
+                            pageSize={PAGE_SIZE}
                             onChangePage={(newPage) => updateParams({ page: newPage > 1 ? String(newPage) : '' })}
                             onChangeSort={handleSortChange}
                         />
