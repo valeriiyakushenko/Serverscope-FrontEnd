@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useState } from "react"
 import { useGetGamesQuery } from "../../services/gamesApi"
 import styles from './GamesTable.module.scss'
 import { GameRow } from "../GameRow/GameRow"
@@ -14,12 +14,15 @@ interface GamesTableProps {
 
 export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm }) => {
     const [page, setPage] = useState(1);
+    const [pageSearch, setPageSearch] = useState(searchTerm);
     const [sortBy, setSortBy] = useState('players');
     const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
-    useEffect(() => {
+    // A new search text starts from the first page
+    if (pageSearch !== searchTerm) {
+        setPageSearch(searchTerm);
         setPage(1);
-    }, [searchTerm]);
+    }
 
     const search = useDebounced(searchTerm);
     const isTyping = search !== searchTerm;

@@ -6,7 +6,7 @@ export const gamesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getGames: builder.query<TransformedGamesResponse, { page: number; sortBy: string; sortOrder: 'asc' | 'desc'; search: string }>({
       query: ({ page = 1, sortBy = 'players', sortOrder = 'desc', search = '' }) => {
-        const params: Record<string, any> = { page, sortBy, order: sortOrder };
+        const params: Record<string, string | number> = { page, sortBy, order: sortOrder };
 
         if (search && search.trim() !== '') {
           params.search = search.trim();

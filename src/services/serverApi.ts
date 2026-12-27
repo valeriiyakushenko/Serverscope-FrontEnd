@@ -38,7 +38,7 @@ export const serverApi = baseApi.injectEndpoints({
                 isOnline,
                 isSecure
             }) => {
-                const params: Record<string, any> = { appid, page, limit, sortBy, sortOrder };
+                const params: Record<string, string | number> = { appid, page, limit, sortBy, sortOrder };
 
                 // the API compares the address exactly and without the port
                 const text = search.trim();
