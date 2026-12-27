@@ -26,13 +26,32 @@
         color: #ffffff;
     }
 
+    .nameCell {
+        min-width: 0;
+    }
+
     .serverName {
+        display: block;
         font-size: 16px;
         font-weight: 600;
         color: #ffffff;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+    }
+
+    .tag {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 2px 8px;
+        border: 1px solid $primary-fade-glow;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.4);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
     }
 
     .graphContainer {
@@ -69,6 +88,16 @@
 
         &:hover {
             color: #D0FF50;
+        }
+    }
+
+    &.notCounted {
+        .graphContainer {
+            filter: none;
+        }
+
+        .players {
+            color: rgba(255, 255, 255, 0.6);
         }
     }
 }

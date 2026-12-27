@@ -10,11 +10,13 @@ interface ServerItem {
     players: string;
     address: string;
     country?: string | null;
+    notCounted?: boolean;
 }
 
 interface ServersTableProps {
     serversList: ServerItem[];
     totalCount: number;
+    emptyText: React.ReactNode;
     page: number;
     onChangePage: (page: number) => void;
     sortBy: string;
@@ -25,6 +27,7 @@ interface ServersTableProps {
 export const ServersTable: React.FC<ServersTableProps> = ({ 
     serversList, 
     totalCount, 
+    emptyText,
     page, 
     onChangePage, 
     sortBy, 
@@ -89,7 +92,7 @@ export const ServersTable: React.FC<ServersTableProps> = ({
                             );
                         })
                     ) : (
-                        <div className={styles.noServers}>No active servers found.</div>
+                        <div className={styles.noServers}>{emptyText}</div>
                     )}
                 </div>
             </div>

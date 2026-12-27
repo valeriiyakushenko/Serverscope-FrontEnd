@@ -13,9 +13,10 @@ interface ServerRowProps {
     address: string;
     country?: string | null;
     graphData?: number[];
+    notCounted?: boolean;
 }
 
-export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, address, country, graphData }) => {
+export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, address, country, graphData, notCounted }) => {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async (e: React.MouseEvent) => {
@@ -33,12 +34,22 @@ export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, a
 
     return (
         <Link to={`/servers/${id}`} className={styles.rowLink}>
-            <div className={styles.row}>
-                <div className={styles.rank}>{rank ? `#${rank}` : "—"}</div>
-                <div className={styles.serverName}>{name}</div>
+            <div className={`${styles.row} ${notCounted ? styles.notCounted : ""}`}>
+                <div className={styles.rank} title={notCounted ? "Not ranked" : undefined}>{rank ? `#${rank}` : "—"}</div>
+                <div className={styles.nameCell}>
+                    <span className={styles.serverName}>{name}</span>
+                    {notCounted && (
+                        <span
+                            className={styles.tag}
+                            title="Left out of the charts and rating: unusual player numbers at this address"
+                        >
+                            Not counted
+                        </span>
+                    )}
+                </div>
                 
                 <div className={styles.graphContainer}>
-                    <ServerGraph data={graphData || []} />
+                    <ServerGraph data={graphData || []} color={notCounted ? "#87898A" : undefined} />
                 </div>
                 
                 <div className={styles.players}>{players}</div>

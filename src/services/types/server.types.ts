@@ -25,6 +25,15 @@ export interface ServerItem {
   createdAt?: string;
 }
 
+// A row of the list. Servers that are not counted come only with a search and are always the last ones
+export interface ListedServer extends ServerItem {
+  notCounted?: boolean;
+}
+
+export interface ServerDetails extends ServerItem {
+  notCounted?: { reason: string; since: string; lastSeenAt: string; until: string } | null; // null: counted
+}
+
 export interface Forecast {
   madeAt: string | null;
   points: { time: string; players: number; model: string }[];
@@ -55,7 +64,7 @@ export interface ServerFilters {
 }
 
 export interface GetServersBackendResponse {
-  data: ServerItem[];
+  data: ListedServer[];
   total: number;
   page: number;
   limit: number;
