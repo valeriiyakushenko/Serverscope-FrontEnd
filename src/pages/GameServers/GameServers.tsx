@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ServerChart } from "../Server/component/ServerChart/ServerChart";
 import { formatOptions, parseOptions, REGIONS, type ListFilters } from "./components/ServerFilters/filterParams";
 import { ServerFilters } from "./components/ServerFilters/ServerFilters";
+import { NotCounted } from "./components/NotCounted/NotCounted";
 import { PlacesTable } from "./components/PlacesTable/PlacesTable";
 import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
@@ -141,7 +142,8 @@ export const GameServers: React.FC = () => {
         players: `${server.players || 0}/${server.maxPlayers || 0}`,
         address: `${server.ip}:${server.gamePort}`,
         country: server.country,
-        graphData: server.hourlyOnline || []
+        graphData: server.hourlyOnline || [],
+        notCounted: server.notCounted
     }));
 
     return (
@@ -158,6 +160,7 @@ export const GameServers: React.FC = () => {
                         <p>{(game.players || 0).toLocaleString('en-US')} Players</p>
                     </div>
                 </div>
+                {game.notCounted && <NotCounted key={game.appid} game={game} notCounted={game.notCounted} />}
             </div>
 
             {hourlyPoints.length > 0 && (
@@ -239,6 +242,9 @@ export const GameServers: React.FC = () => {
                         <ServersTable 
                             serversList={formattedServers} 
                             totalCount={serversData?.total || 0}
+                            emptyText={filters.search && game.notCounted?.servers
+                                ? <>No servers found.<br />Some servers that are not counted may be missing from the search.</>
+                                : "No active servers found."}
                             sortBy={sortBy}
                             sortOrder={sortOrder}
                             page={page}

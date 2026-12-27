@@ -1,7 +1,7 @@
 import type { ServerInsights } from "./types/server.types";
 import { baseApi } from "./baseApi";
 import type { Forecast, GetServersBackendResponse, ServerFilters, ServerFlags } from "./types/server.types";
-import type { ServerItem } from "./types/server.types";
+import type { ServerDetails } from "./types/server.types";
 
 // "1.2.3.4" or "1.2.3.4:27015", as the table copies it
 const ADDRESS = /^(\d{1,3}(?:\.\d{1,3}){3})(?::\d*)?$/;
@@ -64,7 +64,7 @@ export const serverApi = baseApi.injectEndpoints({
             query: (appid) => `/servers/filters?appid=${appid}`
         }),
 
-        getServerById: builder.query<ServerItem, number | string>({
+        getServerById: builder.query<ServerDetails, number | string>({
             query: (id) => `/servers/${id}`
         }),
 

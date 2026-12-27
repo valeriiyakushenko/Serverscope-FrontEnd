@@ -7,6 +7,8 @@ export interface GameItem {
   servers: number;
   hourly_online: number[];
   updated_at: string;
+  // Servers left out of the numbers above at the same moment. null or no field: nothing is left out of this game
+  notCounted?: { servers: number; players: number; atLeast: boolean } | null;
 }
 
 export interface GetGamesBackendResponse {

@@ -3,9 +3,10 @@ import { LineChart, Line, ResponsiveContainer, YAxis } from 'recharts'
 
 interface GraphProps {
     data: number[]
+    color?: string
 }
 
-const ServerGraph: React.FC<GraphProps> = ({ data }) => {
+const ServerGraph: React.FC<GraphProps> = ({ data, color = '#E5FF9C' }) => {
     const chartData = data.map((value, index) => ({
         name: index,
         value: value
@@ -20,7 +21,7 @@ const ServerGraph: React.FC<GraphProps> = ({ data }) => {
             <LineChart data={chartData} margin={{ top: 5, bottom: 5, left: 5, right: 5 }}>
                 <Line
                     dataKey="value"
-                    stroke='#E5FF9C'      
+                    stroke={color}
                     strokeWidth={2}
                     dot={false}      
                     isAnimationActive={false}

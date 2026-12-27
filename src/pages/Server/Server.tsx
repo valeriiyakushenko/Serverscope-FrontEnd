@@ -20,6 +20,7 @@ import { UptimeChart } from "./component/UptimeChart/UptimeChart";
 const PERIODS = ["24h", "3d", "7d", "30d"] as const;
 // rank is counted once a day, so one day would be a single point
 const RANK_PERIODS = ["3d", "7d", "30d"] as const;
+const DEFAULT_RANK_PERIOD = "7d";
 
 const formatChange = (ratio: number) => ratio.toLocaleString("en-US", {
     style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero",
@@ -42,7 +43,7 @@ export const Server: React.FC = () => {
     const {id} = useParams<{id: string}>();
     const [showForecast, setShowForecast] = useState(false);
     const [onlinePeriod, setOnlinePeriod] = useState<typeof PERIODS[number]>("24h");
-    const [rankPeriod, setRankPeriod] = useState<typeof RANK_PERIODS[number]>("7d");
+    const [rankPeriod, setRankPeriod] = useState<typeof RANK_PERIODS[number]>(DEFAULT_RANK_PERIOD);
     const [uptimePeriod, setUptimePeriod] = useState<typeof PERIODS[number]>("7d");
 
     const { currentData: server, isFetching, error } = useGetServerByIdQuery(id || '', POLLING);
@@ -91,14 +92,30 @@ export const Server: React.FC = () => {
         );
     }
 
+    const { notCounted } = server;
+    const hasRanks = !!rankChartData?.points?.some((point) => point.rank !== null);
+    // Only the first period hides the card: after a click on another one its tabs are needed to get back
+    const isRankHidden = !!notCounted && !!rankChartData && !hasRanks && rankPeriod === DEFAULT_RANK_PERIOD;
+
    return (
         <div className={styles.pageContainer}>
             <header className={styles.header}>
                 <h1 className={styles.serverTitle}>{server.name}</h1>
             </header>
 
-            {activeFlags.length > 0 && (
+            {(notCounted || activeFlags.length > 0) && (
                 <ul className={styles.flags}>
+                    {notCounted && (
+                        <li className={`${styles.flagSoft} ${styles.notCounted}`}>
+                            <strong>Not counted in charts and rating</strong>
+                            <span>{notCounted.reason}</span>
+                            <span className={styles.notCountedNote}>
+                                Checked by address, so it is a sign, not proof about this server.
+                                Last seen {dateText(notCounted.lastSeenAt, "UTC")} (UTC).
+                                Counted again from {dateText(notCounted.until, "UTC")} if it does not repeat.
+                            </span>
+                        </li>
+                    )}
                     {activeFlags.map((flag) => (
                         <li key={flag.rule} className={flag.class === 'hard' ? styles.flagHard : styles.flagSoft}>
                             <strong>{flag.class === 'hard' ? 'Suspected fake players' : 'Unusual online'}</strong>
@@ -136,6 +153,7 @@ export const Server: React.FC = () => {
 
                         <ChartCard
                             title="Players count"
+                            note={notCounted && "As reported by the server. Not included in the game total."}
                             periods={PERIODS}
                             period={onlinePeriod}
                             onPeriodChange={setOnlinePeriod}
@@ -156,19 +174,19 @@ export const Server: React.FC = () => {
                             )}
                         </ChartCard>
 
-                        <ChartCard
-                            title="Server Rank"
-                            periods={RANK_PERIODS}
-                            period={rankPeriod}
-                            onPeriodChange={setRankPeriod}
-                            isLoading={isRankChartLoading && !rankChartData}
-                            error={rankChartData ? undefined : rankChartError}
-                            emptyText="No rank statistics available"
-                        >
-                            {rankChartData?.points?.some((point) => point.rank !== null) && (
-                                <RankChart points={rankChartData.points} />
-                            )}
-                        </ChartCard>
+                        {!isRankHidden && (
+                            <ChartCard
+                                title="Server Rank"
+                                periods={RANK_PERIODS}
+                                period={rankPeriod}
+                                onPeriodChange={setRankPeriod}
+                                isLoading={isRankChartLoading && !rankChartData}
+                                error={rankChartData ? undefined : rankChartError}
+                                emptyText="No rank statistics available"
+                            >
+                                {hasRanks && <RankChart points={rankChartData!.points} />}
+                            </ChartCard>
+                        )}
 
                         <ChartCard
                             title="Server Uptime"
@@ -189,17 +207,20 @@ export const Server: React.FC = () => {
                         </ChartCard>
                     </div>    
 
-                    {insights?.activity && <BestTime activity={insights.activity} forecast={forecast?.points} />}
+                    {/* it would advise when to join a server that is not counted */}
+                    {insights?.activity && !notCounted && <BestTime activity={insights.activity} forecast={forecast?.points} />}
                 </section>
 
                 <div className={styles.side}>
                     <aside className={styles.serverInfo}>
                         <InfoRow
                             label="Rank"
-                            hint={!!server.rank && !!passport?.rankedServers
-                                && `Top ${topPercent(server.rank, passport.rankedServers)}% of ${game?.name ?? "the game"}`}
+                            hint={notCounted
+                                ? `Not counted since ${dateText(notCounted.since, "UTC")}`
+                                : !!server.rank && !!passport?.rankedServers
+                                    && `Top ${topPercent(server.rank, passport.rankedServers)}% of ${game?.name ?? "the game"}`}
                         >
-                            {server.rank ? `#${server.rank}` : "—"}
+                            {notCounted ? "Not ranked" : server.rank ? `#${server.rank}` : "—"}
                         </InfoRow>
                         <InfoRow label="Player count">{server.players}/{server.maxPlayers}</InfoRow>
                         {typeof server.bots === "number" && <InfoRow label="Bots">{server.bots}</InfoRow>}
