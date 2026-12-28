@@ -39,7 +39,7 @@ The website talks only to the BackEnd, through `/api`. All data comes from the W
 
 **Game servers** lists the servers of one game. You can search by name, filter by region, map, IP address, online status, VAC and the settings of the game, and sort by rank, players or name. Filters, sorting and the page number are kept in the URL, so a link opens the same list. Each row has a 24-hour sparkline, the country flag of the server and a button that copies the address.
 
-Above the list is the game's online for the last 24 hours. The Forecast button continues it with a dashed line for 1, 3 or 7 days. The Maps and Regions tabs show average and peak players by map and by region for 24 hours or 7 days.
+Above the list is the game's online for 1, 7 or 30 days. The Forecast button continues it with a dashed line: for 1 day on the 1-day chart, for 7 days on the others. The Maps and Regions tabs show average and peak players by map and by region for 24 hours or 7 days.
 
 ![Servers of Rust, sorted by rank](docs/game-servers.png)
 
