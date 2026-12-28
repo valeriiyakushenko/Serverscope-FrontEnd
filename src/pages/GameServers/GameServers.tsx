@@ -1,21 +1,20 @@
 import type React from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import { useGetGameByIdQuery, useGetGameForecastQuery } from "../../services/gamesApi";
+import { useGetGameByIdQuery } from "../../services/gamesApi";
 import { useGetServersQuery } from "../../services/serverApi";
 import styles from './GameServers.module.scss';
-import { useEffect, useMemo, useState } from "react";
-import { ServerChart } from "../Server/component/ServerChart/ServerChart";
+import { useEffect, useState } from "react";
 import { formatOptions, parseOptions, REGIONS, type ListFilters } from "./components/ServerFilters/filterParams";
 import { ServerFilters } from "./components/ServerFilters/ServerFilters";
 import { NotCounted } from "./components/NotCounted/NotCounted";
 import { PlacesTable } from "./components/PlacesTable/PlacesTable";
+import { PlayersChart } from "./components/PlayersChart/PlayersChart";
 import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useDebounced } from "../../hooks/useDebounced";
 import { POLLING } from "../../services/polling";
 import { errorText } from "../../services/errorText";
 
-const FORECAST_DAYS = [1, 3, 7];
 const SECTIONS = [
     { label: "Servers", value: "servers" },
     { label: "Maps", value: "maps" },
@@ -31,8 +30,6 @@ const MAX_FILTER_LENGTH = 128;
 
 export const GameServers: React.FC = () => {
     const { id } = useParams<{ id: string }>();
-    const [showForecast, setShowForecast] = useState(false);
-    const [forecastDays, setForecastDays] = useState(1);
     const [section, setSection] = useState<typeof SECTIONS[number]["value"]>("servers");
     const [placePeriod, setPlacePeriod] = useState<typeof PLACE_PERIODS[number]>("24h");
 
@@ -104,30 +101,6 @@ export const GameServers: React.FC = () => {
         }, { replace: true });
     }, [lastPage, page, setParams]);
 
-    // An extra: without it, or when it fails, the chart shows only the last 24 hours
-    const { currentData: forecast } = useGetGameForecastQuery(targetAppid !== null ? targetAppid : skipToken, POLLING);
-
-    // shortcut: hourly_online comes without times, only as "24 whole hours before the update"; it can be an hour off
-    // for the few minutes between the collection at :00 and the rollup. Use a game chart route once the site has one
-    const hourlyPoints = useMemo(() => {
-        if (!game?.hourly_online) return [];
-        const hour = 3_600_000;
-        const end = Math.floor(new Date(game.updated_at).getTime() / hour) * hour;
-        return game.hourly_online.map((players, i, all) => ({
-            time: new Date(end - (all.length - i) * hour).toISOString(),
-            players,
-        }));
-    }, [game]);
-
-    // The fact is always the last 24 hours, the tabs choose how many days of the forecast follow it
-    const days = showForecast ? forecastDays : 1;
-    const forecastPoints = useMemo(() => {
-        const last = hourlyPoints[hourlyPoints.length - 1];
-        if (!last) return [];
-        const end = new Date(last.time).getTime() + days * 24 * 3_600_000;
-        return forecast?.points.filter((point) => new Date(point.time).getTime() <= end);
-    }, [forecast, hourlyPoints, days]);
-
     if (isGameFetching && !game) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Loading game details...</div>;
     }
@@ -164,39 +137,7 @@ export const GameServers: React.FC = () => {
                 {game.notCounted && <NotCounted key={game.appid} game={game} notCounted={game.notCounted} />}
             </div>
 
-            {hourlyPoints.length > 0 && (
-                <div className={styles.chartCard}>
-                    <div className={styles.chartHeader}>
-                        <h2>Players count</h2>
-                        {!!forecast?.points.length && (
-                            <div className={styles.periodTabs}>
-                                {FORECAST_DAYS.map((value) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        className={days === value ? styles.activeTab : undefined}
-                                        aria-pressed={days === value}
-                                        disabled={!showForecast && value !== 1}
-                                        title={!showForecast && value !== 1 ? "Turn on the forecast first" : undefined}
-                                        onClick={() => setForecastDays(value)}
-                                    >
-                                        {value}D
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                    <ServerChart
-                        data={hourlyPoints}
-                        dataKey="players"
-                        timeRange={days === 1 ? "24h" : "7d"}
-                        forecast={forecastPoints}
-                        showForecast={showForecast}
-                        onShowForecastChange={setShowForecast}
-                        tickInterval={days === 1 ? 5 : 23}
-                    />
-                </div>
-            )}
+            <PlayersChart appid={game.appid} />
 
             <div className={styles.sectionBar}>
                 <div className={styles.periodTabs}>

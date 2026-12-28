@@ -27,7 +27,8 @@ interface ServerChartProps {
     forecast?: { time: string; players: number }[];
     showForecast?: boolean;
     onShowForecastChange?: (show: boolean) => void;
-    tickInterval?: number;
+    // labels stand at local hours divisible by this number, 24 is midnight; the ones that do not fit are skipped evenly
+    labelEveryHours?: number;
 }
 
 const FORECAST_COLOR = "#FF8A3D";
@@ -69,7 +70,7 @@ export const ServerChart: React.FC<ServerChartProps> = ({
     forecast,
     showForecast = false,
     onShowForecastChange,
-    tickInterval,
+    labelEveryHours,
 }) => {
     const future = useMemo(() => futureOf(data ?? [], forecast), [data, forecast]);
     const canForecast = future.length > 0 && !!onShowForecastChange;
@@ -79,6 +80,14 @@ export const ServerChart: React.FC<ServerChartProps> = ({
         if (!data) return [];
         return withForecast(data, hasForecast ? forecast! : [], dataKey);
     }, [data, dataKey, forecast, hasForecast]);
+
+    const ticks = useMemo(() => {
+        if (!labelEveryHours) return undefined;
+        const times = formattedData.map((point) => point.time);
+        const even = times.filter((time) => new Date(time).getHours() % labelEveryHours === 0);
+        // a few hours of data may have no such hour
+        return even.length ? even : times;
+    }, [formattedData, labelEveryHours]);
 
     const renderTooltip = ({ active, payload }: TooltipContentProps) => {
         if (active && payload && payload.length) {
@@ -140,7 +149,8 @@ export const ServerChart: React.FC<ServerChartProps> = ({
                         fontSize={11}
                         tickLine={false}
                         dy={10}
-                        interval={tickInterval ?? (timeRange === "24h" ? 12 : "preserveEnd")}
+                        ticks={ticks}
+                        interval={ticks ? "equidistantPreserveStart" : timeRange === "24h" ? 12 : "preserveEnd"}
                     />
 
                     <YAxis

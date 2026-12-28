@@ -24,6 +24,11 @@ export interface TransformedGamesResponse {
   limit: number;
 }
 
+// One point per hour. null: nothing was collected in this hour, or it is not counted yet
+export interface GameChart {
+  points: { time: string; players: number | null; servers: number | null }[];
+}
+
 // A row of /maps has `map`, a row of /regions has `region`
 export interface GamePlaces {
   from: string | null;
