@@ -100,9 +100,10 @@ export const Server: React.FC = () => {
 
    return (
         <div className={styles.pageContainer}>
-            <header className={`${styles.header} ${styles.titleRow}`}>
-                <h1 className={styles.serverTitle}>{server.name}</h1>
-                <FavoriteButton key={server.id} server={server} />
+            <header className={styles.titleRow}>
+                <FavoriteButton key={server.id} server={server}>
+                    <h1 className={styles.serverTitle}>{server.name}</h1>
+                </FavoriteButton>
             </header>
 
             {(notCounted || activeFlags.length > 0) && (

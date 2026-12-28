@@ -1,6 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Button } from '../../../../components/ui/Button/Button';
 import { useFavorites } from '../../../../hooks/useFavorites';
 import { errorText } from '../../../../services/errorText';
 import { useSetFavoriteMutation } from '../../../../services/favoritesApi';
@@ -12,7 +11,8 @@ const ANSWERS: Record<string, string> = {
     409: 'You already have 100 favorites. Remove one to add another.',
 };
 
-export function FavoriteButton({ server }: { server: ServerDetails }) {
+// A star before the name of the server, which is the children
+export function FavoriteButton({ server, children }: { server: ServerDetails; children: ReactNode }) {
     const { me, email, favorites, isLoading, error: listError } = useFavorites();
     const [setFavorite, { isLoading: isSaving, error, originalArgs }] = useSetFavoriteMutation();
     const { pathname, state } = useLocation();
@@ -45,30 +45,42 @@ export function FavoriteButton({ server }: { server: ServerDetails }) {
     }, [isAsked]);
 
     // Unknown who it is: the rest of the page works without the button
-    if (me === undefined && !isLoading) return null;
+    if (me === undefined && !isLoading) return children;
 
     if (email !== undefined && !favorites && !isLoading) {
-        return <p className={styles.error}>{errorText(listError, 'Could not load your favorites. Please try again later.')}</p>;
+        return (
+            <>
+                {children}
+                <p className={styles.error}>{errorText(listError, 'Could not load your favorites. Please try again later.')}</p>
+            </>
+        );
     }
 
     return (
-        <div className={`${styles.favorite} ${isLoading ? styles.loading : ''}`}>
-            <Button
-                type="button"
-                variant="secondary"
-                className={styles.button}
-                onClick={() => {
-                    if (email === undefined) logIn(true);
-                    else if (!isSaving) save(email, !isFavorite);
-                }}
-            >
-                {isFavorite ? <><span className={styles.star}>★</span> In favorites</> : '☆ Add to favorites'}
-            </Button>
+        <>
+            <div className={styles.name}>
+                <button
+                    type="button"
+                    className={`${styles.star} ${isFavorite ? styles.active : ''} ${isLoading ? styles.loading : ''}`}
+                    aria-label="Favorite"
+                    aria-pressed={isFavorite}
+                    title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                    onClick={() => {
+                        if (email === undefined) logIn(true);
+                        else if (!isSaving) save(email, !isFavorite);
+                    }}
+                >
+                    <svg viewBox="0 0 28 28" aria-hidden="true">
+                        <path d="M14 3l3.4 7.3 8 1-5.9 5.5 1.5 7.9-7-3.9-7 3.9 1.5-7.9-5.9-5.5 8-1z" />
+                    </svg>
+                </button>
+                {children}
+            </div>
             {error && status !== 401 && (
                 <p className={styles.error} role="alert">
                     {ANSWERS[status] ?? errorText(error, 'Could not save. Please try again.')}
                 </p>
             )}
-        </div>
+        </>
     );
 }

@@ -1,8 +1,53 @@
-.favorite {
+// Inline, so its left padding is only before the first line: the star stays next to a name of any length
+.name {
+    --star: 28px;
+
+    display: inline;
+    position: relative;
+    padding-left: calc(var(--star) + 4px);
+}
+
+// 44px to press around a smaller star; out of the flow, so the line keeps its height
+.star {
+    position: absolute;
+    top: calc(0.6em - 22px); // the middle of the first line
+    left: calc(var(--star) / 2 - 22px);
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.6);
+
+    svg {
+        width: var(--star);
+        height: var(--star);
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linejoin: round;
+    }
+
+    // a touch would leave the star lit after it is removed
+    @media (hover: hover) {
+        &:hover {
+            color: $primary-lime-glow;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $primary-lime-glow;
+        outline-offset: calc((var(--star) - 44px) / 2); // around the star, not over the name
+    }
+}
+
+.active {
+    color: $primary-lime-glow;
+
+    svg {
+        fill: currentColor;
+    }
 }
 
 // keeps its place until it is known whether the server is there
@@ -10,24 +55,15 @@
     visibility: hidden;
 }
 
-.button {
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    box-sizing: border-box;
-
-    &:hover {
-        background-color: rgba($color: #D9D9D9, $alpha: 0.22);
-    }
-}
-
-.star {
-    color: $primary-lime-glow;
-}
-
 .error {
-    margin: 0;
+    margin: 8px 0 0;
     color: #FF6B6B;
     font-size: 14px;
-    text-align: center;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    .name {
+        --star: 24px;
+    }
 }
