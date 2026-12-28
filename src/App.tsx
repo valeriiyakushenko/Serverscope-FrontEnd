@@ -8,6 +8,13 @@ import Games from './pages/Games/Games'
 import { GameServers } from './pages/GameServers/GameServers'
 import { Server } from './pages/Server/Server'
 import { Charts } from './pages/Charts/Charts'
+import { Login } from './pages/Auth/Login'
+import { Signup } from './pages/Auth/Signup'
+import { ForgotPassword } from './pages/Auth/ForgotPassword'
+import { ResetPassword } from './pages/Auth/ResetPassword'
+import { ConfirmEmail } from './pages/Auth/ConfirmEmail'
+import { Account } from './pages/Account/Account'
+import { Privacy } from './pages/Privacy/Privacy'
 import { NotFound } from './pages/NotFound/NotFound'
 
 function App() {
@@ -25,6 +32,13 @@ function App() {
             <Route path="/games/:id" element={<GameServers />} />
             <Route path="/servers/:id" element={<Server />} />
             <Route path="/charts" element={<Charts />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/confirm-email" element={<ConfirmEmail />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

@@ -56,13 +56,56 @@ nav {
     }
 }
 
+.account {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    // the height of the avatar, so the page does not move when the answer comes
+    min-height: 44px;
+}
+
+// the look of ui/Button, but these are links
+.login,
+.signup {
+    padding: 8px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.login {
+    background-color: rgba($color: #D9D9D9, $alpha: 0.12);
+}
+
+.signup {
+    background-color: $second-lime;
+    color: black;
+}
+
 @media (max-width: 768px) {
     nav {
         padding: 12px 20px;
     }
 
     .navbar_container {
-        grid-template-columns: 1fr;
+        // the last column fits both "Log in" and the avatar
+        grid-template-columns: 1fr 68px;
+        gap: 8px;
+    }
+
+    .navigation {
+        padding: 12px 16px;
+    }
+
+    .login {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 11px;
+    }
+
+    .signup {
+        display: none;
     }
 
     .navbar_logo {

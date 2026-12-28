@@ -1,0 +1,57 @@
+.root {
+    position: relative;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba($color: #D9D9D9, $alpha: 0.12);
+
+    &:hover,
+    &[aria-expanded="true"] {
+        background-color: rgba($color: #D9D9D9, $alpha: 0.22);
+    }
+}
+
+.menu {
+    box-sizing: border-box;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    // over the page, which has 1
+    z-index: 2;
+    min-width: 200px;
+    max-width: min(320px, calc(100vw - 40px));
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    background: #111111;
+    font-size: 15px;
+
+    a,
+    button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 10px;
+        text-align: left;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+    }
+}
+
+.email {
+    padding: 10px 12px;
+    color: $primary-fade-glow;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

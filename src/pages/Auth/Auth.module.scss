@@ -1,0 +1,144 @@
+.card {
+    // every element inside inherits it
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 400px;
+    margin: 40px auto 0;
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 30px;
+    background: rgba($color: #000000, $alpha: 0.57);
+    color: $white_text;
+    overflow-wrap: anywhere;
+
+    h1 {
+        margin: 0 0 24px;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    a:not(.linkButton) {
+        color: #E5FF9C;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    input {
+        width: 100%;
+        height: 44px;
+        padding: 0 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 40px;
+        background: rgba(255, 255, 255, 0.03);
+        // smaller text makes iPhones zoom in
+        font-size: 16px;
+        color-scheme: dark;
+        transition: border-color 0.25s;
+
+        &[aria-invalid="true"] {
+            border-color: #FF6B6B;
+        }
+
+        &:focus {
+            border-color: $primary-lime-glow;
+        }
+    }
+}
+
+.hint,
+.error,
+.text,
+.notice,
+.footer {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.hint,
+.text,
+.footer {
+    color: $primary-fade-glow;
+}
+
+.text b {
+    color: $white_text;
+    font-weight: 500;
+}
+
+.error {
+    color: #FF6B6B;
+}
+
+.notice {
+    margin-bottom: 20px;
+    color: $second-lime;
+}
+
+.submit,
+.linkButton {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+}
+
+.linkButton {
+    display: flex;
+    margin-top: 20px;
+    border-radius: 20px;
+    background-color: $second-lime;
+    color: black;
+}
+
+.form + *,
+.text + .form,
+.text + .submit,
+// not in a form: that one has its own gap
+.card > .error + .submit,
+.submit + .text:not(:empty),
+.footer {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .card {
+        margin-top: 16px;
+        padding: 24px 20px;
+        border-radius: 24px;
+    }
+
+    // lines as high as a finger needs
+    .footer {
+        margin-top: 8px;
+        line-height: 44px;
+
+        a {
+            display: inline-block;
+        }
+
+        + .footer {
+            margin-top: 0;
+        }
+    }
+}

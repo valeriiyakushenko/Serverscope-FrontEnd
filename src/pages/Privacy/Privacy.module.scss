@@ -1,0 +1,44 @@
+.privacy {
+    max-width: 720px;
+    margin: 40px auto 0;
+    color: rgba($white_text, 0.8);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+
+    h1,
+    h2 {
+        color: $white_text;
+        font-weight: 600;
+    }
+
+    h1 {
+        margin: 0 0 16px;
+        font-size: 28px;
+    }
+
+    h2 {
+        margin: 32px 0 8px;
+        font-size: 18px;
+    }
+
+    p {
+        margin: 0 0 12px;
+    }
+
+    ul {
+        margin-bottom: 12px;
+        padding-left: 20px;
+        list-style: disc;
+    }
+
+    a {
+        color: #E5FF9C;
+        text-decoration: underline;
+    }
+}
+
+@media (max-width: 768px) {
+    .privacy {
+        margin-top: 16px;
+    }
+}

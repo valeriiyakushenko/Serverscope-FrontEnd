@@ -53,6 +53,8 @@ The page also shows the best time to play: the usual online by weekday and hour.
 
 **Charts** lists fast-growing servers: which ones gained players lately, by game. The list is updated once a day.
 
+**Accounts**: visitors can sign up with an email and a password, confirm the email, reset or change the password and delete the account. The session is an `HttpOnly` cookie, so scripts never see it. The Privacy page says what is stored.
+
 ## How it is built
 
 - **Data**: RTK Query, one API slice with an endpoint per BackEnd route. Responses are cached by their request arguments.
@@ -101,7 +103,7 @@ Development happens in `dev`. A push to `main` is a deploy: [GitHub Actions](.gi
 ```
 src/
   App.tsx           routes and the page frame
-  pages/            Home, Games, GameServers, Server, Charts
+  pages/            Home, Games, GameServers, Server, Charts, Auth, Account, Privacy
   components/       game cards and tables, sparklines, status badge, backgrounds
   layout/           navbar, footer, background
   services/         RTK Query API slice and endpoints
