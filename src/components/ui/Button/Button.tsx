@@ -1,13 +1,11 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 import styles from './Button.module.scss'
 
 
-interface Props {
-    children: ReactNode;
+interface Props extends ComponentProps<'button'> {
     variant?: 'primary' | 'secondary';
     loading?: boolean;
     size?: 'base' | 'sm';
-    className?: string;
 }
 
 const ButtonSize: Record<NonNullable<Props['size']>, string> = {
@@ -33,7 +31,7 @@ export function Button({
         styles.btn,
         styles[ButtonVariant[variant]],
         styles[ButtonSize[size]],
-        loading ? 'btn--loading' : '',
+        loading ? styles['btn--loading'] : '',
         className
     ].filter(Boolean).join(' ');
 
