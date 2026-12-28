@@ -20,6 +20,18 @@
     }
 }
 
+// a long name takes the whole line and the button goes under it
+.titleRow {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 14px 0 5px;
+
+    .serverTitle {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
 .flags {
     display: flex;
     flex-direction: column;

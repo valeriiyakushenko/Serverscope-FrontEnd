@@ -91,13 +91,44 @@
         }
     }
 
-    &.notCounted {
+    .star {
+        margin-right: 6px;
+        color: $primary-lime-glow;
+    }
+
+    &.notCounted,
+    &.offline {
         .graphContainer {
             filter: none;
         }
 
         .players {
             color: rgba(255, 255, 255, 0.6);
+        }
+    }
+
+    &.offline {
+        .rank,
+        .serverName,
+        .address {
+            color: rgba(255, 255, 255, 0.6);
+        }
+    }
+
+    &.pinned {
+        position: relative;
+        background: rgba(255, 255, 255, 0.05);
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 3px;
+            background: $primary-lime-glow;
         }
     }
 }

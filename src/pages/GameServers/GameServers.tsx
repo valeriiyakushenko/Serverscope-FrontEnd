@@ -9,9 +9,11 @@ import { formatOptions, parseOptions, REGIONS, type ListFilters } from "./compon
 import { ServerFilters } from "./components/ServerFilters/ServerFilters";
 import { NotCounted } from "./components/NotCounted/NotCounted";
 import { PlacesTable } from "./components/PlacesTable/PlacesTable";
+import { rowProps } from "./components/ServerRow/rowProps";
 import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useDebounced } from "../../hooks/useDebounced";
+import { useFavorites } from "../../hooks/useFavorites";
 import { POLLING } from "../../services/polling";
 import { errorText } from "../../services/errorText";
 
@@ -93,6 +95,8 @@ export const GameServers: React.FC = () => {
         POLLING
     );
 
+    const { favorites, isLoading: isFavoritesLoading } = useFavorites();
+
     // The list may be shorter than the page in the link
     const lastPage = serversData?.totalPages;
     useEffect(() => {
@@ -136,16 +140,14 @@ export const GameServers: React.FC = () => {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(gameError, 'Error loading game data. Game not found.')}</div>;
     }
 
-    const formattedServers = (serversData?.data || []).map(server => ({
-        id: server.id,
-        rank: server.rank || 0,
-        name: server.name || "Unknown Server",
-        players: `${server.players || 0}/${server.maxPlayers || 0}`,
-        address: `${server.ip}:${server.gamePort}`,
-        country: server.country,
-        graphData: server.hourlyOnline || [],
-        notCounted: server.notCounted
-    }));
+    // Favorites go first only in the default list and are not repeated on any of its pages.
+    // With a filter or another sorting they stay in their places, with a star
+    const isDefaultList = sortBy === 'rank' && sortOrder === 'asc' && !Object.values(filters).some(Boolean);
+    const gameFavorites = favorites?.filter((server) => server.appid === game.appid) ?? [];
+    const favoriteIds = new Set(gameFavorites.map((server) => server.id));
+    const servers = serversData?.data ?? [];
+    const listed = isDefaultList ? servers.filter((server) => !favoriteIds.has(server.id)) : servers;
+    const pinned = isDefaultList && page === 1 ? gameFavorites : [];
 
     return (
         <div className={styles.pageContainer}>
@@ -235,15 +237,18 @@ export const GameServers: React.FC = () => {
                 <>
                     <ServerFilters appid={game.appid} filters={filters} onChange={updateParams} />
 
-                    {isTyping || (isServersFetching && !serversData) ? (
+                    {isTyping || isFavoritesLoading || (isServersFetching && !serversData) ? (
                         <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Updating servers list...</div>
                     ) : serversError && !serversData ? (
                         <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(serversError, 'Failed to load servers. Please try again later.')}</div>
                     ) : (
                         <ServersTable 
-                            serversList={formattedServers} 
+                            pinned={pinned.map((server) => ({ ...rowProps(server), isOffline: !server.isOnline, isFavorite: true }))}
+                            serversList={listed.map((server) => ({ ...rowProps(server), isFavorite: favoriteIds.has(server.id) }))}
                             totalCount={serversData?.total || 0}
-                            emptyText={filters.search && game.notCounted?.servers
+                            emptyText={servers.length
+                                ? "All servers of this page are in your favorites, on the first page."
+                                : filters.search && game.notCounted?.servers
                                 ? <>No servers found.<br />Some servers that are not counted may be missing from the search.</>
                                 : "No active servers found."}
                             sortBy={sortBy}

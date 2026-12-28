@@ -68,6 +68,11 @@
     gap: 12px;
 }
 
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
 .noServers {
     color: rgba(255, 255, 255, 0.5);
     text-align: center;

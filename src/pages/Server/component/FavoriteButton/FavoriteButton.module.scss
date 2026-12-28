@@ -1,0 +1,33 @@
+.favorite {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+// keeps its place until it is known whether the server is there
+.loading {
+    visibility: hidden;
+}
+
+.button {
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    box-sizing: border-box;
+
+    &:hover {
+        background-color: rgba($color: #D9D9D9, $alpha: 0.22);
+    }
+}
+
+.star {
+    color: $primary-lime-glow;
+}
+
+.error {
+    margin: 0;
+    color: #FF6B6B;
+    font-size: 14px;
+    text-align: center;
+}

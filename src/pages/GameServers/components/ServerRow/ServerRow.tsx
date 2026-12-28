@@ -5,7 +5,7 @@ import ServerGraph from '../../../../components/ServerGraph/ServerGraph';
 import { Link } from "react-router-dom";
 import { CountryFlag } from "../../../../components/CountryFlag/CountryFlag";
 
-interface ServerRowProps {
+export interface ServerRowProps {
     id: number;
     rank: number;
     name: string;
@@ -14,9 +14,12 @@ interface ServerRowProps {
     country?: string | null;
     graphData?: number[];
     notCounted?: boolean;
+    isOffline?: boolean;
+    isFavorite?: boolean;
+    isPinned?: boolean; // above the list
 }
 
-export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, address, country, graphData, notCounted }) => {
+export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, address, country, graphData, notCounted, isOffline, isFavorite, isPinned }) => {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async (e: React.MouseEvent) => {
@@ -32,12 +35,22 @@ export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, a
         }
     };
 
+    const classes = [
+        styles.row,
+        notCounted && styles.notCounted,
+        isOffline && styles.offline,
+        isPinned && styles.pinned,
+    ].filter(Boolean).join(' ');
+
     return (
         <Link to={`/servers/${id}`} className={styles.rowLink}>
-            <div className={`${styles.row} ${notCounted ? styles.notCounted : ""}`}>
+            <div className={classes}>
                 <div className={styles.rank} title={notCounted ? "Not ranked" : undefined}>{rank ? `#${rank}` : "—"}</div>
                 <div className={styles.nameCell}>
-                    <span className={styles.serverName}>{name}</span>
+                    <span className={styles.serverName}>
+                        {isFavorite && <span className={styles.star} role="img" aria-label="In favorites" title="In favorites">★</span>}
+                        {name}
+                    </span>
                     {notCounted && (
                         <span
                             className={styles.tag}
@@ -49,10 +62,10 @@ export const ServerRow: React.FC<ServerRowProps> = ({ id, rank, name, players, a
                 </div>
                 
                 <div className={styles.graphContainer}>
-                    <ServerGraph data={graphData || []} color={notCounted ? "#87898A" : undefined} />
+                    <ServerGraph data={graphData || []} color={notCounted || isOffline ? "#87898A" : undefined} />
                 </div>
                 
-                <div className={styles.players}>{players}</div>
+                <div className={styles.players}>{isOffline ? "Offline" : players}</div>
                 
                 <div className={`${styles.address} ${styles.addressCell}`}>
                     <CountryFlag code={country} />
