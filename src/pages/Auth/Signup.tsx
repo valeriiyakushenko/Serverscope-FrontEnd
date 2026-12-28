@@ -11,14 +11,14 @@ import styles from './Auth.module.scss';
 const FIELDS = [EMAIL, { ...NEW_PASSWORD, label: 'Password' }];
 
 export function Signup() {
-    const { search } = useLocation();
+    const { search, state } = useLocation();
     const [params] = useSearchParams();
     const { data: me } = useGetMeQuery();
     const [register] = useRegisterMutation();
     const [resend] = useResendMutation();
     const [sentTo, setSentTo] = useState('');
 
-    if (me) return <Navigate to={ownPath(params.get('next'))} replace />;
+    if (me) return <Navigate to={ownPath(params.get('next'))} replace state={state} />;
     if (sentTo) {
         return (
             <LetterSent send={() => resend(sentTo).unwrap()}>
@@ -28,7 +28,7 @@ export function Signup() {
     }
 
     return (
-        <AuthCard title="Sign up" footer={<>Have an account? <Link to={{ pathname: '/login', search }}>Log in</Link></>}>
+        <AuthCard title="Sign up" footer={<>Have an account? <Link to={{ pathname: '/login', search }} state={state}>Log in</Link></>}>
             <AccountForm
                 fields={FIELDS}
                 button="Sign up"

@@ -12,7 +12,8 @@ export function Privacy() {
                 <li>your email address, to log you in and to send the links you ask for;</li>
                 <li>your password, only as a hash: nobody can read it, and neither can we;</li>
                 <li>when you signed up and when you confirmed your email;</li>
-                <li>hashes of your login sessions and of the links from our letters, to check them.</li>
+                <li>hashes of your login sessions and of the links from our letters, to check them;</li>
+                <li>the servers you add to favorites and when you added them.</li>
             </ul>
             <p>We send letters only about your account, never newsletters.</p>
 

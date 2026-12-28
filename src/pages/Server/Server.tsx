@@ -11,6 +11,7 @@ import { useState } from "react";
 import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
 import { BestTime } from "./component/BestTime/BestTime";
 import { ChartCard } from "./component/ChartCard/ChartCard";
+import { FavoriteButton } from "./component/FavoriteButton/FavoriteButton";
 import { RankChart } from "./component/RankChart/RankChart";
 import { dateText, OS_NAMES, timeAgo, topPercent } from "./component/serverFacts";
 import { ServerChart } from "./component/ServerChart/ServerChart";
@@ -99,8 +100,10 @@ export const Server: React.FC = () => {
 
    return (
         <div className={styles.pageContainer}>
-            <header className={styles.header}>
-                <h1 className={styles.serverTitle}>{server.name}</h1>
+            <header className={styles.titleRow}>
+                <FavoriteButton key={server.id} server={server}>
+                    <h1 className={styles.serverTitle}>{server.name}</h1>
+                </FavoriteButton>
             </header>
 
             {(notCounted || activeFlags.length > 0) && (

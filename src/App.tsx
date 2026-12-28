@@ -14,6 +14,7 @@ import { ForgotPassword } from './pages/Auth/ForgotPassword'
 import { ResetPassword } from './pages/Auth/ResetPassword'
 import { ConfirmEmail } from './pages/Auth/ConfirmEmail'
 import { Account } from './pages/Account/Account'
+import { Favorites } from './pages/Favorites/Favorites'
 import { Privacy } from './pages/Privacy/Privacy'
 import { NotFound } from './pages/NotFound/NotFound'
 
@@ -38,6 +39,7 @@ function App() {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/confirm-email" element={<ConfirmEmail />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/favorites" element={<Favorites />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

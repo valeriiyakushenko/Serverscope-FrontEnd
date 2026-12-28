@@ -55,6 +55,8 @@ The page also shows the best time to play: the usual online by weekday and hour.
 
 **Accounts**: visitors can sign up with an email and a password, confirm the email, reset or change the password and delete the account. The session is an `HttpOnly` cookie, so scripts never see it. The Privacy page says what is stored.
 
+**Favorites**: a logged-in visitor adds a server with the star button on its page. Favorites come first in the table of their game, and the Favorites page lists them by game.
+
 ## How it is built
 
 - **Data**: RTK Query, one API slice with an endpoint per BackEnd route. Responses are cached by their request arguments.
@@ -103,7 +105,7 @@ Development happens in `dev`. A push to `main` is a deploy: [GitHub Actions](.gi
 ```
 src/
   App.tsx           routes and the page frame
-  pages/            Home, Games, GameServers, Server, Charts, Auth, Account, Privacy
+  pages/            Home, Games, GameServers, Server, Charts, Auth, Account, Favorites, Privacy
   components/       game cards and tables, sparklines, status badge, backgrounds
   layout/           navbar, footer, background
   services/         RTK Query API slice and endpoints

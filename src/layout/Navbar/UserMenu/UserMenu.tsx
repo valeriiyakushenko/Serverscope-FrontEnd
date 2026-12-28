@@ -53,6 +53,7 @@ export function UserMenu({ me }: { me: Me }) {
             {isOpen && (
                 <ul className={styles.menu}>
                     {me.email && <li className={styles.email}>{me.email}</li>}
+                    <li><Link to="/favorites" onClick={() => setOpen(false)}>Favorites</Link></li>
                     <li><Link to="/account" onClick={() => setOpen(false)}>Account</Link></li>
                     <li>
                         <button type="button" disabled={isLoading} onClick={handleLogout}>

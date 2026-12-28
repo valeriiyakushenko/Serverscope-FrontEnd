@@ -19,7 +19,7 @@ export function Login() {
     const [resend] = useResendMutation();
     const [unconfirmed, setUnconfirmed] = useState('');
 
-    if (me) return <Navigate to={ownPath(params.get('next'))} replace />;
+    if (me) return <Navigate to={ownPath(params.get('next'))} replace state={state} />;
 
     const handleSubmit = async ({ email, password }: Record<string, string>) => {
         const { data, error } = await login({ email, password });
@@ -29,7 +29,7 @@ export function Login() {
     };
 
     return (
-        <AuthCard title="Log in" footer={<>No account? <Link to={{ pathname: '/signup', search }}>Sign up</Link></>}>
+        <AuthCard title="Log in" footer={<>No account? <Link to={{ pathname: '/signup', search }} state={state}>Sign up</Link></>}>
             {state?.notice && <p className={styles.notice} role="status">{state.notice}</p>}
             <AccountForm
                 fields={[EMAIL, PASSWORD]}

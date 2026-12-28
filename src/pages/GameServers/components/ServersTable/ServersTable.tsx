@@ -1,20 +1,11 @@
 import React from "react";
 import styles from "./ServersTable.module.scss";
-import { ServerRow } from "../ServerRow/ServerRow";
+import { ServerRow, type ServerRowProps } from "../ServerRow/ServerRow";
 import arrow from "../../../../img/svg/arrow-right.svg";
 
-interface ServerItem {
-    id: number;
-    rank: number;
-    name: string;
-    players: string;
-    address: string;
-    country?: string | null;
-    notCounted?: boolean;
-}
-
 interface ServersTableProps {
-    serversList: ServerItem[];
+    pinned: ServerRowProps[]; // favorites above the list
+    serversList: ServerRowProps[];
     totalCount: number;
     emptyText: React.ReactNode;
     page: number;
@@ -26,6 +17,7 @@ interface ServersTableProps {
 }
 
 export const ServersTable: React.FC<ServersTableProps> = ({ 
+    pinned,
     serversList, 
     totalCount, 
     emptyText,
@@ -83,18 +75,10 @@ export const ServersTable: React.FC<ServersTableProps> = ({
                 </div>
 
                 <div className={styles.tableBody}>
-                    {serversList && serversList.length > 0 ? (
-                        serversList.map((server) => {
-                            return (
-                                <ServerRow 
-                                    key={server.id} 
-                                    {...server} 
-                                />
-                            );
-                        })
-                    ) : (
-                        <div className={styles.noServers}>{emptyText}</div>
-                    )}
+                    {pinned.map((server) => <ServerRow key={server.id} {...server} isPinned />)}
+                    {pinned.length > 0 && serversList.length > 0 && <div className={styles.divider} />}
+                    {serversList.map((server) => <ServerRow key={server.id} {...server} />)}
+                    {!pinned.length && !serversList.length && <div className={styles.noServers}>{emptyText}</div>}
                 </div>
             </div>
 
