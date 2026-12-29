@@ -36,3 +36,20 @@
         }
     }
 }
+
+.mark {
+    line {
+        stroke: $primary-fade-glow;
+    }
+
+    text {
+        fill: $primary-fade-glow;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mark text {
+        display: none;
+    }
+}

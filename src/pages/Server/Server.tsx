@@ -5,6 +5,7 @@ import styles from './Server.module.scss'
 import { useParams } from "react-router-dom";
 import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery, useGetServerForecastQuery, useGetServerFlagsQuery, useGetServerInsightsQuery } from "../../services/serverApi";
 import { useGetGameByIdQuery } from "../../services/gamesApi";
+import { withoutPartialList } from "../../services/fullList";
 import { POLLING } from "../../services/polling";
 import { errorText } from "../../services/errorText";
 import { useState } from "react";
@@ -67,7 +68,7 @@ export const Server: React.FC = () => {
     const uptimeAverage = averageUptime(uptimeChartData?.points ?? []);
 
     // All are extras: without them, or when they fail, the page stays as it is
-    const { currentData: forecast } = useGetServerForecastQuery(id || '', { skip: !id, ...POLLING });
+    const { currentData: anyForecast } = useGetServerForecastQuery(id || '', { skip: !id, ...POLLING });
     const { currentData: flags } = useGetServerFlagsQuery(id || '', { skip: !id, ...POLLING });
     const { currentData: insights } = useGetServerInsightsQuery(id || '', { skip: !id, ...POLLING });
     const passport = insights?.passport;
@@ -94,6 +95,7 @@ export const Server: React.FC = () => {
     }
 
     const { notCounted } = server;
+    const forecast = withoutPartialList(server.appid, anyForecast);
     const hasRanks = !!rankChartData?.points?.some((point) => point.rank !== null);
     // Only the first period hides the card: after a click on another one its tabs are needed to get back
     const isRankHidden = !!notCounted && !!rankChartData && !hasRanks && rankPeriod === DEFAULT_RANK_PERIOD;

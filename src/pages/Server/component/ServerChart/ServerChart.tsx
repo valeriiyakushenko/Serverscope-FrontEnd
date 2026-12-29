@@ -8,6 +8,7 @@ import {
     YAxis,
     CartesianGrid,
     Tooltip,
+    ReferenceLine,
     type TooltipContentProps,
 } from "recharts";
 import { ChartTooltip } from "../ChartTooltip/ChartTooltip";
@@ -29,6 +30,8 @@ interface ServerChartProps {
     onShowForecastChange?: (show: boolean) => void;
     // labels stand at local hours divisible by this number, 24 is midnight; the ones that do not fit are skipped evenly
     labelEveryHours?: number;
+    // a vertical line at one of the points of data; time is the same text as in the point
+    mark?: { time: string; label: string };
 }
 
 const FORECAST_COLOR = "#FF8A3D";
@@ -71,6 +74,7 @@ export const ServerChart: React.FC<ServerChartProps> = ({
     showForecast = false,
     onShowForecastChange,
     labelEveryHours,
+    mark,
 }) => {
     const future = useMemo(() => futureOf(data ?? [], forecast), [data, forecast]);
     const canForecast = future.length > 0 && !!onShowForecastChange;
@@ -88,6 +92,9 @@ export const ServerChart: React.FC<ServerChartProps> = ({
         // a few hours of data may have no such hour
         return even.length ? even : times;
     }, [formattedData, labelEveryHours]);
+
+    // the label goes towards the middle of the chart, so it is not cut off at the edge
+    const isMarkLate = !!mark && formattedData.findIndex((point) => point.time === mark.time) > formattedData.length / 2;
 
     const renderTooltip = ({ active, payload }: TooltipContentProps) => {
         if (active && payload && payload.length) {
@@ -126,7 +133,7 @@ export const ServerChart: React.FC<ServerChartProps> = ({
             <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                     data={formattedData}
-                    margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                    margin={{ top: mark ? 20 : 10, right: 10, left: -20, bottom: 0 }}
                 >
                     <defs>
                         <linearGradient id={`colorUv-${dataKey}`} x1="0" y1="0" x2="0" y2="1">
@@ -163,6 +170,18 @@ export const ServerChart: React.FC<ServerChartProps> = ({
                     />
 
                     <Tooltip content={renderTooltip} filterNull={false} />
+
+                    {mark && (
+                        <ReferenceLine
+                            x={mark.time}
+                            className={styles.mark}
+                            label={({ viewBox }) => (
+                                <text x={viewBox.x} y={viewBox.y - 6} textAnchor={isMarkLate ? "end" : "start"}>
+                                    {mark.label}
+                                </text>
+                            )}
+                        />
+                    )}
 
                     <Area
                         type="monotone"
