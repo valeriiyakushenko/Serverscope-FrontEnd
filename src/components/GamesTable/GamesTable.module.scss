@@ -123,12 +123,17 @@
 
 @media (max-width: 768px) {
     .header {
-        grid-template-columns: minmax(0, 1fr) 72px 72px;
+        grid-template-columns: minmax(0, 1fr) 64px 64px;
         gap: 8px;
         padding: 16px 12px;
 
         div {
             font-size: 13px;
+            gap: 4px;
+        }
+
+        .online {
+            display: none;
         }
 
         // placeholders of the name and chart columns
@@ -136,6 +141,15 @@
         div:nth-child(3) {
             display: none;
         }
+
+        div:nth-child(4),
+        div:nth-child(5) {
+            justify-content: flex-end;
+        }
+    }
+
+    .tableBody {
+        gap: 8px;
     }
 
     .pagination {

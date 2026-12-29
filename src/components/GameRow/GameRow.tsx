@@ -31,13 +31,13 @@ export const GameRow: React.FC<GameRowProps> = ({appid, image, name, servers, pl
                 <div className={styles.graphContainer}>
                     <ServerGraph data={graphData} />
                 </div>
-                <div className={styles.count}>
-                    {formatNumber(servers)}
+                <div className={`${styles.count} ${styles.servers}`}>
+                    {formatNumber(servers)}<span className={styles.unit}>servers</span>
                 </div>
 
-                <div className={styles.count}>
-                    {formatNumber(players)}
-            </div>
+                <div className={`${styles.count} ${styles.players}`}>
+                    {formatNumber(players)}<span className={styles.unit}>players</span>
+                </div>
             </div>
         </Link>
         
