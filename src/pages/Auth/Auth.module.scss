@@ -26,6 +26,69 @@
     }
 }
 
+.social {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    button {
+        position: relative;
+        width: 100%;
+        height: 44px;
+        // the text stays in the middle, clear of the icon
+        padding: 0 44px;
+        border: 1px solid $login-button-border;
+        border-radius: 40px;
+        background: $login-button-bg;
+        color: $login-button-text;
+        font: 500 14px 'Google Sans', 'Inter', sans-serif;
+        transition: background-color 0.25s;
+
+        &:hover:not(:disabled) {
+            background: #2A2A2C;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $primary-lime-glow;
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+
+        &:disabled:not(.opening) {
+            opacity: 0.4;
+        }
+    }
+
+    img {
+        position: absolute;
+        top: 50%;
+        left: 16px;
+        width: 20px;
+        height: 20px;
+        transform: translateY(-50%);
+    }
+}
+
+.or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: $primary-fade-glow;
+    font-size: 14px;
+
+    &::before,
+    &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.15);
+    }
+}
+
 .form {
     display: flex;
     flex-direction: column;

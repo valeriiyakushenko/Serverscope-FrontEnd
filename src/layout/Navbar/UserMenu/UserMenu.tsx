@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import userIcon from '../../../img/svg/user.svg';
 import { setMe, useLogoutMutation, type Me } from '../../../services/accountApi';
+import { namesOf } from '../../../services/providers';
 import type { AppDispatch } from '../../../store';
 import styles from './UserMenu.module.scss';
 
@@ -52,7 +53,7 @@ export function UserMenu({ me }: { me: Me }) {
             </button>
             {isOpen && (
                 <ul className={styles.menu}>
-                    {me.email && <li className={styles.email}>{me.email}</li>}
+                    <li className={styles.email}>{me.email ?? `Logged in with ${namesOf(me.logins)}`}</li>
                     <li><Link to="/favorites" onClick={() => setOpen(false)}>Favorites</Link></li>
                     <li><Link to="/account" onClick={() => setOpen(false)}>Account</Link></li>
                     <li>

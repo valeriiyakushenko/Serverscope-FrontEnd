@@ -5,6 +5,7 @@ import { AccountForm } from './components/AccountForm';
 import { AuthCard } from './components/AuthCard';
 import { EMAIL, LETTER_LIMIT, NEW_PASSWORD } from './components/fields';
 import { LetterSent } from './components/LetterSent';
+import { SocialLogin } from './components/SocialLogin';
 import { ownPath } from './ownPath';
 import styles from './Auth.module.scss';
 
@@ -29,6 +30,7 @@ export function Signup() {
 
     return (
         <AuthCard title="Sign up" footer={<>Have an account? <Link to={{ pathname: '/login', search }} state={state}>Log in</Link></>}>
+            <SocialLogin />
             <AccountForm
                 fields={FIELDS}
                 button="Sign up"
