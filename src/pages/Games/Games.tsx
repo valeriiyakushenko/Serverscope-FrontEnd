@@ -10,7 +10,7 @@ function Games() {
   const [searchTerm, setSearchTerm] = useState("");
 
   // Totals cover all games, so they have their own request without the search text.
-  // All 15 games fit in the first page of 20
+  // All 16 games fit in the first page of 20
   const { data } = useGetGamesQuery({ page: 1, sortBy: 'players', sortOrder: 'desc', search: '' }, POLLING);
   const games = data?.gamesList ?? [];
   const stats = {
