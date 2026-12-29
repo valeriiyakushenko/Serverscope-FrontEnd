@@ -80,12 +80,12 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm }) => {
                     <div></div>
 
                     <div className={styles.header__section} onClick={() => handleSort('servers')}>
-                        Servers Online
+                        <span>Servers<span className={styles.online}> Online</span></span>
                         <img src={arrow} alt="arrow" style={getArrowStyle('servers')} />
                     </div>
                     
                     <div className={styles.header__section} onClick={() => handleSort('players')}>
-                        Players Online
+                        <span>Players<span className={styles.online}> Online</span></span>
                         <img src={arrow} alt="arrow" style={getArrowStyle('players')} />
                     </div>
                 </div>
