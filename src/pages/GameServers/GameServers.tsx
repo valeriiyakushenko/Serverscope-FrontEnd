@@ -136,7 +136,7 @@ export const GameServers: React.FC = () => {
                         <p>{(game.players || 0).toLocaleString('en-US')} Players</p>
                     </div>
                 </div>
-                {game.notCounted && <NotCounted key={game.appid} game={game} notCounted={game.notCounted} />}
+                <NotCounted key={game.appid} game={game} />
             </div>
 
             <PlayersChart appid={game.appid} />

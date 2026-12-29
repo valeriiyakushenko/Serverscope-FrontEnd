@@ -4,8 +4,10 @@ import styles from "./NotCounted.module.scss";
 
 interface NotCountedProps {
     game: GameItem;
-    notCounted: NonNullable<GameItem["notCounted"]>;
 }
+
+// Steam is asked for only a part of this game's servers, so numbers would not tell how many are left out
+const COUNTER_STRIKE_16 = 10;
 
 const timeText = (time: string) => new Date(time).toLocaleString("en-GB", {
     day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
@@ -15,10 +17,24 @@ const timeText = (time: string) => new Date(time).toLocaleString("en-GB", {
 const amount = (value: number, unit: "server" | "player", atLeast = false) =>
     `${value.toLocaleString("en-US")}${atLeast ? "+" : ""} ${unit}${value === 1 && !atLeast ? "" : "s"}`;
 
-export function NotCounted({ game, notCounted }: NotCountedProps) {
+export function NotCounted({ game }: NotCountedProps) {
     const [isOpen, setIsOpen] = useState(false);
     const detailsId = useId();
-    const { servers, players, atLeast } = notCounted;
+
+    if (game.appid === COUNTER_STRIKE_16) {
+        return (
+            <section className={styles.card} aria-label="Servers not listed">
+                <p className={styles.title}>Some servers are not listed</p>
+                <p className={styles.note}>
+                    Addresses with unusual player numbers, temporary addresses and other game versions are left out
+                </p>
+            </section>
+        );
+    }
+
+    if (!game.notCounted) return null;
+
+    const { servers, players, atLeast } = game.notCounted;
     const updated = <time dateTime={game.updated_at}>{timeText(game.updated_at)}</time>;
 
     if (servers === 0) {
