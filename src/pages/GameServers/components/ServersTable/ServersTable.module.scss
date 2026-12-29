@@ -139,6 +139,32 @@
     }
 }
 
+// same columns as in ServerRow
+@media (768px < width < 1280px) {
+    .header {
+        grid-template-columns: 72px minmax(0, 1fr) 80px 140px 232px;
+        padding: 24px 32px;
+
+        div:nth-child(4),
+        div:nth-child(5) {
+            margin-left: 0;
+        }
+    }
+}
+
+@media (768px < width < 1024px) {
+    .header {
+        grid-template-columns: 72px minmax(0, 1fr) 140px 232px;
+        gap: 16px;
+        padding: 24px;
+
+        // chart is hidden
+        div:nth-child(3) {
+            display: none;
+        }
+    }
+}
+
 @media (max-width: 768px) {
     .container {
         margin-top: 0;

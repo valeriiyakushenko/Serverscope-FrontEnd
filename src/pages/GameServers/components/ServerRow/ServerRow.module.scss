@@ -133,6 +133,45 @@
     }
 }
 
+// same columns as the header in ServersTable
+@media (768px < width < 1280px) {
+    .row {
+        grid-template-columns: 72px minmax(0, 1fr) 80px 140px 232px;
+        min-height: 72px; // the height of a row with a chart, also for rows without it
+        padding: 5px 32px;
+
+        .address {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            white-space: nowrap;
+
+            img,
+            button {
+                flex-shrink: 0;
+            }
+        }
+
+        // gives way to "Copied!"
+        .addressText {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+@media (768px < width < 1024px) {
+    .row {
+        grid-template-columns: 72px minmax(0, 1fr) 140px 232px;
+        gap: 16px;
+        padding: 5px 24px;
+
+        .graphContainer {
+            display: none;
+        }
+    }
+}
+
 @media (max-width: 768px) {
     .row {
         grid-template-columns: 56px minmax(0, 1fr) 80px;
