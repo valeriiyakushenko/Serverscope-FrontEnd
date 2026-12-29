@@ -49,7 +49,7 @@ Above the list is the game's online for 1, 7 or 30 days. The Forecast button con
 
 The page also shows the best time to play: the usual online by weekday and hour.
 
-**Games** is the catalog of all 15 tracked games, with search, sorting and pages.
+**Games** is the catalog of all 16 tracked games, with search, sorting and pages.
 
 **Charts** lists fast-growing servers: which ones gained players lately, by game. The list is updated once a day.
 
