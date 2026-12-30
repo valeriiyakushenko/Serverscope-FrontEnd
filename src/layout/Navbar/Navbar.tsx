@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useGetMeQuery } from '../../services/accountApi'
+import logo from '../../img/svg/logo.svg'
 import { UserMenu } from './UserMenu/UserMenu'
 import styles from './Navbar.module.scss'
 
@@ -14,9 +15,10 @@ function Navbar() {
   return (
     <nav className={styles.navbar}>
         <div className={styles.navbar_container}>
-            <div className={styles.navbar_logo}>
-                <p>Serverscope</p>
-            </div>
+            <Link to='/' className={styles.navbar_logo}>
+                <img src={logo} alt='' width={28} height={28} />
+                Serverscope
+            </Link>
 
             <div className={styles.navigation}>
                 <ul className={styles.navbar_menu}>
