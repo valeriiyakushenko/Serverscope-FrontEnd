@@ -12,6 +12,20 @@ nav {
     color: white;
 }
 
+.navbar_logo {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    // sets the height of the header on wide screens
+    min-height: 52px;
+
+    &:focus-visible {
+        outline: 2px solid $primary-lime-glow;
+        outline-offset: 2px;
+    }
+}
+
 .navigation {
     position: relative;
     padding: 12px 24px;
