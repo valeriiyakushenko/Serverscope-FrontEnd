@@ -1,5 +1,6 @@
 import type React from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { usePageMeta } from "../../hooks/usePageMeta";
 import { useGetFastGrowingQuery } from "../../services/gamesApi";
 import { errorText } from "../../services/errorText";
 import type { FastGrowingGame } from "../../services/types/game.type";
@@ -95,11 +96,18 @@ const Content: React.FC = () => {
     );
 };
 
-export const Charts: React.FC = () => (
-    <div className={page.pageContainer}>
-        <div className={page.serversHeader}>
-            <h1>Fast growing servers</h1>
+export const Charts: React.FC = () => {
+    usePageMeta({
+        title: "Fastest-Growing Steam Game Servers",
+        description: "Steam game servers that gained the most players over the last 3 days. Updated once a day.",
+    });
+
+    return (
+        <div className={page.pageContainer}>
+            <div className={page.serversHeader}>
+                <h1>Fast growing servers</h1>
+            </div>
+            <Content />
         </div>
-        <Content />
-    </div>
-);
+    );
+};

@@ -1,5 +1,6 @@
 import { Link, Navigate } from 'react-router-dom';
 import { useFavorites } from '../../hooks/useFavorites';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { errorText } from '../../services/errorText';
 import { useGetGamesQuery } from '../../services/gamesApi';
 import { POLLING } from '../../services/polling';
@@ -8,6 +9,7 @@ import { ServerRow } from '../GameServers/components/ServerRow/ServerRow';
 import styles from './Favorites.module.scss';
 
 export function Favorites() {
+    usePageMeta({ title: 'Favorites', noindex: true });
     const { me, favorites, isLoading, error } = useFavorites();
     // Names of the games in the order of the Games page, from the same cached answer
     const { data: games, isLoading: isGamesLoading } = useGetGamesQuery(

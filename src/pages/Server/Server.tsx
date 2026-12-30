@@ -6,8 +6,10 @@ import { useParams } from "react-router-dom";
 import { useGetServerByIdQuery, useGetServerChartQuery, useGetServerRankChartQuery, useGetServerUptimeChartQuery, useGetServerForecastQuery, useGetServerFlagsQuery, useGetServerInsightsQuery } from "../../services/serverApi";
 import { useGetGameByIdQuery } from "../../services/gamesApi";
 import { withoutPartialList } from "../../services/fullList";
+import type { ServerDetails } from "../../services/types/server.types";
 import { POLLING } from "../../services/polling";
-import { errorText } from "../../services/errorText";
+import { errorText, isNotFound } from "../../services/errorText";
+import { usePageMeta } from "../../hooks/usePageMeta";
 import { useState } from "react";
 import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
 import { BestTime } from "./component/BestTime/BestTime";
@@ -27,6 +29,16 @@ const DEFAULT_RANK_PERIOD = "7d";
 const formatChange = (ratio: number) => ratio.toLocaleString("en-US", {
     style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero",
 });
+
+// Without the name of the game, when its request failed, the texts leave it out
+const serverMeta = (server: ServerDetails, game?: string) => {
+    const name = server.name?.trim() || `${server.ip}:${server.gamePort}`;
+    const kind = game && `${/^[aeiou]/i.test(game) ? "an" : "a"} ${game} server`;
+    return {
+        title: `${name}: ${game ? `${game} ` : ""}Server Player History`,
+        description: `Player history, rank and uptime of ${name}${kind ? `, ${kind}` : ""}. Updated every 15 minutes.`,
+    };
+};
 
 function InfoRow({ label, hint, children }: { label: string; hint?: React.ReactNode; children: React.ReactNode }) {
     return (
@@ -77,6 +89,8 @@ export const Server: React.FC = () => {
     const {data: game, isLoading: isGameLoading} = useGetGameByIdQuery(server?.appid || 0, {
         skip: !server?.appid
     })
+
+    usePageMeta(server ? serverMeta(server, game?.name) : isNotFound(error) ? { title: "Server not found", noindex: true } : {});
 
     if ((isFetching && !server) || isGameLoading) {
         return (
