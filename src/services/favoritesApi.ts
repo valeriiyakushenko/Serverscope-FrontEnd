@@ -7,8 +7,8 @@ const isLoggedOut = (error: unknown) =>
 
 export const favoritesApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        // The argument is the visitor's email: the next one to log in on this page must not see this list
-        getFavorites: builder.query<ListedServer[], string>({
+        // The argument is the visitor's id: the next one to log in on this page must not see this list
+        getFavorites: builder.query<ListedServer[], number>({
             query: () => '/me/favorites',
             providesTags: ['Favorites'],
             // the session has ended meanwhile: the site shows a guest again
@@ -20,15 +20,15 @@ export const favoritesApi = baseApi.injectEndpoints({
         }),
 
         // Changes the list at once and puts it back when the API refuses
-        setFavorite: builder.mutation<void, { email: string; server: ListedServer; isFavorite: boolean }>({
+        setFavorite: builder.mutation<void, { userId: number; server: ListedServer; isFavorite: boolean }>({
             query: ({ server, isFavorite }) => ({
                 url: `/me/favorites/${server.id}`,
                 method: isFavorite ? 'PUT' : 'DELETE',
             }),
             // the API knows the order, and after an error also what is really saved
             invalidatesTags: ['Favorites'],
-            onQueryStarted: ({ email, server, isFavorite }, { dispatch, queryFulfilled }) => {
-                const patch = dispatch(favoritesApi.util.updateQueryData('getFavorites', email, (list) => {
+            onQueryStarted: ({ userId, server, isFavorite }, { dispatch, queryFulfilled }) => {
+                const patch = dispatch(favoritesApi.util.updateQueryData('getFavorites', userId, (list) => {
                     const others = list.filter((favorite) => favorite.id !== server.id);
                     return isFavorite ? [...others, server] : others;
                 }));

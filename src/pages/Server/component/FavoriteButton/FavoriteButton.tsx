@@ -13,7 +13,7 @@ const ANSWERS: Record<string, string> = {
 
 // A star before the name of the server, which is the children
 export function FavoriteButton({ server, children }: { server: ServerDetails; children: ReactNode }) {
-    const { me, email, favorites, isLoading, error: listError } = useFavorites();
+    const { me, userId, favorites, isLoading, error: listError } = useFavorites();
     const [setFavorite, { isLoading: isSaving, error, originalArgs }] = useSetFavoriteMutation();
     const { pathname, state } = useLocation();
     const navigate = useNavigate();
@@ -25,8 +25,8 @@ export function FavoriteButton({ server, children }: { server: ServerDetails; ch
         state: isFavorite ? { favorite: server.id } : null,
     });
 
-    const save = (email: string, isFavorite: boolean) =>
-        setFavorite({ email, server: { ...server, notCounted: !!server.notCounted }, isFavorite });
+    const save = (userId: number, isFavorite: boolean) =>
+        setFavorite({ userId, server: { ...server, notCounted: !!server.notCounted }, isFavorite });
 
     // The session has ended meanwhile. An effect: it must not take away a visitor who has already left this page
     const status = error && 'status' in error ? error.status : '';
@@ -36,18 +36,18 @@ export function FavoriteButton({ server, children }: { server: ServerDetails; ch
     }, [status]);
 
     // Back from the login
-    const isAsked = state?.favorite === server.id && email !== undefined && !isLoading;
+    const isAsked = state?.favorite === server.id && userId !== undefined && !isLoading;
     useEffect(() => {
         if (!isAsked) return;
         navigate(pathname, { replace: true, state: null }); // not again after a reload
-        if (!isFavorite) save(email!, true);
+        if (!isFavorite) save(userId!, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAsked]);
 
     // Unknown who it is: the rest of the page works without the button
     if (me === undefined && !isLoading) return children;
 
-    if (email !== undefined && !favorites && !isLoading) {
+    if (userId !== undefined && !favorites && !isLoading) {
         return (
             <>
                 {children}
@@ -66,8 +66,8 @@ export function FavoriteButton({ server, children }: { server: ServerDetails; ch
                     aria-pressed={isFavorite}
                     title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
                     onClick={() => {
-                        if (email === undefined) logIn(true);
-                        else if (!isSaving) save(email, !isFavorite);
+                        if (userId === undefined) logIn(true);
+                        else if (!isSaving) save(userId, !isFavorite);
                     }}
                 >
                     <svg viewBox="0 0 28 28" aria-hidden="true">

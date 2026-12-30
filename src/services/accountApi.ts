@@ -1,8 +1,18 @@
 import type { FetchBaseQueryMeta } from '@reduxjs/toolkit/query';
 import { baseApi } from './baseApi';
 
+export type Provider = 'steam' | 'google' | 'discord';
+
+export interface LoginMethod {
+    provider: Provider;
+    label: string; // SteamID, Google email or Discord name
+}
+
 export interface Me {
-    email: string | null;
+    id: number;
+    email: string | null; // null: logged in through a service that gave no email
+    hasPassword: boolean;
+    logins: LoginMethod[];
 }
 
 interface Credentials {
@@ -22,6 +32,10 @@ export const accountApi = baseApi.injectEndpoints({
 
         login: builder.mutation<Me, Credentials>({
             query: (body) => post('/auth/login', body),
+        }),
+        // the page of the service to go to; connect adds it to the account of the visitor
+        startLogin: builder.mutation<{ url: string }, { provider: Provider; connect: boolean }>({
+            query: ({ provider, connect }) => post(`/auth/${provider}/start`, { connect }),
         }),
         logout: builder.mutation<void, void>({
             query: () => post('/auth/logout'),
@@ -44,8 +58,15 @@ export const accountApi = baseApi.injectEndpoints({
         changePassword: builder.mutation<void, { currentPassword: string; password: string }>({
             query: (body) => post('/me/password', body),
         }),
-        deleteAccount: builder.mutation<void, string>({
-            query: (password) => ({ url: '/me', method: 'DELETE', body: { password } }),
+        addEmail: builder.mutation<void, string>({
+            query: (email) => post('/me/email', { email }),
+        }),
+        disconnect: builder.mutation<void, Provider>({
+            query: (provider) => ({ url: `/me/logins/${provider}`, method: 'DELETE' }),
+        }),
+        // the password, or the word DELETE if the account has none
+        deleteAccount: builder.mutation<void, { password: string } | { confirm: string }>({
+            query: (body) => ({ url: '/me', method: 'DELETE', body }),
         }),
     }),
 });
@@ -53,6 +74,7 @@ export const accountApi = baseApi.injectEndpoints({
 export const {
     useGetMeQuery,
     useLoginMutation,
+    useStartLoginMutation,
     useLogoutMutation,
     useRegisterMutation,
     useResendMutation,
@@ -60,6 +82,8 @@ export const {
     useConfirmMutation,
     useResetMutation,
     useChangePasswordMutation,
+    useAddEmailMutation,
+    useDisconnectMutation,
     useDeleteAccountMutation,
 } = accountApi;
 

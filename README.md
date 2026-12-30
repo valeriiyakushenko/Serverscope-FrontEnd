@@ -53,7 +53,7 @@ The page also shows the best time to play: the usual online by weekday and hour.
 
 **Charts** lists fast-growing servers: which ones gained players lately, by game. The list is updated once a day.
 
-**Accounts**: visitors can sign up with an email and a password, confirm the email, reset or change the password and delete the account. The session is an `HttpOnly` cookie, so scripts never see it. The Privacy page says what is stored.
+**Accounts**: visitors can log in with Steam, Google or Discord, or sign up with an email and a password. On the Account page they connect and disconnect these services, add an email, change the password and delete the account. The session is an `HttpOnly` cookie, so scripts never see it. The Privacy page says what is stored.
 
 **Favorites**: a logged-in visitor adds a server with the star button on its page. Favorites come first in the table of their game, and the Favorites page lists them by game.
 

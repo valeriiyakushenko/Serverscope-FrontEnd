@@ -2,7 +2,7 @@ import { useId, useState, type SubmitEvent } from 'react';
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { Button } from '../../../components/ui/Button/Button';
 import { errorText } from '../../../services/errorText';
-import { EMAIL, WRONG_EMAIL, hintOf, mistakeIn, type FormField } from './fields';
+import { EMAIL, TRY_LIMIT, WRONG_EMAIL, hintOf, mistakeIn, type FormField } from './fields';
 import styles from '../Auth.module.scss';
 
 type Values = Record<string, string>;
@@ -18,7 +18,7 @@ interface Props {
     limitText?: string;
 }
 
-export function AccountForm({ fields, button, variant, onSubmit, answers, limitText = 'Too many attempts. Try again in a minute.' }: Props) {
+export function AccountForm({ fields, button, variant, onSubmit, answers, limitText = TRY_LIMIT }: Props) {
     const id = useId();
     const [isSending, setSending] = useState(false);
     const [errors, setErrors] = useState<Values>({});

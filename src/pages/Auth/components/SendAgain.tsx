@@ -5,7 +5,7 @@ import { errorText } from '../../../services/errorText';
 import { LETTER_LIMIT } from './fields';
 import styles from '../Auth.module.scss';
 
-export function SendAgain({ send }: { send: () => Promise<unknown> }) {
+export function SendAgain({ send, button = 'Send again' }: { send: () => Promise<unknown>; button?: string }) {
     const [isSending, setSending] = useState(false);
     const [note, setNote] = useState('');
 
@@ -23,7 +23,7 @@ export function SendAgain({ send }: { send: () => Promise<unknown> }) {
 
     return (
         <>
-            <Button type="button" variant="secondary" loading={isSending} className={styles.submit} onClick={handleClick}>Send again</Button>
+            <Button type="button" variant="secondary" loading={isSending} className={styles.submit} onClick={handleClick}>{button}</Button>
             <p className={styles.text} role="status">{note}</p>
         </>
     );
