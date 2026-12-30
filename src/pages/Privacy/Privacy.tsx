@@ -1,6 +1,9 @@
+import { usePageMeta } from '../../hooks/usePageMeta';
 import styles from './Privacy.module.scss';
 
 export function Privacy() {
+    usePageMeta({ title: 'Privacy' });
+
     return (
         <main className={styles.privacy}>
             <h1>Privacy</h1>

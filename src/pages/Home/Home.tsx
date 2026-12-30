@@ -2,12 +2,15 @@ import { useGetGamesQuery } from '../../services/gamesApi';
 import ServerStatus from '../../components/ServerStatus/ServerStatus';
 import GameCard from '../../components/GameCard/GameCard';
 import styles from './Home.module.scss';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { POLLING } from '../../services/polling';
 import { errorText } from '../../services/errorText';
 import featuredIcon from '../../img/svg/featured.svg';
 import type { GameItem } from '../../services/types/game.type';
 
 function Home() {
+    usePageMeta({});
+
     const { data, isLoading, error } = useGetGamesQuery({
         page: 1,
         sortBy: 'players',

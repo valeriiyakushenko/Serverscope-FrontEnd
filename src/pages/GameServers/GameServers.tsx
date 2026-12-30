@@ -14,8 +14,9 @@ import { ServersTable } from "./components/ServersTable/ServersTable";
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useDebounced } from "../../hooks/useDebounced";
 import { useFavorites } from "../../hooks/useFavorites";
+import { usePageMeta } from "../../hooks/usePageMeta";
 import { POLLING } from "../../services/polling";
-import { errorText } from "../../services/errorText";
+import { errorText, isNotFound } from "../../services/errorText";
 
 const SECTIONS = [
     { label: "Servers", value: "servers" },
@@ -74,6 +75,11 @@ export const GameServers: React.FC = () => {
         targetAppid !== null ? targetAppid : skipToken,
         POLLING
     );
+
+    usePageMeta(game ? {
+        title: `${game.name} Servers: Ranking, Player Count, Forecast`,
+        description: `${game.name} servers ranked by player activity: players online, history, maps and regions. Updated every 15 minutes.`,
+    } : isNotFound(gameError) ? { title: "Game not found", noindex: true } : {});
 
     const { currentData: serversData, isFetching: isServersFetching, error: serversError } = useGetServersQuery(
         targetAppid !== null && !isTyping ? {

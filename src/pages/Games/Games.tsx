@@ -2,11 +2,17 @@ import React, { useState } from 'react'
 import styles from './Games.module.scss'
 import { GamesTable } from '../../components/GamesTable/GamesTable';
 import { useGetGamesQuery } from '../../services/gamesApi';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { POLLING } from '../../services/polling';
 import searchIcon from '../../img/svg/search-normal.svg'
 import driver from '../../img/svg/driver.svg'
 
 function Games() {
+  usePageMeta({
+    title: 'Steam Games by Servers and Players',
+    description: "Servers and players online in 16 Steam games: Rust, DayZ, Counter-Strike 2, Garry's Mod and more. Updated every 15 minutes.",
+  });
+
   const [searchTerm, setSearchTerm] = useState("");
 
   // Totals cover all games, so they have their own request without the search text.

@@ -4,7 +4,8 @@ server {
     root /usr/share/nginx/html;
 
     # same as the vite dev proxy: /api/games -> backend /games
-    location /api/ {
+    # ^~ here and below: the rule for files does not take these paths
+    location ^~ /api/ {
         proxy_pass ${BACKEND_URL}/;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         # tells the backend where the API is mounted, so Swagger's "Try it out" calls /api/...
@@ -12,7 +13,7 @@ server {
     }
 
     # file names carry a content hash, so they never change
-    location /assets/ {
+    location ^~ /assets/ {
         expires 1y;
         add_header Cache-Control "public, immutable";
     }
@@ -26,6 +27,11 @@ server {
     location = /site.webmanifest {
         types {}
         default_type application/manifest+json;
+    }
+
+    # a name with a dot is a file: a missing one is a 404, not the site page
+    location ~ \.[^/]*$ {
+        try_files $uri =404;
     }
 
     # client-side routes (BrowserRouter): every page path loads index.html
