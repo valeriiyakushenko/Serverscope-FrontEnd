@@ -10,6 +10,7 @@ import type { ServerDetails } from "../../services/types/server.types";
 import { POLLING } from "../../services/polling";
 import { errorText, isNotFound } from "../../services/errorText";
 import { usePageMeta } from "../../hooks/usePageMeta";
+import { useServerText } from "../../hooks/useServerText";
 import { useState } from "react";
 import { CountryFlag } from "../../components/CountryFlag/CountryFlag";
 import { BestTime } from "./component/BestTime/BestTime";
@@ -92,7 +93,10 @@ export const Server: React.FC = () => {
 
     usePageMeta(server ? serverMeta(server, game?.name) : isNotFound(error) ? { title: "Server not found", noindex: true } : {});
 
-    if ((isFetching && !server) || isGameLoading) {
+    const isLoading = (isFetching && !server) || isGameLoading;
+    useServerText(isLoading);
+
+    if (isLoading) {
         return (
             <div className={styles.centerContainer}>
                 <div className={styles.loader}>Loading server details...</div>

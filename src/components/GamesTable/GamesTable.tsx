@@ -4,6 +4,7 @@ import styles from './GamesTable.module.scss'
 import { GameRow } from "../GameRow/GameRow"
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useDebounced } from '../../hooks/useDebounced'
+import { useServerText } from '../../hooks/useServerText'
 import { POLLING } from '../../services/polling'
 import { errorText } from '../../services/errorText'
 import arrow from '../../img/svg/arrow-right.svg'
@@ -32,7 +33,10 @@ export const GamesTable: React.FC<GamesTableProps> = ({ searchTerm }) => {
         POLLING
     );
 
-    if (isTyping || (isFetching && !data)) {
+    const isLoading = isTyping || (isFetching && !data);
+    useServerText(isLoading);
+
+    if (isLoading) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center', fontSize: '18px' }}>Loading real-time data...</div>;
     }
 
