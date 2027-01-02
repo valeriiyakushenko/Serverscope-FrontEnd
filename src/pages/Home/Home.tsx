@@ -3,6 +3,7 @@ import ServerStatus from '../../components/ServerStatus/ServerStatus';
 import GameCard from '../../components/GameCard/GameCard';
 import styles from './Home.module.scss';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { useServerText } from '../../hooks/useServerText';
 import { POLLING } from '../../services/polling';
 import { errorText } from '../../services/errorText';
 import featuredIcon from '../../img/svg/featured.svg';
@@ -17,6 +18,7 @@ function Home() {
         sortOrder: 'desc',
         search: ''
     }, POLLING);
+    useServerText(isLoading);
 
     const games = data?.gamesList || [];
     const topSixGames = games.slice(0, 6);

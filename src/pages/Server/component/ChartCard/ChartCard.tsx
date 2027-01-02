@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BLOCK_LIMIT_MS, useServerText } from "../../../../hooks/useServerText";
 import { errorText } from "../../../../services/errorText";
 import styles from "./ChartCard.module.scss";
 
@@ -22,6 +23,8 @@ interface ChartCardProps<P extends Period> {
 export function ChartCard<P extends Period>({
     title, note, periods, period, onPeriodChange, isLoading, error, emptyText, children,
 }: ChartCardProps<P>) {
+    useServerText(isLoading, BLOCK_LIMIT_MS);
+
     return (
         <div className={styles.chartCard}>
             <div className={styles.header}>

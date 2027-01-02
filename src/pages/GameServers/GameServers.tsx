@@ -15,6 +15,7 @@ import { skipToken } from '@reduxjs/toolkit/query';
 import { useDebounced } from "../../hooks/useDebounced";
 import { useFavorites } from "../../hooks/useFavorites";
 import { usePageMeta } from "../../hooks/usePageMeta";
+import { BLOCK_LIMIT_MS, useServerText } from "../../hooks/useServerText";
 import { POLLING } from "../../services/polling";
 import { errorText, isNotFound } from "../../services/errorText";
 
@@ -100,6 +101,11 @@ export const GameServers: React.FC = () => {
 
     const { favorites, isLoading: isFavoritesLoading } = useFavorites();
 
+    const isGameLoading = isGameFetching && !game;
+    const isListLoading = isTyping || isFavoritesLoading || (isServersFetching && !serversData);
+    useServerText(isGameLoading);
+    useServerText(isListLoading, BLOCK_LIMIT_MS);
+
     // The list may be shorter than the page in the link
     const lastPage = serversData?.totalPages;
     useEffect(() => {
@@ -111,7 +117,7 @@ export const GameServers: React.FC = () => {
         }, { replace: true });
     }, [lastPage, page, setParams]);
 
-    if (isGameFetching && !game) {
+    if (isGameLoading) {
         return <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Loading game details...</div>;
     }
 
@@ -184,7 +190,7 @@ export const GameServers: React.FC = () => {
                 <>
                     <ServerFilters appid={game.appid} filters={filters} onChange={updateParams} />
 
-                    {isTyping || isFavoritesLoading || (isServersFetching && !serversData) ? (
+                    {isListLoading ? (
                         <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>Updating servers list...</div>
                     ) : serversError && !serversData ? (
                         <div style={{ color: '#fff', padding: '40px', textAlign: 'center' }}>{errorText(serversError, 'Failed to load servers. Please try again later.')}</div>

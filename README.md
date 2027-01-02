@@ -62,7 +62,8 @@ The page also shows the best time to play: the usual online by weekday and hour.
 - **Data**: RTK Query, one API slice with an endpoint per BackEnd route. Responses are cached by their request arguments.
 - **Charts**: Recharts. The server page draws online as an area, rank as a step line and uptime as bars; lists use sparklines.
 - **Styles**: SCSS modules with shared color tokens, in a dark theme with a lime accent. The background is a WebGL light-ray effect built with [ogl](https://github.com/oframe/ogl).
-- **Production**: a two-stage Docker image. The first stage runs `npm run build`, so a type error means no image. The final stage is nginx: it serves the static files, sends `/api/*` to the BackEnd, returns `index.html` for every page path and caches hashed assets for a year.
+- **Production**: a two-stage Docker image. The first stage runs `npm run build`, so a type error means no image. The final stage is nginx: it serves the static files, sends `/api/*` to the BackEnd, returns `index.html` for page paths and caches hashed assets for a year.
+- **Text without JavaScript**: nginx takes the home, games, game and server pages and the sitemap from the BackEnd, which puts the title, the description and the main numbers into `index.html`. The app replaces this text when its data is loaded. If the BackEnd does not answer, nginx returns the plain `index.html`.
 
 ## Quick start
 
@@ -94,7 +95,7 @@ docker run -d -p 8080:80 -e BACKEND_URL=http://host.docker.internal:3000 servers
 
 | Variable | Purpose |
 |---|---|
-| `BACKEND_URL` | where nginx sends `/api/*`, without a trailing slash |
+| `BACKEND_URL` | where nginx sends `/api/*` and takes pages with text, without a trailing slash |
 
 Development happens in `dev`. A push to `main` is a deploy: [GitHub Actions](.github/workflows/deploy.yml) builds the image and publishes it to GitHub Container Registry, and Watchtower installs it on the server. The site is published at [serverscope.org](https://serverscope.org) through a Cloudflare Tunnel, so no ports are open on the server. The same address serves the API under `/api`, with Swagger at [/api/v1/docs](https://serverscope.org/api/v1/docs).
 
